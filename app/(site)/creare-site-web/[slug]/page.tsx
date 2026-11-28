@@ -41,10 +41,10 @@ export async function generateMetadata(
   return {
     title: offer
       ? `Site pentru afacerea ta din ${loc.name} — 1.500 lei, gata în 14 zile`
-      : `Creare site web ${loc.name} — de la 1.500 lei, custom, nu șablon`,
+      : `Creare site web ${loc.name} — firmă de web design, de la 1.500 lei`,
     description: offer
       ? `Site de prezentare pentru afaceri din ${loc.name}: 1.500 lei, gata în maximum 14 zile. Cadou: articol în ${offer.newspaper.name}, campanie Facebook 5 zile, pagina de Facebook și profilul Google. Estimare în 2 minute.`
-      : `Site-uri pentru afaceri din ${loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, plus promovare în 50 de ziare. Estimare gratuită în 2 minute.`,
+      : `Firmă de web design pentru afaceri din ${loc.name}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
     alternates: { canonical: `${siteConfig.url}/creare-site-web/${loc.slug}` },
     openGraph: {
       title: `Creare Site Web ${loc.name} | Imperial Media`,
@@ -88,7 +88,7 @@ export default async function LocationPage(
       icon: ShoppingBag,
       title: `Magazin online ${loc.name}`,
       text: `Magazine online performante pentru afaceri din ${loc.county} — plăți sigure, administrare ușoară.`,
-      price: offer ? "de la 3.499 lei" : "de la 1200€",
+      price: offer ? "de la 3.499 lei" : "de la 3.000 lei",
     },
     {
       icon: Palette,
@@ -179,10 +179,10 @@ export default async function LocationPage(
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-text-muted sm:text-lg">
-            Echipă de web design cu 10+ ani experiență.
-            Creăm site-uri custom, magazine online și campanii de promovare
-            pentru afaceri din {loc.name} și {loc.county}.
-            Estimare gratuită în 2 minute cu AI-ul nostru.
+            Imperial Media este o firmă de web design din Botoșani care face site-uri pentru afaceri
+            din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei,
+            construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Lucrăm cu firme
+            din tot județul {loc.county}; estimarea o primești gratuit, în 2 minute.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -527,7 +527,7 @@ export default async function LocationPage(
                 logo: `${siteConfig.url}/logo.png`,
                 telephone: siteConfig.phone,
                 email: siteConfig.email,
-                address: { "@type": "PostalAddress", addressCountry: "RO", addressRegion: loc.county },
+                address: { "@type": "PostalAddress", addressCountry: "RO", addressLocality: "Botoșani", addressRegion: "Botoșani" },
                 areaServed: [
                   { "@type": "City", name: loc.name },
                   { "@type": "AdministrativeArea", name: loc.county },
@@ -544,7 +544,9 @@ export default async function LocationPage(
                   itemListElement: services.map((s) => ({
                     "@type": "Offer",
                     itemOffered: { "@type": "Service", name: s.title, description: s.text },
-                    priceSpecification: { "@type": "PriceSpecification", price: s.price, priceCurrency: offer ? "RON" : "EUR" },
+                    ...(Number(s.price.replace(/[^\d]/g, "")) > 0
+                      ? { priceSpecification: { "@type": "PriceSpecification", minPrice: Number(s.price.replace(/[^\d]/g, "")), priceCurrency: "RON" } }
+                      : {}),
                   })),
                 },
                 sameAs: [siteConfig.social.facebook, siteConfig.social.instagram],

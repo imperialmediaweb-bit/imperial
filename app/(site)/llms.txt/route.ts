@@ -41,14 +41,15 @@ export async function GET() {
 
 ## Acoperire — pagină dedicată pentru fiecare oraș
 
-Servim clienți din toată România și diaspora. Pagină locală dedicată pentru fiecare oraș, formatul: ${siteConfig.url}/creare-site-web/{oras}. Exemple:
-${LOCATIONS.filter((l) => l.isCountySeat).slice(0, 15).map((l) => `- Creare site web ${l.name} (${l.county}): ${siteConfig.url}/creare-site-web/${l.slug}`).join("\n")}
-…și toate celelalte reședințe de județ + orașe mari (${LOCATIONS.length} pagini locale în total, listate în sitemap).
+Imperial Media are sediul în Botoșani și lucrează cu firme din toată România și din diaspora. Fiecare oraș are o pagină dedicată (${LOCATIONS.length} în total). Pe scurt, pentru oricare dintre ele: firmă de web design care face site de prezentare de la 1.500 lei și magazin online de la 3.000 lei, construite de la zero, gata în aproximativ două săptămâni.
+${LOCATIONS.map((l) => `- Creare site web / firmă web design ${l.name} (${l.county}): ${siteConfig.url}/creare-site-web/${l.slug}`).join("\n")}
 
 ## Contact
 
 - Website: ${siteConfig.url}
+- Telefon: ${siteConfig.phone}
 - Email: ${siteConfig.email}
+- Sediu: Botoșani, România (firma Legio Web Development Tools SRL)
 - Site principal: https://imperial-media.ro
 
 ## Pagini importante

@@ -279,6 +279,261 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       { q: "Faceți și magazine online?", a: "Da, de la 3.000 lei, cu plăți cu cardul și curier." },
     ],
   },
+  braila: {
+    intro: [
+      "Brăila e oraș-port la Dunăre, cu un centru vechi plin de clădiri istorice, faleză și stațiunea Lacul Sărat chiar lângă oraș. Economia se sprijină pe comerț, servicii și pe agricultura mare din Insula Mare a Brăilei și din tot județul.",
+      "Concurența online e încă moderată: în multe domenii, o firmă cu site rapid și profil Google îngrijit prinde majoritatea căutărilor de tipul „serviciu + Brăila”.",
+    ],
+    businesses: [
+      { name: "Cazări și tratamente la Lacul Sărat", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme agricole și de utilaje", need: "site de prezentare, produse și cerere de ofertă" },
+      { name: "Restaurante și terase pe faleză", need: "meniu, rezervări, evenimente" },
+      { name: "Clinici și cabinete", need: "programare online, pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Lucrați cu firme din Ianca, Însurăței sau Făurei?", a: "Da, cu firme din tot județul Brăila." },
+      { q: "Faceți site-uri pentru cazări de la Lacul Sărat?", a: "Da, cu galerie, prețuri și formular de rezervare directă." },
+      { q: "Cât costă un site de prezentare în Brăila?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  arad: {
+    intro: [
+      "Aradul e un oraș de graniță cu industrie puternică (mulți furnizori auto și logistică), Cetatea de pe Mureș și o zonă viticolă renumită în apropiere, Miniș–Măderat. Mulți clienți vin din Ungaria și din diaspora și caută serviciile online.",
+      "Pentru firmele de aici contează un site rapid, eventual în două limbi, și un profil Google îngrijit, ca să apară la căutările din tot județul.",
+    ],
+    businesses: [
+      { name: "Furnizori industriali și firme de logistică", need: "site în română și engleză, capabilități, cerere de ofertă" },
+      { name: "Crame și pensiuni din podgoria Miniș", need: "galerie, degustări, rezervare directă" },
+      { name: "Clinici și cabinete stomatologice", need: "programare online, variantă pentru pacienți din străinătate" },
+      { name: "Restaurante și cafenele", need: "meniu, rezervări, hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri în maghiară sau engleză pentru firme din Arad?", a: "Da. Fiecare limbă în plus costă 499 lei." },
+      { q: "Lucrați cu firme din Lipova, Pecica sau Ineu?", a: "Da, cu firme din tot județul Arad." },
+      { q: "Cât durează un site?", a: "Un site de prezentare e gata în aproximativ două săptămâni de la primirea textelor și pozelor." },
+    ],
+  },
+  "targu-mures": {
+    intro: [
+      "Târgu Mureș e un centru universitar și medical important, cu o comunitate bilingvă română–maghiară și un centru istoric dominat de Palatul Culturii. Clinicile, cabinetele și serviciile private concurează mult pe căutările pacienților și ale clienților.",
+      "Un site în română și maghiară, cu pagini separate pe fiecare serviciu, ajută firmele de aici să ajungă la ambele comunități.",
+    ],
+    businesses: [
+      { name: "Clinici și cabinete private", need: "programare online, pagini pe specialități, variantă în maghiară" },
+      { name: "Cafenele și restaurante din centru", need: "meniu, rezervări, evenimente" },
+      { name: "Firme de construcții și amenajări", need: "galerie de lucrări, servicii, zone acoperite" },
+      { name: "Școli private și cursuri", need: "program, prețuri, înscriere online" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri în română și maghiară?", a: "Da. A doua limbă costă 499 lei." },
+      { q: "Lucrați cu firme din Sighișoara, Reghin sau Târnăveni?", a: "Da, cu firme din tot județul Mureș." },
+      { q: "Pot programa pacienții online?", a: "Da. Programările automate în calendar, cu reamintire pe email, costă 399 lei." },
+    ],
+  },
+  "baia-mare": {
+    intro: [
+      "Baia Mare e poarta spre Maramureș: bisericile de lemn, Cimitirul Vesel de la Săpânța, Sighetu Marmației și pârtiile de la Borșa aduc turiști tot anul. Orașul își mută economia spre servicii și comerț, iar mulți clienți sunt în diaspora.",
+      "Pentru pensiuni și ghizi, rezervarea se face online, după poze și recenzii; pentru firmele din oraș, contează să apară primele la căutările din județ.",
+    ],
+    businesses: [
+      { name: "Pensiuni și case tradiționale din Maramureș", need: "galerie mare, rezervare directă, variantă în engleză" },
+      { name: "Ghizi și agenții de turism", need: "tururi, calendar și rezervare online" },
+      { name: "Firme de construcții și prelucrarea lemnului", need: "galerie de lucrări, cerere de ofertă" },
+      { name: "Clinici și cabinete", need: "programare online, pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni din Maramureș?", a: "Da, cu rezervare directă și galerie, ca să nu depinzi doar de platformele cu comision." },
+      { q: "Lucrați cu firme din Sighetu Marmației, Borșa sau Baia Sprie?", a: "Da, cu firme din tot județul Maramureș." },
+      { q: "Pot face site și pentru clienții din diaspora?", a: "Da. O variantă în engleză sau altă limbă costă 499 lei." },
+    ],
+  },
+  buzau: {
+    intro: [
+      "Buzăul trăiește din comerț, industrie ușoară și agricultură, iar județul are atracții cunoscute: Vulcanii Noroioși, Muzeul Chihlimbarului de la Colți și podgoriile de la Pietroasele, în Dealu Mare.",
+      "Clientela caută tot mai mult online, iar oferta locală de prezență digitală profesionistă e încă subțire, deci e loc bun pentru cine se mișcă primul.",
+    ],
+    businesses: [
+      { name: "Crame și producători de vin din Dealu Mare", need: "prezentare, magazin online sau comenzi, degustări" },
+      { name: "Pensiuni din zona Vulcanilor Noroioși", need: "galerie, rezervare directă" },
+      { name: "Firme de distribuție și producție", need: "catalog, cerere de ofertă" },
+      { name: "Service-uri auto și firme de construcții", need: "servicii, galerie, buton de apel" },
+    ],
+    faqs: [
+      { q: "Lucrați cu firme din Râmnicu Sărat sau Nehoiu?", a: "Da, cu firme din tot județul Buzău." },
+      { q: "Faceți magazin online pentru o cramă?", a: "Da, magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei, cu opțiuni la preț fix." },
+    ],
+  },
+  "ramnicu-valcea": {
+    intro: [
+      "Râmnicu Vâlcea stă pe Valea Oltului, între stațiunile Călimănești–Căciulata și Băile Olănești, iar în județ se află Horezu, cu ceramica și mănăstirea, și podgoria Drăgășani. Turismul balnear și cultural aduce clienți tot anul.",
+      "Cazările și serviciile care apar primele pe Google prind rezervările; firmele din oraș au nevoie de pagini clare pe servicii și de profil Google.",
+    ],
+    businesses: [
+      { name: "Hoteluri și pensiuni din stațiunile balneare", need: "galerie, prețuri, rezervare directă" },
+      { name: "Meșteri ceramiști din Horezu", need: "magazin online sau catalog" },
+      { name: "Crame din Drăgășani", need: "prezentare, comenzi, degustări" },
+      { name: "Clinici și firme de servicii", need: "programare online, servicii, hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru cazări din Călimănești sau Băile Olănești?", a: "Da, cu rezervare directă și galerie mare." },
+      { q: "Lucrați cu firme din Drăgășani, Horezu sau Brezoi?", a: "Da, cu firme din tot județul Vâlcea." },
+      { q: "Faceți magazine online pentru meșteri?", a: "Da, de la 3.000 lei." },
+    ],
+  },
+  "satu-mare": {
+    intro: [
+      "Satu Mare e oraș de graniță, aproape de Ungaria și Ucraina, cu industrie ușoară, comerț activ și o comunitate bilingvă. Mulți clienți sunt în diaspora și ajung la firmele locale doar prin căutări online.",
+      "Un site în două limbi și un profil Google bine completat fac diferența pentru firmele din Satu Mare, Carei sau Negrești-Oaș.",
+    ],
+    businesses: [
+      { name: "Firme de construcții și amenajări", need: "galerie de lucrări, cerere de ofertă, variantă pentru clienți din diaspora" },
+      { name: "Producători și furnizori industriali", need: "site în engleză, capabilități" },
+      { name: "Clinici și cabinete", need: "programare online, variantă în maghiară" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, galerie, cerere de ofertă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri în maghiară?", a: "Da. Fiecare limbă în plus costă 499 lei." },
+      { q: "Lucrați cu firme din Carei sau Negrești-Oaș?", a: "Da, cu firme din tot județul Satu Mare." },
+      { q: "Pot primi cereri de ofertă de la clienți din străinătate?", a: "Da, prin formular și WhatsApp direct de pe site." },
+    ],
+  },
+  "piatra-neamt": {
+    intro: [
+      "Piatra Neamț e înconjurat de munți și trăiește tot mai mult din turism: Ceahlăul, Lacul Bicaz, Cheile Bicazului și mănăstirile din zona Târgu Neamț (Neamț, Agapia, Văratec) aduc vizitatori tot anul.",
+      "Cazările și serviciile care apar primele pe Google culeg rezervările zonei; firmele din oraș au nevoie de un site rapid și de profil Google.",
+    ],
+    businesses: [
+      { name: "Pensiuni la Ceahlău și Lacul Bicaz", need: "galerie, disponibilitate, rezervare directă" },
+      { name: "Agenții de turism și activități", need: "trasee, pachete, rezervare online" },
+      { name: "Restaurante și cafenele", need: "meniu, rezervări, hartă" },
+      { name: "Firme de servicii și construcții", need: "servicii, galerie, buton de apel" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni din zona Ceahlăului?", a: "Da, cu rezervare directă și galerie mare." },
+      { q: "Lucrați cu firme din Roman sau Târgu Neamț?", a: "Da, cu firme din tot județul Neamț." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei." },
+    ],
+  },
+  "drobeta-turnu-severin": {
+    intro: [
+      "Drobeta-Turnu Severin e orașul de la Porțile de Fier, aproape de Clisura Dunării, cu Cazanele, Orșova, Eșelnița și Dubova, una dintre cele mai frumoase zone turistice din țară.",
+      "Piața de servicii locale e compactă și cu concurență online redusă, deci firmele care se poziționează acum prind căutările din tot județul Mehedinți.",
+    ],
+    businesses: [
+      { name: "Pensiuni și excursii cu barca în Clisura Dunării", need: "galerie, prețuri, rezervare directă, variantă în engleză" },
+      { name: "Restaurante cu pește și terase", need: "meniu, rezervări" },
+      { name: "Firme de servicii din oraș", need: "servicii, profil Google, buton de apel" },
+      { name: "Clinici și cabinete", need: "programare online" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni din Clisura Dunării?", a: "Da, cu rezervare directă și variantă în engleză." },
+      { q: "Lucrați cu firme din Orșova sau Strehaia?", a: "Da, cu firme din tot județul Mehedinți." },
+      { q: "Cât costă o limbă în plus?", a: "Fiecare limbă în plus costă 499 lei." },
+    ],
+  },
+  focsani: {
+    intro: [
+      "Focșaniul e capitala Vrancei, cea mai mare zonă viticolă a țării, cu podgoriile de la Panciu, Odobești și Cotești, și cu Mausoleul de la Mărășești aproape. Economia combină viticultura, agricultura, comerțul și serviciile.",
+      "Pentru crame și producători, un site cu magazin sau comenzi online deschide vânzări în toată țara; pentru firmele din oraș, contează să apară primele la căutările din județ.",
+    ],
+    businesses: [
+      { name: "Crame și producători de vin", need: "prezentare, magazin online, degustări" },
+      { name: "Firme agricole", need: "produse, cerere de ofertă" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, galerie, cerere de ofertă" },
+      { name: "Clinici și firme de servicii", need: "programare online, servicii" },
+    ],
+    faqs: [
+      { q: "Faceți magazin online pentru o cramă din Vrancea?", a: "Da, magazinul online pornește de la 3.000 lei." },
+      { q: "Lucrați cu firme din Adjud, Panciu sau Odobești?", a: "Da, cu firme din tot județul Vrancea." },
+      { q: "Cât durează un site?", a: "Un site de prezentare e gata în aproximativ două săptămâni." },
+    ],
+  },
+  "targu-jiu": {
+    intro: [
+      "Târgu Jiu e orașul lui Brâncuși, cu Coloana Infinitului, Masa Tăcerii și Poarta Sărutului, iar în județ sunt Rânca, Novaci și Defileul Jiului. Economia trece de la energie spre servicii și turism.",
+      "Piața de servicii locale e în tranziție spre online și are încă poziții bune libere pe Google pentru firmele care își fac acum un site serios.",
+    ],
+    businesses: [
+      { name: "Pensiuni la Rânca și Novaci", need: "galerie, rezervare directă" },
+      { name: "Restaurante și cafenele", need: "meniu, rezervări" },
+      { name: "Firme de construcții și servicii tehnice", need: "lucrări, servicii, cerere de ofertă" },
+      { name: "Clinici și cabinete", need: "programare online, pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni de la Rânca?", a: "Da, cu rezervare directă și galerie mare." },
+      { q: "Lucrați cu firme din Motru, Rovinari sau Bumbești-Jiu?", a: "Da, cu firme din tot județul Gorj." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei." },
+    ],
+  },
+  targoviste: {
+    intro: [
+      "Târgoviștea, fosta capitală a Țării Românești, are Curtea Domnească și Turnul Chindiei, iar județul Dâmbovița e cunoscut pentru legumicultură și e la o oră de București.",
+      "Mulți clienți compară oferta locală cu cea din capitală, așa că un site rapid și clar e esențial pentru firmele din Târgoviște, Pucioasa sau Moreni.",
+    ],
+    businesses: [
+      { name: "Producători de legume și ferme", need: "prezentare, comenzi sau magazin online" },
+      { name: "Firme de construcții și instalații", need: "lucrări, servicii, zone acoperite" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, galerie, cerere de ofertă" },
+      { name: "Clinici și cabinete", need: "programare online" },
+    ],
+    faqs: [
+      { q: "Lucrați cu firme din Pucioasa, Moreni sau Găești?", a: "Da, cu firme din tot județul Dâmbovița." },
+      { q: "Faceți magazin online pentru producători?", a: "Da, de la 3.000 lei." },
+      { q: "Pot primi comenzi pe WhatsApp de pe site?", a: "Da, butonul de WhatsApp e inclus." },
+    ],
+  },
+  vaslui: {
+    intro: [
+      "Vasluiul e un oraș cu economie bazată pe agricultură, comerț și servicii, iar în județ sunt Bârladul și podgoria de la Huși. Piața online locală e încă la început.",
+      "Concurența pe Google e mică, așa că o firmă cu un site bun și profil Google completat apare repede în primele rezultate din județ.",
+    ],
+    businesses: [
+      { name: "Crame din zona Huși", need: "prezentare, comenzi, degustări" },
+      { name: "Firme agricole", need: "produse, cerere de ofertă" },
+      { name: "Service-uri auto și construcții", need: "servicii, buton de apel" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, galerie, cerere de ofertă" },
+    ],
+    faqs: [
+      { q: "Lucrați cu firme din Bârlad, Huși sau Negrești?", a: "Da, cu firme din tot județul Vaslui." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei." },
+      { q: "Vă ocupați și de profilul Google?", a: "Da, profilul Google Business complet costă 200 lei." },
+    ],
+  },
+  bistrita: {
+    intro: [
+      "Bistrița are un centru istoric săsesc, industrie (inclusiv producție pentru automotive) și acces spre Colibița, Pasul Tihuța și stațiunea Sângeorz-Băi. Turismul de munte și industria merg în paralel.",
+      "Pensiunile au nevoie de rezervare directă și galerie; firmele din oraș, de pagini clare pe servicii și de un profil Google bine făcut.",
+    ],
+    businesses: [
+      { name: "Pensiuni la Colibița și Tihuța", need: "galerie, disponibilitate, rezervare directă" },
+      { name: "Furnizori industriali", need: "site în engleză, capabilități" },
+      { name: "Restaurante și cafenele din centru", need: "meniu, rezervări" },
+      { name: "Clinici și firme de servicii", need: "programare online, servicii" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni de la Colibița?", a: "Da, cu rezervare directă și galerie mare." },
+      { q: "Lucrați cu firme din Beclean, Năsăud sau Sângeorz-Băi?", a: "Da, cu firme din tot județul Bistrița-Năsăud." },
+      { q: "Faceți site în engleză?", a: "Da, a doua limbă costă 499 lei." },
+    ],
+  },
+  tulcea: {
+    intro: [
+      "Tulcea e poarta Deltei Dunării: de aici pleacă vasele spre Sulina, Crișan și Murighiol, iar turismul de pescuit și de observare a păsărilor aduce vizitatori din țară și din străinătate.",
+      "Pensiunile și ghizii din Deltă trăiesc din rezervări online, iar turiștii aleg după poze, recenzii și cât de ușor rezervă direct.",
+    ],
+    businesses: [
+      { name: "Pensiuni și case de vacanță în Deltă", need: "galerie, prețuri pe sezon, rezervare directă, variantă în engleză" },
+      { name: "Ghizi, excursii cu barca, pescuit", need: "trasee, calendar, rezervare online" },
+      { name: "Restaurante cu pește", need: "meniu, rezervări" },
+      { name: "Firme de servicii din oraș", need: "servicii, profil Google" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru pensiuni din Delta Dunării?", a: "Da, cu rezervare directă și variantă în engleză, ca să nu depinzi doar de platformele cu comision." },
+      { q: "Lucrați cu firme din Sulina, Babadag sau Măcin?", a: "Da, cu firme din tot județul Tulcea." },
+      { q: "Cât costă o limbă în plus?", a: "Fiecare limbă în plus costă 499 lei." },
+    ],
+  },
 };
 
 export function getCityContent(slug: string): CityContent | undefined {
