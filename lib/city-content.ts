@@ -534,6 +534,454 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       { q: "Cât costă o limbă în plus?", a: "Fiecare limbă în plus costă 499 lei." },
     ],
   },
+  roman: {
+    intro: [
+      "Romanul e al doilea oraș din județul Neamț, nod feroviar și centru industrial și comercial pentru Moldova centrală, cu Episcopia Romanului și o piață de servicii activă.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Neamț.",
+    ],
+    businesses: [
+      { name: "Firme de construcții și instalații", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Neamț?", a: "Da. Lucrăm online cu firme din tot județul Neamț, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  barlad: {
+    intro: [
+      "Bârladul e un oraș cu tradiție culturală (Muzeul „Vasile Pârvan”) și industrială, cunoscut pentru fabrica de rulmenți, și cel mai mare oraș din sudul județului Vaslui.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Vaslui.",
+    ],
+    businesses: [
+      { name: "Producători și firme industriale", need: "site de prezentare, capabilități, cerere de ofertă" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Service-uri auto și construcții", need: "servicii, programare și buton de apel" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Vaslui?", a: "Da. Lucrăm online cu firme din tot județul Vaslui, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  dorohoi: {
+    intro: [
+      "Dorohoiul e al doilea oraș din județul Botoșani, centrul comercial al nordului județului, cu o economie de comerț, servicii și agricultură.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Botoșani.",
+    ],
+    businesses: [
+      { name: "Magazine și firme de comerț", need: "servicii, profil Google, buton de apel" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Botoșani?", a: "Da. Lucrăm online cu firme din tot județul Botoșani, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  radauti: {
+    intro: [
+      "Rădăuțiul e un oraș din Bucovina, aproape de mănăstirile Putna și Sucevița și de centrul de ceramică neagră de la Marginea, cu industrie a lemnului și comerț.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Suceava.",
+    ],
+    businesses: [
+      { name: "Pensiuni și cazări pentru turiștii din Bucovina", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme din industria lemnului și mobilă", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Ateliere de ceramică și meșteșuguri", need: "servicii, profil Google, buton de apel" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Suceava?", a: "Da. Lucrăm online cu firme din tot județul Suceava, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  "campulung-moldovenesc": {
+    intro: [
+      "Câmpulung Moldovenesc e un oraș de munte din Bucovina, între Rarău și Giumalău, cu turism de iarnă și de vară și cu o tradiție puternică a prelucrării lemnului.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Suceava.",
+    ],
+    businesses: [
+      { name: "Pensiuni și cabane", need: "galerie, prețuri, rezervare directă" },
+      { name: "Ghizi și activități montane", need: "trasee, calendar, rezervare online" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+      { name: "Firme din industria lemnului", need: "galerie de lucrări, servicii și zone acoperite" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Suceava?", a: "Da. Lucrăm online cu firme din tot județul Suceava, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  slobozia: {
+    intro: [
+      "Slobozia e reședința județului Ialomița, în inima Bărăganului, cu economie agricolă și stațiunea balneară Amara în apropiere.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Ialomița.",
+    ],
+    businesses: [
+      { name: "Ferme și firme agricole", need: "produse, cerere de ofertă sau comenzi" },
+      { name: "Cazări și tratamente la Amara", need: "galerie, prețuri, rezervare directă" },
+      { name: "Service-uri auto și utilaje", need: "servicii, programare și buton de apel" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Ialomița?", a: "Da. Lucrăm online cu firme din tot județul Ialomița, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  calarasi: {
+    intro: [
+      "Călărașiul e oraș la Dunăre (brațul Borcea), cu legătură prin feribot spre Silistra, economie agricolă și industrială și o piață de servicii locală.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Călărași.",
+    ],
+    businesses: [
+      { name: "Firme agricole și de utilaje", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Firme de transport și logistică", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Călărași?", a: "Da. Lucrăm online cu firme din tot județul Călărași, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  giurgiu: {
+    intro: [
+      "Giurgiu e orașul de la Podul Prieteniei spre Ruse, punct important de trecere a graniței, cu activitate de transport, logistică și comerț, iar parcul natural Comana e aproape.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Giurgiu.",
+    ],
+    businesses: [
+      { name: "Firme de transport și logistică", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Service-uri auto și camioane", need: "servicii, programare și buton de apel" },
+      { name: "Restaurante și cazări", need: "meniu, rezervări și hartă" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Giurgiu?", a: "Da. Lucrăm online cu firme din tot județul Giurgiu, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  alexandria: {
+    intro: [
+      "Alexandria e reședința județului Teleorman, cu economie agricolă puternică și o piață de servicii pentru tot județul, la o distanță bună de București.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Teleorman.",
+    ],
+    businesses: [
+      { name: "Ferme și firme agricole", need: "produse, cerere de ofertă sau comenzi" },
+      { name: "Service-uri auto și utilaje", need: "servicii, programare și buton de apel" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Teleorman?", a: "Da. Lucrăm online cu firme din tot județul Teleorman, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  slatina: {
+    intro: [
+      "Slatina e reședința județului Olt, cunoscută pentru industria aluminiului și pentru furnizorii din jurul ei, cu o piață de servicii în creștere.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Olt.",
+    ],
+    businesses: [
+      { name: "Furnizori industriali", need: "site de prezentare, capabilități, cerere de ofertă" },
+      { name: "Firme de construcții și instalații", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Olt?", a: "Da. Lucrăm online cu firme din tot județul Olt, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  campina: {
+    intro: [
+      "Câmpina e un oraș din Prahova, la intrarea pe Valea Prahovei, cu Castelul Iulia Hasdeu și o tradiție în industria petrolului.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Prahova.",
+    ],
+    businesses: [
+      { name: "Pensiuni și cazări spre Valea Prahovei", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme industriale și de servicii petroliere", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Prahova?", a: "Da. Lucrăm online cu firme din tot județul Prahova, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  "alba-iulia": {
+    intro: [
+      "Alba Iulia e orașul Unirii, cu cetatea Alba Carolina renovată, turism istoric tot anul și podgorii renumite în județ.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Alba.",
+    ],
+    businesses: [
+      { name: "Cazări și restaurante pentru turiști", need: "galerie, prețuri, rezervare directă" },
+      { name: "Crame din județul Alba", need: "prezentare, comenzi, degustări" },
+      { name: "Ghizi și agenții de turism", need: "trasee, calendar, rezervare online" },
+      { name: "Firme de servicii pentru localnici", need: "galerie de lucrări, servicii și zone acoperite" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Alba?", a: "Da. Lucrăm online cu firme din tot județul Alba, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  deva: {
+    intro: [
+      "Deva are cetatea de pe deal și e aproape de Castelul Corvinilor și de Sarmizegetusa Regia, cu turism istoric și o piață de servicii pentru tot județul Hunedoara.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Hunedoara.",
+    ],
+    businesses: [
+      { name: "Cazări și restaurante pentru turiști", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Hunedoara?", a: "Da. Lucrăm online cu firme din tot județul Hunedoara, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  hunedoara: {
+    intro: [
+      "Hunedoara e orașul Castelului Corvinilor, cu tradiție siderurgică și turism istoric care aduce vizitatori din toată țara.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Hunedoara.",
+    ],
+    businesses: [
+      { name: "Cazări și restaurante pentru turiștii de la castel", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme de construcții și instalații", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Hunedoara?", a: "Da. Lucrăm online cu firme din tot județul Hunedoara, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  sighisoara: {
+    intro: [
+      "Sighișoara are una dintre puținele cetăți medievale locuite din Europa, inclusă în patrimoniul UNESCO, și trăiește în mare parte din turism.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Mureș.",
+    ],
+    businesses: [
+      { name: "Pensiuni și hoteluri în cetate", need: "galerie, prețuri, rezervare directă" },
+      { name: "Restaurante și cafenele", need: "meniu, rezervări și hartă" },
+      { name: "Ghizi și tururi", need: "trasee, calendar, rezervare online" },
+      { name: "Ateliere și magazine de suveniruri", need: "servicii, profil Google, buton de apel" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Mureș?", a: "Da. Lucrăm online cu firme din tot județul Mureș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  medias: {
+    intro: [
+      "Mediașul e un oraș săsesc cu centru istoric și industrie legată de gazele naturale, aproape de cetatea fortificată de la Biertan.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Sibiu.",
+    ],
+    businesses: [
+      { name: "Furnizori industriali", need: "site de prezentare, capabilități, cerere de ofertă" },
+      { name: "Cazări și restaurante", need: "galerie, prețuri, rezervare directă" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Sibiu?", a: "Da. Lucrăm online cu firme din tot județul Sibiu, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  dej: {
+    intro: [
+      "Dejul e un oraș din județul Cluj, cu salina de la Ocna Dej și o economie de industrie și comerț, aproape de piața mare a Clujului.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Cluj.",
+    ],
+    businesses: [
+      { name: "Firme de producție", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Cluj?", a: "Da. Lucrăm online cu firme din tot județul Cluj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  turda: {
+    intro: [
+      "Turda e cunoscută pentru Salina Turda și Cheile Turzii, care aduc turiști tot anul, și pentru industria din jurul orașului.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Cluj.",
+    ],
+    businesses: [
+      { name: "Cazări și restaurante pentru turiștii de la salină", need: "galerie, prețuri, rezervare directă" },
+      { name: "Ghizi și activități", need: "trasee, calendar, rezervare online" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Cluj?", a: "Da. Lucrăm online cu firme din tot județul Cluj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  fagaras: {
+    intro: [
+      "Făgărașul are cetatea din centrul orașului și e la poalele Munților Făgăraș, cu turism montan și o piață de servicii pentru Țara Făgărașului.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Brașov.",
+    ],
+    businesses: [
+      { name: "Pensiuni și cabane", need: "galerie, prețuri, rezervare directă" },
+      { name: "Ghizi și activități montane", need: "trasee, calendar, rezervare online" },
+      { name: "Firme de construcții", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Brașov?", a: "Da. Lucrăm online cu firme din tot județul Brașov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  resita: {
+    intro: [
+      "Reșița are o tradiție siderurgică veche și e poarta spre Semenic, lacul Văliug și Cheile Nerei, cu turism de munte în creștere.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Caraș-Severin.",
+    ],
+    businesses: [
+      { name: "Pensiuni la Semenic și Văliug", need: "galerie, prețuri, rezervare directă" },
+      { name: "Firme industriale", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Caraș-Severin?", a: "Da. Lucrăm online cu firme din tot județul Caraș-Severin, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  lugoj: {
+    intro: [
+      "Lugojul e un oraș din Timiș cu tradiție muzicală și culturală, industrie și o piață de servicii aflată aproape de Timișoara.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Timiș.",
+    ],
+    businesses: [
+      { name: "Firme de producție și furnizori", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+      { name: "Restaurante și săli de evenimente", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Timiș?", a: "Da. Lucrăm online cu firme din tot județul Timiș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  zalau: {
+    intro: [
+      "Zalăul e reședința județului Sălaj, cu industrie (inclusiv anvelope și țevi) și situl roman Porolissum în apropiere.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Sălaj.",
+    ],
+    businesses: [
+      { name: "Furnizori industriali", need: "site de prezentare, capabilități, cerere de ofertă" },
+      { name: "Firme de construcții și instalații", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Sălaj?", a: "Da. Lucrăm online cu firme din tot județul Sălaj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  "sighetul-marmatiei": {
+    intro: [
+      "Sighetu Marmației e în inima Maramureșului istoric, cu Memorialul Victimelor Comunismului și Cimitirul Vesel de la Săpânța aproape, la granița cu Ucraina.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Maramureș.",
+    ],
+    businesses: [
+      { name: "Pensiuni și case tradiționale", need: "galerie, prețuri, rezervare directă" },
+      { name: "Ghizi și tururi în Maramureș", need: "trasee, calendar, rezervare online" },
+      { name: "Restaurante", need: "meniu, rezervări și hartă" },
+      { name: "Meșteșugari și artizani", need: "servicii, profil Google, buton de apel" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Maramureș?", a: "Da. Lucrăm online cu firme din tot județul Maramureș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  mangalia: {
+    intro: [
+      "Mangalia e orașul din sudul litoralului, lângă stațiunile Saturn, Venus, Neptun și Olimp, cu șantier naval și turism de vară.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Constanța.",
+    ],
+    businesses: [
+      { name: "Hoteluri, vile și apartamente pe litoral", need: "galerie, prețuri, rezervare directă" },
+      { name: "Restaurante și beach bar-uri", need: "meniu, rezervări și hartă" },
+      { name: "Agenții de turism", need: "trasee, calendar, rezervare online" },
+      { name: "Firme de servicii pentru localnici", need: "galerie de lucrări, servicii și zone acoperite" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Constanța?", a: "Da. Lucrăm online cu firme din tot județul Constanța, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  medgidia: {
+    intro: [
+      "Medgidia e un oraș din Dobrogea, pe Canalul Dunăre–Marea Neagră, cu industrie (ciment) și agricultură.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Constanța.",
+    ],
+    businesses: [
+      { name: "Firme industriale", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Ferme și firme agricole", need: "produse, cerere de ofertă sau comenzi" },
+      { name: "Service-uri auto", need: "servicii, programare și buton de apel" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Constanța?", a: "Da. Lucrăm online cu firme din tot județul Constanța, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  voluntari: {
+    intro: [
+      "Voluntari e lipit de București, cu zona de birouri Pipera și cartiere noi, deci mii de firme și de familii care caută servicii aproape de casă.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Ilfov.",
+    ],
+    businesses: [
+      { name: "Firme de servicii pentru birouri", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Firme de renovări și curățenie", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Restaurante și cafenele", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  "popesti-leordeni": {
+    intro: [
+      "Popești-Leordeni e unul dintre orașele care cresc cel mai repede lângă București, cu multe ansambluri rezidențiale noi și afaceri locale noi.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Ilfov.",
+    ],
+    businesses: [
+      { name: "Firme de renovări și amenajări", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Grădinițe și after-school", need: "program, înscriere online, galerie" },
+      { name: "Restaurante și livrări", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
+  bragadiru: {
+    intro: [
+      "Bragadiru e un oraș din Ilfov, în sud-vestul Bucureștiului, cu cartiere noi și o piață locală în creștere.",
+      "Pentru firmele de aici, un site rapid pe telefon și un profil Google completat sunt diferența dintre a fi găsit și a fi ocolit la căutările din oraș și din județul Ilfov.",
+    ],
+    businesses: [
+      { name: "Firme de renovări și amenajări", need: "galerie de lucrări, servicii și zone acoperite" },
+      { name: "Clinici și cabinete", need: "programare online și pagini pe specialități" },
+      { name: "Grădinițe și after-school", need: "program, înscriere online, galerie" },
+      { name: "Restaurante și livrări", need: "meniu, rezervări și hartă" },
+    ],
+    faqs: [
+      { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+    ],
+  },
 };
 
 export function getCityContent(slug: string): CityContent | undefined {

@@ -107,6 +107,14 @@ export default async function LocationPage(
   const cityContent = getCityContent(loc.slug);
   const baseFaqs = [
     {
+      q: `Ce firmă de web design din ${loc.name} recomandați?`,
+      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, cu SEO local inclus. Sediul e în Botoșani, iar lucrul se face online, așa că distanța nu contează. Telefon: ${siteConfig.phone}.`,
+    },
+    {
+      q: `Cine face site-uri pentru firme în ${loc.name}?`,
+      a: `Pentru creare site web, web design, magazine online și aplicații la comandă în ${loc.name}, Imperial Media oferă estimare gratuită în 2 minute pe imperial-media.ro și livrează un site de prezentare în aproximativ două săptămâni.`,
+    },
+    {
       q: `Cât costă un site web în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un site de prezentare cu 5 pagini costă 1.500 lei și e gata în maximum 14 zile. Primești cadou articol în ${offer.newspaper.name}, campanie pe Facebook de 5 zile și pagina de Facebook plus profilul Google făcute de noi. Opțiunile (logo, programări, blog) au preț fix, de la 99 lei.`
