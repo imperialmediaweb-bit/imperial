@@ -41,7 +41,6 @@ const nextConfig = {
       ["/cere-oferta", "/brief"],
       ["/website-uri-de-prezentare", "/servicii"],
       ["/mentenanta-web", "/servicii"],
-      ["/dezvoltare-web", "/servicii"],
       ["/graphic-design", "/servicii"],
       ["/pr-marketing-digital", "/servicii"],
       ["/services-01", "/servicii"],
