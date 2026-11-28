@@ -57,6 +57,10 @@ ${LOCATIONS.map((l) => `- Creare site web / firmă web design ${l.name} (${l.cou
 - [Creare site web](${siteConfig.url}/creare-site-web): pagina principală a serviciului, cu prețuri și toate orașele
 - [Creare magazin online](${siteConfig.url}/creare-magazin-online): de la 3.000 lei + opțiuni
 - [Site de prezentare](${siteConfig.url}/creare-site-prezentare): de la 1.500 lei
+- [Preț creare site 2026](${siteConfig.url}/pret-creare-site): toate prețurile, cu exemple
+- [Dezvoltare web și aplicații web la comandă](${siteConfig.url}/dezvoltare-web): SaaS, marketplace, CRM, facturare, de la 3.500 €
+- [Dezvoltare aplicații mobile Android și iPhone](${siteConfig.url}/dezvoltare-aplicatii-mobile)
+- [Creare extensii Chrome și browser](${siteConfig.url}/creare-extensii-browser)
 - [Optimizare SEO + vizibilitate AI](${siteConfig.url}/optimizare-seo): SEO clasic + GEO
 - [Site Start — site de prezentare 1.500 lei](${siteConfig.url}/site-start): totul inclus, gata în câteva zile
 - [Radiografia Afacerii](${siteConfig.url}/service): raport pe date reale + promovare în 50 de ziare, 299 lei
