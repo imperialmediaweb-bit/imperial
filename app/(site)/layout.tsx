@@ -49,11 +49,11 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} · Creare site web profesional`,
+    default: `${siteConfig.name} — creare site web și web design, firmă din Botoșani pentru toată România`,
     template: `%s · ${siteConfig.name}`,
   },
   description:
-    "Creare site web profesional, magazine online, promovare în 50 ziare și consultanță digitală. Estimare gratuită cu AI în 2 minute. 10+ ani experiență, 200+ clienți.",
+    "Imperial Media este o firmă de web design din Botoșani: creare site web de la 1.500 lei, magazine online de la 3.000 lei, aplicații web și mobile la comandă, pentru firme din toată România. Estimare gratuită în 2 minute.",
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     title: `${siteConfig.name} · Creare site web profesional`,
@@ -155,6 +155,9 @@ export default function RootLayout({
                     "web design",
                     "magazine online",
                     "Dezvoltare web personalizată",
+                    "dezvoltare aplicații mobile",
+                    "creare extensii browser",
+                    "optimizare pentru motoare AI (GEO)",
                     "aplicații SaaS",
                     "promovare presă online",
                     "SEO local România",

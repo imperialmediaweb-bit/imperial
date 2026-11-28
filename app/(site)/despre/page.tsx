@@ -7,7 +7,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { IconBadge } from "@/components/IconBadge";
 
 export const metadata = {
-  title: "Despre noi — Imperial Media",
+  title: "Despre Imperial Media — firmă de web design din Botoșani",
   description:
     "Cu peste 10 ani experiență, 384+ proiecte livrate și parteneriatul cu rețeaua Media Expres, de 50 de ziare online, Imperial Media construiește site-uri, magazine online și campanii care aduc clienți reali.",
 };

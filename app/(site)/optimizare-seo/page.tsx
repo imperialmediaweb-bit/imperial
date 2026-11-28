@@ -7,7 +7,7 @@ import { ServiceLanding } from "@/components/ServiceLanding";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Optimizare SEO + vizibilitate în AI (ChatGPT, Gemini) | Imperial Media",
+  title: "Optimizare SEO + vizibilitate în AI (ChatGPT, Gemini)",
   description:
     "Optimizare SEO pentru site-uri și afaceri locale din România: tehnic, conținut, autoritate prin presă (rețeaua parteneră Media Expres, 50 de ziare) și GEO — vizibilitate în ChatGPT, Gemini, Perplexity.",
   alternates: { canonical: `${siteConfig.url}/optimizare-seo` },

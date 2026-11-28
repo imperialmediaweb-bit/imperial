@@ -7,7 +7,7 @@ import { ServiceLanding } from "@/components/ServiceLanding";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Creare Magazin Online — de la 3.000 lei, opțiuni la alegere | Imperial Media",
+  title: "Creare Magazin Online — de la 3.000 lei, opțiuni la alegere",
   description:
     "Creare magazin online în România: plăți cu cardul, integrare curieri cu AWB automat, facturare automată. Prețuri transparente de la 1.200€, custom pe tehnologii de ultimă generație. Promovare în 50 de ziare inclusă.",
   alternates: { canonical: `${siteConfig.url}/creare-magazin-online` },
