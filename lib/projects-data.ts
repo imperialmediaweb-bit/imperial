@@ -369,7 +369,7 @@ export const importedProjects: ImportedProject[] = [
     "slug": "site-parohie-biserica-botosani",
     "categories": ["Dezvoltare Web", "Website de Prezentare", "Biserică / Parohie", "Donații Online", "SEO", "PWA"],
     "image": null,
-    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg"],
+    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg", "/proiecte/parohia-sf-teodora/home.jpg", "/proiecte/parohia-sf-teodora/campanie-donatii.jpg", "/proiecte/parohia-sf-teodora/biserica-se-ridica.jpg", "/proiecte/parohia-sf-teodora/biserica-3d.jpg", "/proiecte/parohia-sf-teodora/ce-zidesti.jpg", "/proiecte/parohia-sf-teodora/cat-costa-zidirea.jpg", "/proiecte/parohia-sf-teodora/formular-donatie.jpg", "/proiecte/parohia-sf-teodora/mobil.jpg", "/proiecte/parohia-sf-teodora/blog.jpg"],
     "externalUrl": "https://parohiasfteodoradelasihla.ro",
     "excerpt": "Site complet pentru o parohie ortodoxă din Botoșani care își ridică prima biserică: donații online cu cardul și prin transfer (de la 10 cărămizi, 2,90 lei bucata), campanie de construire cu o machetă 3D a bisericii care se ridică la donații reale, pomelnice și acatiste, program liturgic, blog și aplicație instalabilă (PWA) cu notificări. Optimizat SEO și pentru asistenții AI (ChatGPT, Gemini, Claude)."
   }

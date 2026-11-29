@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
 };
 
-const COVER = "/proiecte/parohia-sf-teodora/cover.jpg";
+const P = "/proiecte/parohia-sf-teodora";
 
 export default function CreareSiteBisericaPage() {
   return (
@@ -75,10 +75,47 @@ export default function CreareSiteBisericaPage() {
           title: "Studiu de caz: Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani",
           body: (
             <>
-              <Link href="/proiecte/site-parohie-biserica-botosani" className="group block overflow-hidden rounded-xl border border-white/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={COVER} alt="Site de parohie cu donații online — Parohia Sf. Teodora de la Sihla" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-              </Link>
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
+                <video
+                  src={`${P}/prezentare.mp4`}
+                  poster={`${P}/prezentare-poster.jpg`}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="aspect-video w-full"
+                >
+                  Prezentare video — site de parohie cu donații online.
+                </video>
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {[
+                  { f: "formular-donatie.jpg", a: "Formular de donații online — card sau transfer" },
+                  { f: "cat-costa-zidirea.jpg", a: "Tabel transparent: cât costă zidirea bisericii" },
+                  { f: "mobil.jpg", a: "Site de parohie pe telefon — donație din câteva atingeri" },
+                ].map((s) => (
+                  <Link key={s.f} href="/proiecte/site-parohie-biserica-botosani" className="group block overflow-hidden rounded-lg border border-white/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`${P}/${s.f}`} alt={s.a} loading="lazy" className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                  </Link>
+                ))}
+              </div>
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                  __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "VideoObject",
+                    name: "Prezentare video — site de parohie cu donații online (Parohia Sf. Teodora de la Sihla)",
+                    description:
+                      "Ce am construit pentru o parohie: donații online cu cardul și prin transfer, biserica 3D care se ridică la donații reale, tabel transparent de costuri, aplicație instalabilă și blog automat din Facebook.",
+                    thumbnailUrl: `${siteConfig.url}${P}/prezentare-poster.jpg`,
+                    contentUrl: `${siteConfig.url}${P}/prezentare.mp4`,
+                    uploadDate: "2026-11-29",
+                    duration: "PT37S",
+                    publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
+                  }),
+                }}
+              />
               <p className="mt-4">
                 Parohie nou înființată din Botoșani, care își ridică prima biserică. Am construit un
                 site cu <strong className="text-text">donații online de la 10 cărămizi (2,90 lei bucata)</strong>,

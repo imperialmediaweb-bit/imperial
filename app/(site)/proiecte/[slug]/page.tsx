@@ -38,12 +38,24 @@ import {
 } from "@/lib/project-overrides";
 import { siteConfig } from "@/lib/site";
 
+/** „PT1M11S” → 71 */
+function secundeVideo(iso?: string): number | null {
+  const m = iso?.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!m || (!m[1] && !m[2])) return null;
+  return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
+}
+
 /** Date structurate pentru o pagină de proiect — citare în Google + AI. */
 function projectJsonLd(
   p: { title: string; slug: string; excerpt?: string; wpImages?: string[]; externalUrl?: string; categories?: string[] },
   study: {
-    tagline?: string; industry?: string; year?: string; faq?: Array<{ question: string; answer: string }>;
-    video?: { src: string; poster: string; title: string; description: string; durationIso: string; uploadDate: string };
+    tagline?: string;
+    industry?: string;
+    year?: string;
+    faq?: Array<{ question: string; answer: string }>;
+    video?: string;
+    videoPoster?: string;
+    videoDuration?: string;
     gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
   },
 ) {
@@ -83,13 +95,12 @@ function projectJsonLd(
     graph.push({
       "@context": "https://schema.org",
       "@type": "VideoObject",
-      name: study.video.title,
-      description: study.video.description,
-      thumbnailUrl: abs(study.video.poster),
-      contentUrl: abs(study.video.src),
-      uploadDate: study.video.uploadDate,
-      duration: study.video.durationIso,
-      inLanguage: "ro",
+      name: `Prezentare video — ${p.title}`,
+      description: study.tagline || p.excerpt || `Prezentarea proiectului ${p.title}, realizat de Imperial Media.`,
+      thumbnailUrl: `${siteConfig.url}${study.videoPoster || p.wpImages?.[0] || ""}`,
+      contentUrl: `${siteConfig.url}${study.video}`,
+      uploadDate: "2026-11-29",
+      ...(study.videoDuration ? { duration: study.videoDuration } : {}),
       publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
     });
   }
@@ -328,6 +339,35 @@ export default async function ProjectDetailPage(
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* VIDEO DE PREZENTARE */}
+      {study.video && (
+        <section className="container-app pb-16 pt-4">
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="font-jmono text-[11px] tracking-[0.2em] text-brand-magenta">VIDEO</span>
+              <span className="h-px w-14 bg-gradient-to-r from-brand-orange to-brand-magenta" />
+              <span className="font-jmono text-[10px] uppercase tracking-[0.3em] text-white/60">Prezentarea proiectului</span>
+            </div>
+            <h2 className="mb-6 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-tight">
+              Vezi ce am construit{secundeVideo(study.videoDuration) ? <> — <span className="font-serifd italic text-gradient">în {secundeVideo(study.videoDuration)} de secunde</span></> : null}
+            </h2>
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_100px_-30px_rgba(139,47,247,0.45)]">
+              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-inset ring-white/10" />
+              <video
+                src={study.video}
+                poster={study.videoPoster}
+                controls
+                playsInline
+                preload="none"
+                className="aspect-video w-full"
+              >
+                Browserul tău nu redă video.
+              </video>
             </div>
           </div>
         </section>
@@ -675,33 +715,6 @@ export default async function ProjectDetailPage(
                   )}
                 </div>
               </footer>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* VIDEO DE PREZENTARE */}
-      {study.video && (
-        <section className="relative py-20">
-          <div className="container-app max-w-5xl">
-            <div className="text-center">
-              <span className="chip">Video</span>
-              <h2 className="section-title mt-4 mx-auto">
-                Prezentare <span className="text-gradient">proiect</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-text-muted">{study.video.description}</p>
-            </div>
-            <div className="mt-10 overflow-hidden rounded-2xl border border-bg-border bg-bg-card shadow-card">
-              <video
-                controls
-                preload="none"
-                playsInline
-                poster={study.video.poster}
-                className="aspect-video w-full"
-                aria-label={study.video.title}
-              >
-                <source src={study.video.src} type="video/mp4" />
-              </video>
             </div>
           </div>
         </section>

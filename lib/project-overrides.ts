@@ -33,8 +33,10 @@ export type ProjectOverride = {
   };
   // Servicii livrate (pt. bara de meta)
   services?: string[];
-  // Video de prezentare (fișier din /public)
-  video?: { src: string; poster: string; title: string; description: string; durationIso: string; uploadDate: string };
+  // Video de prezentare a proiectului (mp4 din /public) + poster + durată ISO 8601
+  video?: string;
+  videoPoster?: string;
+  videoDuration?: string; // ex: "PT37S"
   // Galerie cu explicații, pe grupe (înlocuiește galeria simplă din wpImages)
   gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
 };
@@ -100,14 +102,9 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "SEO (Lighthouse)", value: "100", hint: "Audit pe zece pagini" },
     ],
     testimonial: undefined,
-    video: {
-      src: "/proiecte/teona-ariana/prezentare.mp4",
-      poster: "/proiecte/teona-ariana/prezentare-poster.jpg",
-      title: "Prezentare: site și panou de administrare pentru Asociația Teona Ariana",
-      description: "Tur de 71 de secunde prin site-ul public (donații, 3,5%, firme, proiecte, mobil) și prin panoul de administrare (tablou de bord, donații, CRM pentru firme, e-mail integrat, editor, cifre, coduri QR).",
-      durationIso: "PT1M11S",
-      uploadDate: "2026-11-29",
-    },
+    video: "/proiecte/teona-ariana/prezentare.mp4",
+    videoPoster: "/proiecte/teona-ariana/prezentare-poster.jpg",
+    videoDuration: "PT1M11S",
     gallery: [
       { group: "Site public", src: "/proiecte/teona-ariana/acasa.jpg", title: "Prima pagină", caption: "Misiunea asociației, cifrele editabile din panou și butonul de donație mereu la vedere." },
       { group: "Site public", src: "/proiecte/teona-ariana/acasa-sustine.jpg", title: "Toate felurile de a ajuta", caption: "Card, SMS, 3,5%, campanie de ziua ta, voluntariat și sponsorizare, într-o singură secțiune." },
@@ -171,6 +168,9 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "Aplicație instalabilă (PWA)", count: "Da" },
       { label: "Panou de administrare", count: "Da" },
     ],
+    video: "/proiecte/parohia-sf-teodora/prezentare.mp4",
+    videoPoster: "/proiecte/parohia-sf-teodora/prezentare-poster.jpg",
+    videoDuration: "PT37S",
     client: "Parohia Sf. Cuv. Teodora de la Sihla",
     industry: "Biserică / Parohie",
     year: "2026",
