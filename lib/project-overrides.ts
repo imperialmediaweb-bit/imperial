@@ -36,6 +36,41 @@ export type ProjectOverride = {
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
+  "site-parohie-biserica-botosani": {
+    tagline:
+      "Site complet pentru o parohie ortodoxă din Botoșani care își ridică prima biserică: donații online, o machetă 3D a bisericii care se ridică la donații reale, pomelnice și acatiste, program liturgic și aplicație instalabilă.",
+    challenge:
+      "Parohia abia se înființase și trebuia să strângă fonduri pentru prima ei biserică, de la credincioși care donează mai ales de pe telefon. Site-ul trebuia să inspire încredere, să facă donația simplă (de la câteva zeci de lei) și transparentă, și să fie găsit în Google și recomandat de asistenții AI pentru „site de parohie / site de biserică”.",
+    solution:
+      "Am construit de la zero un site pe Next.js cu donații online — card prin Stripe și transfer bancar — de la 10 cărămizi (2,90 lei bucata), o campanie de construire cu o machetă 3D a bisericii care se ridică pe măsură ce vin donațiile reale, tabel transparent de costuri, pomelnice și acatiste, program liturgic, blog alimentat automat din Facebook și o aplicație instalabilă (PWA) cu notificări. Site-ul e optimizat SEO și pregătit pentru citare de către ChatGPT, Gemini și Claude (date structurate, FAQ, llms.txt, robots care primește roboții AI).",
+    highlights: [
+      "Donații online (card Stripe + transfer)",
+      "Machetă 3D care se ridică la donații reale",
+      "De la 10 cărămizi (2,90 lei/bucata)",
+      "Pomelnice și acatiste",
+      "Program liturgic",
+      "Aplicație instalabilă (PWA) + notificări",
+      "SEO + vizibilitate în ChatGPT, Gemini, Claude",
+      "Blog alimentat automat din Facebook",
+    ],
+    client: "Parohia Sf. Cuv. Teodora de la Sihla",
+    industry: "Biserică / Parohie",
+    year: "2026",
+    services: ["Dezvoltare web", "Donații online", "SEO & vizibilitate AI", "PWA", "Design UI/UX"],
+    technologies: ["Next.js", "React", "TypeScript", "Stripe", "Three.js", "PostgreSQL"],
+    faq: [
+      {
+        question: "Faceți site-uri pentru parohii și biserici?",
+        answer:
+          "Da. Acest proiect este un site de parohie cu donații online, campanie de construire a bisericii, pomelnice și acatiste, program liturgic și aplicație instalabilă.",
+      },
+      {
+        question: "Cum donează oamenii pentru biserică?",
+        answer:
+          "Online, cu cardul (securizat prin Stripe) sau prin transfer bancar, de la 10 cărămizi (29 lei). Numele donatorului este pomenit la Sfânta Liturghie.",
+      },
+    ],
+  },
   "site-clinica-sfantul-gheorghe-botosani": {
     tagline:
       "Site complet pentru un spital privat nou din Botoșani: programări online, pagină pentru fiecare medic, asistent virtual AI și panou de administrare.",

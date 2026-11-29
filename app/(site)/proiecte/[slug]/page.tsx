@@ -36,6 +36,57 @@ import {
   getDefaultCaseStudy,
   extractYearFromImages,
 } from "@/lib/project-overrides";
+import { siteConfig } from "@/lib/site";
+
+/** Date structurate pentru o pagină de proiect — citare în Google + AI. */
+function projectJsonLd(
+  p: { title: string; slug: string; excerpt?: string; wpImages?: string[]; externalUrl?: string; categories?: string[] },
+  study: { tagline?: string; industry?: string; year?: string; faq?: Array<{ question: string; answer: string }> },
+) {
+  const url = `${siteConfig.url}/proiecte/${p.slug}`;
+  const img = p.wpImages?.[0]
+    ? p.wpImages[0].startsWith("http")
+      ? p.wpImages[0]
+      : `${siteConfig.url}${p.wpImages[0]}`
+    : undefined;
+  const graph: any[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": `${url}#project`,
+      name: p.title,
+      headline: p.title,
+      url,
+      ...(img ? { image: img } : {}),
+      description: study.tagline || p.excerpt || `Proiect realizat de Imperial Media: ${p.title}`,
+      ...(p.externalUrl ? { sameAs: p.externalUrl } : {}),
+      ...(p.categories?.length ? { keywords: p.categories.join(", ") } : {}),
+      ...(study.industry ? { about: study.industry } : {}),
+      creator: { "@type": "ProfessionalService", name: "Imperial Media", url: siteConfig.url },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Acasă", item: siteConfig.url },
+        { "@type": "ListItem", position: 2, name: "Proiecte", item: `${siteConfig.url}/proiecte` },
+        { "@type": "ListItem", position: 3, name: p.title, item: url },
+      ],
+    },
+  ];
+  if (study.faq?.length) {
+    graph.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: study.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+  return graph;
+}
 
 export function generateStaticParams() {
   return importedProjects.map((p) => ({ slug: p.slug }));
@@ -52,6 +103,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       override?.tagline ??
       p.excerpt ??
       `Proiect realizat de Imperial Media: ${p.title}`,
+    alternates: { canonical: `/proiecte/${p.slug}` },
+    keywords: p.categories,
     openGraph: {
       title: p.title,
       description: override?.tagline ?? p.excerpt ?? "",
@@ -106,6 +159,12 @@ export default async function ProjectDetailPage(
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd(p, study)).replace(/<\/script/gi, "<\\/script"),
+        }}
+      />
       {/* HERO */}
       <section className="relative overflow-hidden pb-20 pt-10 sm:pt-16">
         <Aurora />
