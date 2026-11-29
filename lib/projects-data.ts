@@ -43,7 +43,7 @@ export const importedProjects: ImportedProject[] = [
     ],
     "mobileImages": ["/proiecte/valeriu-iftime/mobil-home.jpg", "/proiecte/valeriu-iftime/mobil-atlas.jpg", "/proiecte/valeriu-iftime/mobil-proiect.jpg"],
     "videos": [
-      { "src": "/proiecte/valeriu-iftime/prezentare-site.mp4", "poster": "/proiecte/valeriu-iftime/prezentare-site-poster.jpg", "titlu": "Prezentarea site-ului: paginile, Atlasul 3D și PDF-urile" },
+      { "src": "/proiecte/valeriu-iftime/prezentare-site.mp4", "poster": "/proiecte/valeriu-iftime/prezentare-site-poster.jpg", "titlu": "Prezentarea proiectului, cu voce: site-ul, Atlasul 3D și PDF-urile" },
       { "src": "/proiecte/valeriu-iftime/atlas-prezentare.mp4", "poster": "/proiecte/valeriu-iftime/atlas-prezentare-poster.jpg", "titlu": "Prezentarea cu voce din Atlasul economic (fragment)" },
       { "src": "/proiecte/valeriu-iftime/reel-atlas.mp4", "poster": "/proiecte/valeriu-iftime/reel-atlas-poster.jpg", "titlu": "Reel pentru rețelele sociale", "vertical": true }
     ],
