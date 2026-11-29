@@ -33,7 +33,8 @@ export const metadata: Metadata = {
 };
 
 const STUDIU = "/proiecte/atlas-economic-3d-botosani";
-const COVER = "/proiecte/valeriu-iftime/atlas.jpg";
+const VIDEO = "/proiecte/valeriu-iftime/prezentare-site.mp4";
+const POSTER = "/proiecte/valeriu-iftime/prezentare-site-poster.jpg";
 
 export default function CreareSitePersoanaPublicaPage() {
   return (
@@ -80,14 +81,14 @@ export default function CreareSitePersoanaPublicaPage() {
           title: "Studiu de caz: Atlas Economic 3D pentru județul Botoșani",
           body: (
             <>
-              <Link href={STUDIU} className="group block overflow-hidden rounded-xl border border-white/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={COVER}
-                  alt="Atlasul economic 3D al județului Botoșani — platformă de proiecte pentru o persoană publică"
-                  className="w-full transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-              </Link>
+              <video
+                src={VIDEO}
+                poster={POSTER}
+                controls
+                playsInline
+                preload="none"
+                className="aspect-video w-full rounded-xl border border-white/10 bg-black"
+              />
               <p className="mt-4">
                 O platformă cu <strong className="text-text">Atlas economic 3D pentru 78 de localități</strong>,{" "}
                 <strong className="text-text">69 de proiecte</strong> prezentate cu cifre reale, prezentare
