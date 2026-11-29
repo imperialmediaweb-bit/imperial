@@ -22,7 +22,7 @@ export const importedProjects: ImportedProject[] = [
     "key": "valeriu-iftime",
     "title": "Valeriu Iftime — Atlas Economic 3D",
     "slug": "platforma-valeriu-iftime-atlas-economic-botosani",
-    "categories": ["Dezvoltare Web", "Aplicații Web", "Hărți 3D și date", "AI", "SEO"],
+    "categories": ["Persoană publică / Instituții", "Dezvoltare Web", "Aplicații Web", "Hărți 3D și date", "AI", "SEO"],
     "image": null,
     "wpImages": [
       "/proiecte/valeriu-iftime/cover.jpg",

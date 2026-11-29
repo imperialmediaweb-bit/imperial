@@ -36,6 +36,7 @@ export async function GET() {
     { url: `${base}/optimizare-seo`, priority: "0.8", freq: "monthly" },
     { url: `${base}/contact`, priority: "0.5", freq: "monthly" },
     { url: `${base}/creare-site-biserica`, priority: "0.85", freq: "monthly" },
+    { url: `${base}/creare-site-persoana-publica`, priority: "0.85", freq: "monthly" },
     { url: `${base}/termeni`, priority: "0.2", freq: "yearly" },
     { url: `${base}/confidentialitate`, priority: "0.2", freq: "yearly" },
   ];

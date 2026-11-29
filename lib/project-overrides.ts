@@ -199,6 +199,11 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     ],
     faq: [
       {
+        question: "Faceți site pentru persoane publice sau instituții?",
+        answer:
+          "Da. Facem site-uri pentru primari, președinți de consilii județene, aleși locali și instituții publice, cu proiectele pe hartă, pagină pentru fiecare proiect, PDF-uri automate și panou de actualizare. Detalii pe pagina imperial-media.ro/creare-site-persoana-publica.",
+      },
+      {
         question: "De unde vin datele din Atlas?",
         answer:
           "Din surse publice: recensămintele INS, Planul de amenajare a teritoriului județean Botoșani, OpenStreetMap pentru drumuri și NASA pentru luminile de noapte. Proiectele vin de pe site, verificate de echipa consiliului. Ce e estimare are semnul MODEL.",
