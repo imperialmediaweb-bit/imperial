@@ -41,7 +41,11 @@ import { siteConfig } from "@/lib/site";
 /** Date structurate pentru o pagină de proiect — citare în Google + AI. */
 function projectJsonLd(
   p: { title: string; slug: string; excerpt?: string; wpImages?: string[]; externalUrl?: string; categories?: string[] },
-  study: { tagline?: string; industry?: string; year?: string; faq?: Array<{ question: string; answer: string }> },
+  study: {
+    tagline?: string; industry?: string; year?: string; faq?: Array<{ question: string; answer: string }>;
+    video?: { src: string; poster: string; title: string; description: string; durationIso: string; uploadDate: string };
+    gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
+  },
 ) {
   const url = `${siteConfig.url}/proiecte/${p.slug}`;
   const img = p.wpImages?.[0]
@@ -74,6 +78,29 @@ function projectJsonLd(
       ],
     },
   ];
+  const abs = (u: string) => (u.startsWith("http") ? u : `${siteConfig.url}${u}`);
+  if (study.video) {
+    graph.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: study.video.title,
+      description: study.video.description,
+      thumbnailUrl: abs(study.video.poster),
+      contentUrl: abs(study.video.src),
+      uploadDate: study.video.uploadDate,
+      duration: study.video.durationIso,
+      inLanguage: "ro",
+      publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
+    });
+  }
+  if (study.gallery?.length) {
+    graph[0].image = study.gallery.map((g) => ({
+      "@type": "ImageObject",
+      contentUrl: abs(g.src),
+      name: g.title,
+      caption: g.caption,
+    }));
+  }
   if (study.faq?.length) {
     graph.push({
       "@context": "https://schema.org",
@@ -653,8 +680,78 @@ export default async function ProjectDetailPage(
         </section>
       )}
 
+      {/* VIDEO DE PREZENTARE */}
+      {study.video && (
+        <section className="relative py-20">
+          <div className="container-app max-w-5xl">
+            <div className="text-center">
+              <span className="chip">Video</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Prezentare <span className="text-gradient">proiect</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-text-muted">{study.video.description}</p>
+            </div>
+            <div className="mt-10 overflow-hidden rounded-2xl border border-bg-border bg-bg-card shadow-card">
+              <video
+                controls
+                preload="none"
+                playsInline
+                poster={study.video.poster}
+                className="aspect-video w-full"
+                aria-label={study.video.title}
+              >
+                <source src={study.video.src} type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* GALERIE CU EXPLICAȚII, PE GRUPE */}
+      {study.gallery && study.gallery.length > 0 && (
+        <section className="relative py-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Galerie</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Ce am <span className="text-gradient">construit</span>
+              </h2>
+            </div>
+            {Array.from(new Set(study.gallery.map((g) => g.group))).map((grup) => (
+              <div key={grup} className="mt-14">
+                <h3 className="text-2xl font-semibold text-text">{grup}</h3>
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  {study.gallery!.filter((g) => g.group === grup).map((g) => (
+                    <figure
+                      key={g.src}
+                      className="group overflow-hidden rounded-2xl border border-bg-border bg-bg-card shadow-card transition hover:-translate-y-1 hover:border-brand-orange/50"
+                    >
+                      <a href={g.src} target="_blank" rel="noopener" className="block overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={g.src}
+                          alt={`${g.title} — ${g.caption}`}
+                          loading="lazy"
+                          width={1600}
+                          height={1000}
+                          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </a>
+                      <figcaption className="p-5">
+                        <p className="font-semibold text-text">{g.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-text-muted">{g.caption}</p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* GALERIE — fără duplicate hero image */}
-      {galleryImages.length > 0 && (
+      {!study.gallery && galleryImages.length > 0 && (
         <section className="relative py-20">
           <div className="container-app max-w-6xl">
             <div className="text-center">

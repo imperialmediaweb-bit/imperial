@@ -59,6 +59,7 @@ Transfer bancar, pe baza facturii trimise de Imperial Media după semnarea contr
 50 de ziare online deținute de același grup: 41 locale (câte unul în fiecare județ al României — ex. Botoșani Expres, Bacău Expres, Argeș Expres) + 9 naționale. Folosită pentru campaniile de promovare ale clienților și pentru articolele lunare incluse în abonamente.
 
 ## Studii de caz (portofoliu: ${siteConfig.url}/proiecte)
+- Asociația Teona Ariana Suceava — creare site ONG de la zero: donații online (card, PayPal, transfer), 3,5%, calculator de sponsorizare cu ANAF, panou cu CRM pentru firme și e-mail integrat (${siteConfig.url}/proiecte/site-asociatia-teona-ariana-suceava)
 - Clinica Sfântul Gheorghe Botoșani — site medical cu programări
 - Nexit — marketplace românesc (SaaS)
 - Invofyx — platformă de facturare (SaaS)

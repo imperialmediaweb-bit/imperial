@@ -16,13 +16,13 @@ export type ImportedProject = {
 export const importedProjects: ImportedProject[] = [
   {
     "key": "teona-ariana",
-    "title": "Asociația Teona Ariana Suceava — Site pentru Copii cu Nevoi Speciale",
+    "title": "Creare site ONG: Asociația Teona Ariana Suceava",
     "slug": "site-asociatia-teona-ariana-suceava",
-    "categories": ["Dezvoltare Web", "Website de Prezentare", "SEO"],
+    "categories": ["Dezvoltare Web", "Site ONG", "Donații Online", "CRM", "Panou de Administrare", "SEO"],
     "image": null,
-    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/home.jpg"],
+    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/admin-firme.jpg"],
     "externalUrl": "https://teona-ariana.ro",
-    "excerpt": "Site complet pentru Asociația Teona Ariana din Suceava, care sprijină copiii cu autism, sindrom Down și alte nevoi speciale: donații online cu card și PayPal, donație lunară prin SMS (SUSTIN la 8835), redirecționarea celor 3,5%, campanii (Tabăra RESPIRO, Casa Teona), pagină de voluntariat și sponsorizări pentru firme."
+    "excerpt": "Site de ONG scris de la zero pentru Asociația Teona Ariana din Suceava: donații online cu cardul, PayPal și transfer, donație lunară, 3,5%, calculator de sponsorizare cu date ANAF și contract generat pe loc, plus panou de administrare cu CRM pentru firme, e-mail integrat, donatori, rapoarte și editor de conținut."
   },
   {
     "key": "clinica-sf-gheorghe",

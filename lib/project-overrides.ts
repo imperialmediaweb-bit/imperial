@@ -33,9 +33,111 @@ export type ProjectOverride = {
   };
   // Servicii livrate (pt. bara de meta)
   services?: string[];
+  // Video de prezentare (fișier din /public)
+  video?: { src: string; poster: string; title: string; description: string; durationIso: string; uploadDate: string };
+  // Galerie cu explicații, pe grupe (înlocuiește galeria simplă din wpImages)
+  gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
+  "site-asociatia-teona-ariana-suceava": {
+    tagline:
+      "Creare site ONG de la zero pentru Asociația Teona Ariana Suceava: donații online cu cardul, PayPal și transfer, donație lunară, redirecționarea a 3,5% și sponsorizări pentru firme, plus un panou de administrare cu CRM pentru firme, e-mail integrat, rapoarte și editor de conținut.",
+    challenge:
+      "Asociația sprijină copii cu dizabilități din Suceava (Tabăra RESPIRO, Casa Teona) și avea un site WordPress cu temă și Elementor: donațiile treceau printr-un modul separat, fiecare cifră sau text schimbat cerea un mesaj către dezvoltator, iar relația cu firmele sponsoare se ținea în e-mailuri și tabele. Era nevoie de un site care să strângă bani mai ușor, pe telefon, și de un loc în care echipa să lucreze singură: donatori, firme, contracte, formulare, conținut.",
+    solution:
+      "Am scris site-ul de la zero, pe Next.js și TypeScript, și am mutat tot conținutul vechi: 35 de pagini, 31 de proiecte și 389 de fișiere media, cu redirecționări de pe adresele vechi. Partea publică are donații online (card prin Stripe, PayPal, transfer bancar anunțat de donator, donație lunară cu oprire din contul donatorului), SMS, redirecționarea a 3,5% (Formularul 230 online sau pe hârtie) și o pagină pentru firme cu calculator de sponsorizare care completează datele firmei din CUI, direct de la ANAF, și generează contractul pe loc. În spate am construit un panou de administrare complet: tablou de bord cu „de făcut acum”, donații și donatori cu canalul din care a venit fiecare (Facebook, Google, e-mail, QR), CRM pentru firme pe coloane, e-mailuri trimise firmelor din panou cu deschideri, clicuri și răspunsurile lor primite tot acolo, registru de contracte, rapoarte PDF, conturi cu roluri, editor pentru blog, campanii și tabere, cifrele și textele site-ului editabile, sponsori, documente, coduri QR, listă de presă, radar de finanțări și aplicație instalabilă pe telefon.",
+    highlights: [
+      "Site scris de la zero, fără temă WordPress",
+      "Donații: card (Stripe), PayPal, transfer bancar",
+      "Donație lunară, oprită de donator din contul lui",
+      "Redirecționare 3,5% — Formularul 230",
+      "Calculator de sponsorizare cu date de la ANAF",
+      "Contract de sponsorizare generat pe loc (Word/PDF)",
+      "CRM pentru firme, pe coloane",
+      "E-mail integrat: trimis, deschis, răspuns — în panou",
+      "Canalul fiecărei donații (Facebook, Google, QR, e-mail)",
+      "Panou cu roluri și conturi separate",
+      "Editor pentru blog, campanii și tabere",
+      "Aplicație instalabilă (PWA) pentru panou",
+    ],
+    results: [
+      { label: "Pagini publice", value: "33" },
+      { label: "Pagini în panoul de administrare", value: "38" },
+      { label: "Fișiere media migrate", value: "389" },
+      { label: "Accesibilitate și SEO (Lighthouse)", value: "100" },
+    ],
+    client: "Asociația Teona Ariana Suceava",
+    industry: "Non-profit / ONG",
+    year: "2026",
+    duration: undefined,
+    teamSize: undefined,
+    objectives: [
+      "Donație simplă de pe telefon, cu toate căile de plată la vedere",
+      "Firmele să afle singure cât pot sponsoriza și să primească contractul pe loc",
+      "Echipa asociației să schimbe singură cifrele, textele, pozele și sponsorii",
+      "Toată relația cu firmele (e-mailuri, răspunsuri, contracte) într-un singur loc",
+      "Să se vadă de unde vin donatorii, ca banii de reclame să fie judecați corect",
+      "Site găsit în Google și citat corect de ChatGPT, Gemini și Claude",
+    ],
+    process: [
+      { title: "Inventar și migrare", description: "Am exportat site-ul WordPress, am curățat datele personale și am mutat paginile, proiectele și pozele într-o structură nouă." },
+      { title: "Site public", description: "Design nou, gândit întâi pentru telefon, după caietul de sarcini al asociației: donații, 3,5%, firme, voluntariat, proiecte." },
+      { title: "Plăți și firme", description: "Stripe, PayPal, transfer bancar, calculatorul cu ANAF și contractul generat automat." },
+      { title: "Panou de administrare", description: "CRM, e-mail integrat, donatori, rapoarte, editor de conținut, conturi cu roluri — construite pe cererile echipei." },
+      { title: "Probe și lansare", description: "Scenarii automate de verificare pentru plăți, formulare și panou, apoi lansare pe domeniul asociației." },
+    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Stripe", "PayPal", "Resend", "MailerLite", "Cloudinary", "Cloudflare R2", "ANAF API", "Google Analytics 4", "Railway"],
+    services: ["Creare site web de la zero", "Donații online", "Panou de administrare și CRM", "Integrare e-mail", "SEO și optimizare pentru AI", "Migrare din WordPress"],
+    deliverables: [
+      { label: "Pagini publice", count: "33" },
+      { label: "Pagini în panou", count: "38" },
+      { label: "Proiecte migrate", count: "31" },
+      { label: "Fișiere media migrate", count: "389" },
+    ],
+    metrics: [
+      { label: "Accesibilitate (Lighthouse)", value: "100", hint: "Audit pe zece pagini" },
+      { label: "SEO (Lighthouse)", value: "100", hint: "Audit pe zece pagini" },
+    ],
+    testimonial: undefined,
+    video: {
+      src: "/proiecte/teona-ariana/prezentare.mp4",
+      poster: "/proiecte/teona-ariana/prezentare-poster.jpg",
+      title: "Prezentare: site și panou de administrare pentru Asociația Teona Ariana",
+      description: "Tur de 71 de secunde prin site-ul public (donații, 3,5%, firme, proiecte, mobil) și prin panoul de administrare (tablou de bord, donații, CRM pentru firme, e-mail integrat, editor, cifre, coduri QR).",
+      durationIso: "PT1M11S",
+      uploadDate: "2026-11-29",
+    },
+    gallery: [
+      { group: "Site public", src: "/proiecte/teona-ariana/acasa.jpg", title: "Prima pagină", caption: "Misiunea asociației, cifrele editabile din panou și butonul de donație mereu la vedere." },
+      { group: "Site public", src: "/proiecte/teona-ariana/acasa-sustine.jpg", title: "Toate felurile de a ajuta", caption: "Card, SMS, 3,5%, campanie de ziua ta, voluntariat și sponsorizare, într-o singură secțiune." },
+      { group: "Site public", src: "/proiecte/teona-ariana/doneaza.jpg", title: "Donații online", caption: "Card prin Stripe, PayPal în euro sau transfer bancar; o dată sau lunar." },
+      { group: "Site public", src: "/proiecte/teona-ariana/redirectionare.jpg", title: "Redirecționează 3,5%", caption: "Formularul 230 completat online sau descărcat pentru hârtie, cu pașii explicați." },
+      { group: "Site public", src: "/proiecte/teona-ariana/firme-calculator.jpg", title: "Calculator pentru firme", caption: "Firma scrie CUI-ul; denumirea, sediul și cifrele din bilanț vin de la ANAF, iar contractul de sponsorizare iese pe loc." },
+      { group: "Site public", src: "/proiecte/teona-ariana/proiecte.jpg", title: "Proiecte și tabere", caption: "Fiecare tabără cu pagina și galeria ei; pozele urcate din panou apar singure." },
+      { group: "Site public", src: "/proiecte/teona-ariana/casa-teona.jpg", title: "Casa Teona", caption: "Pagina centrului de zi, cu text editabil de asociație din panou." },
+      { group: "Site public", src: "/proiecte/teona-ariana/voluntar.jpg", title: "Devino voluntar", caption: "Formular care intră direct în baza de voluntari din panou." },
+      { group: "Site public", src: "/proiecte/teona-ariana/mobil.jpg", title: "Pe telefon", caption: "Prima pagină, meniul și pagina de donații pe mobil." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-bord.jpg", title: "Tablou de bord", caption: "„De făcut acum”: cereri noi, firme care au răspuns, transferuri de confirmat; apoi banii lunii și cât vine lunar." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-donatii.jpg", title: "Donații", caption: "Fiecare donație cu metoda de plată și canalul din care a venit omul: Facebook, Google, e-mail, cod QR sau direct." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-donatori.jpg", title: "Donatori", caption: "Istoricul fiecărui donator, segmente („s-au oprit”, „donatori mari”) și export pentru Excel." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-firme.jpg", title: "CRM pentru firme", caption: "Firmele se mută singure între coloane — de contactat, așteaptă răspuns, au răspuns, contract semnat — după ultimul e-mail." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-firma-mesaje.jpg", title: "E-mail integrat cu firmele", caption: "Discuția cu o firmă: ce s-a trimis, dacă l-a deschis, ce a răspuns și atașamentele, direct în panou." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-email-nou.jpg", title: "E-mail nou către firme", caption: "Același mesaj către mai multe firme, fiecare cu e-mailul ei, cu atașamente și campanii de pe site." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-cereri.jpg", title: "Cereri", caption: "Mesajele din formulare (contact, voluntariat, sponsorizare, 3,5%) într-o singură listă, cu filtru de spam." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-editor.jpg", title: "Editor de conținut", caption: "Blog, campanii și tabere scrise ca într-un document: formatare, linkuri, poze, video YouTube și Facebook." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-cifre.jpg", title: "Cifrele site-ului", caption: "Asociația schimbă singură cifrele; se actualizează pe toate paginile deodată." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-qr.jpg", title: "Coduri QR pentru afișe", caption: "Coduri etichetate pe locuri, ca în panou să se vadă care afiș a adus donatori." },
+    ],
+    faq: [
+      { question: "Cât costă crearea unui site pentru un ONG?", answer: "Depinde de ce trebuie să facă site-ul: un site de prezentare costă mai puțin decât unul cu donații online, CRM și panou de administrare ca acesta. Îți facem o ofertă după o discuție despre ce are nevoie asociația ta." },
+      { question: "Poate un site de ONG să primească donații online cu cardul?", answer: "Da. Site-ul Asociației Teona Ariana primește donații cu cardul prin Stripe, prin PayPal și prin transfer bancar, o dată sau lunar; donatorul își poate opri singur donația lunară din contul lui." },
+      { question: "Ce face panoul de administrare?", answer: "Echipa asociației vede donațiile și donatorii, ține relația cu firmele într-un CRM, trimite și primește e-mailuri cu firmele din panou, generează contracte de sponsorizare, scrie articole și campanii și schimbă singură cifrele, textele și sponsorii de pe site." },
+      { question: "Cum ajută site-ul firmele care vor să sponsorizeze?", answer: "Firma scrie CUI-ul, iar datele ei vin automat de la ANAF; calculatorul arată cât poate direcționa din impozitul pe profit, iar contractul de sponsorizare se generează pe loc, în Word sau PDF." },
+      { question: "Site-ul a fost făcut pe WordPress?", answer: "Nu. Vechiul site era pe WordPress; cel nou a fost scris de la zero pe Next.js, iar conținutul vechi a fost migrat cu redirecționări de pe adresele vechi." },
+      { question: "Poate asociația să modifice singură site-ul?", answer: "Da: cifrele, textele paginilor principale, articolele, campaniile, taberele cu pozele lor, echipa, aparițiile în presă, sponsorii și documentele de descărcat se schimbă din panou, fără dezvoltator." },
+    ],
+  },
   "site-parohie-biserica-botosani": {
     tagline:
       "Site complet pentru o parohie ortodoxă din Botoșani care își ridică prima biserică: donații online, o machetă 3D a bisericii care se ridică la donații reale, pomelnice și acatiste, program liturgic și aplicație instalabilă.",
