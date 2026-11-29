@@ -92,7 +92,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { title: "Panou de administrare", description: "CRM, e-mail integrat, donatori, rapoarte, editor de conținut, conturi cu roluri — construite pe cererile echipei." },
       { title: "Probe și lansare", description: "Scenarii automate de verificare pentru plăți, formulare și panou, apoi lansare pe domeniul asociației." },
     ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Stripe", "PayPal", "Resend", "MailerLite", "Cloudinary", "Cloudflare R2", "ANAF API", "Google Analytics 4", "Railway"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe", "PayPal", "ANAF API", "MailerLite", "Cloudinary", "Google Analytics 4", "Găzduire în cloud", "Fișiere criptate"],
     services: ["Creare site web de la zero", "Donații online", "Panou de administrare și CRM", "Integrare e-mail", "SEO și optimizare pentru AI", "Migrare din WordPress"],
     deliverables: [
       { label: "Pagini publice", count: "33" },
