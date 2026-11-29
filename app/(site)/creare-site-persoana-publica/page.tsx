@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
 };
 
-const STUDIU = "/proiecte/atlas-economic-3d-botosani";
+const STUDIU = "/proiecte/site-prezentare-valeriuiftime-ro";
 const VIDEO = "/proiecte/valeriu-iftime/prezentare-site.mp4";
 const POSTER = "/proiecte/valeriu-iftime/prezentare-site-poster.jpg";
 
@@ -78,7 +78,7 @@ export default function CreareSitePersoanaPublicaPage() {
           ),
         },
         {
-          title: "Studiu de caz: Atlas Economic 3D pentru județul Botoșani",
+          title: "Studiu de caz: valeriuiftime.ro, site de prezentare cu Atlas economic 3D",
           body: (
             <>
               <video

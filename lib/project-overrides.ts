@@ -98,9 +98,9 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       },
     ],
   },
-  "atlas-economic-3d-botosani": {
+  "site-prezentare-valeriuiftime-ro": {
     tagline:
-      "Concept și implementare Imperial Media: proiectele unui județ pe o hartă 3D, cu prezentare cu voce și PDF-uri automate.",
+      "Site de prezentare făcut de Imperial Media: proiectele pe pagini și pe hartă, Atlas economic 3D, prezentare cu voce și PDF-uri automate.",
     challenge:
       "Consiliul Județean Botoșani are zeci de proiecte în lucru, de la drumuri rapide spre A7 și cale ferată până la apă, energie, parcuri industriale și un spital nou. Președintele avea nevoie ca toate să fie înțelese ușor de cetățeni, presă și investitori, cu cifre reale și surse, mereu la zi, și ca echipa consiliului să le poată verifica și completa singură, fără programator.",
     solution:
