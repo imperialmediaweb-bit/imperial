@@ -3,12 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight, Zap } from "lucide-react";
 import { ProjectsListClient } from "@/components/ProjectsList";
 import { FeaturedShowcase } from "@/components/proiecte/FeaturedShowcase";
+import { Showreel } from "@/components/proiecte/Showreel";
+import { PortfolioSeo } from "@/components/proiecte/PortfolioSeo";
 import { importedProjects } from "@/lib/projects-data";
 
 export const metadata = {
-  title: "Proiecte — Portofoliu Imperial Media",
+  title: "Proiecte — Portofoliu Imperial Media (site-uri pentru parohii, ONG-uri, clinici și firme)",
   description:
-    "Portofoliu Imperial Media: peste 200 de proiecte realizate pentru clienți reali — site-uri de prezentare, magazine online, branding și promovare.",
+    "Portofoliu Imperial Media: peste 200 de proiecte reale — site-uri pentru parohii și biserici, ONG-uri și asociații, clinici medicale, magazine online și platforme. Firmă din Botoșani, pentru toată România.",
+  alternates: { canonical: "/proiecte" },
 };
 
 const mono = "font-jmono text-[10px] uppercase tracking-[0.3em] text-white/60";
@@ -57,6 +60,8 @@ export default function ProiectePage() {
         </div>
       </section>
 
+      <Showreel />
+
       <FeaturedShowcase />
 
       {/* ───── toate proiectele ───── */}
@@ -71,6 +76,8 @@ export default function ProiectePage() {
         </h2>
       </div>
       <ProjectsListClient />
+
+      <PortfolioSeo />
 
       {/* ───── CTA final ───── */}
       <section className="section relative">
