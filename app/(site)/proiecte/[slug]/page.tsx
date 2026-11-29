@@ -354,7 +354,7 @@ export default async function ProjectDetailPage(
               <span className="font-jmono text-[10px] uppercase tracking-[0.3em] text-white/60">Prezentarea proiectului</span>
             </div>
             <h2 className="mb-6 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-tight">
-              Vezi ce am construit{secundeVideo(study.videoDuration) ? <> — <span className="font-serifd italic text-gradient">în {secundeVideo(study.videoDuration)} de secunde</span></> : null}
+              Vezi ce am construit{secundeVideo(study.videoDuration) ? <> — <span className="font-serifd italic text-gradient">în {(secundeVideo(study.videoDuration) ?? 0) >= 100 ? `${Math.round((secundeVideo(study.videoDuration) ?? 0) / 60)} minute` : `${secundeVideo(study.videoDuration)} de secunde`}</span></> : null}
             </h2>
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_100px_-30px_rgba(139,47,247,0.45)]">
               <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-inset ring-white/10" />
