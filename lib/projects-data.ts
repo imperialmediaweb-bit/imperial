@@ -53,13 +53,13 @@ export const importedProjects: ImportedProject[] = [
   },
   {
     "key": "teona-ariana",
-    "title": "Asociația Teona Ariana Suceava — Site pentru Copii cu Nevoi Speciale",
+    "title": "Creare site ONG: Asociația Teona Ariana Suceava",
     "slug": "site-asociatia-teona-ariana-suceava",
-    "categories": ["Dezvoltare Web", "Website de Prezentare", "SEO"],
+    "categories": ["Dezvoltare Web", "Site ONG", "Donații Online", "CRM", "Panou de Administrare", "SEO"],
     "image": null,
-    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/home.jpg"],
+    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/admin-firme.jpg"],
     "externalUrl": "https://teona-ariana.ro",
-    "excerpt": "Site complet pentru Asociația Teona Ariana din Suceava, care sprijină copiii cu autism, sindrom Down și alte nevoi speciale: donații online cu card și PayPal, donație lunară prin SMS (SUSTIN la 8835), redirecționarea celor 3,5%, campanii (Tabăra RESPIRO, Casa Teona), pagină de voluntariat și sponsorizări pentru firme."
+    "excerpt": "Site de ONG scris de la zero pentru Asociația Teona Ariana din Suceava: donații online cu cardul, PayPal și transfer, donație lunară, 3,5%, calculator de sponsorizare cu date ANAF și contract generat pe loc, plus panou de administrare cu CRM pentru firme, e-mail integrat, donatori, rapoarte și editor de conținut."
   },
   {
     "key": "clinica-sf-gheorghe",
@@ -406,7 +406,7 @@ export const importedProjects: ImportedProject[] = [
     "slug": "site-parohie-biserica-botosani",
     "categories": ["Dezvoltare Web", "Website de Prezentare", "Biserică / Parohie", "Donații Online", "SEO", "PWA"],
     "image": null,
-    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg"],
+    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg", "/proiecte/parohia-sf-teodora/home.jpg", "/proiecte/parohia-sf-teodora/campanie-donatii.jpg", "/proiecte/parohia-sf-teodora/biserica-se-ridica.jpg", "/proiecte/parohia-sf-teodora/biserica-3d.jpg", "/proiecte/parohia-sf-teodora/ce-zidesti.jpg", "/proiecte/parohia-sf-teodora/cat-costa-zidirea.jpg", "/proiecte/parohia-sf-teodora/formular-donatie.jpg", "/proiecte/parohia-sf-teodora/mobil.jpg", "/proiecte/parohia-sf-teodora/blog.jpg"],
     "externalUrl": "https://parohiasfteodoradelasihla.ro",
     "excerpt": "Site complet pentru o parohie ortodoxă din Botoșani care își ridică prima biserică: donații online cu cardul și prin transfer (de la 10 cărămizi, 2,90 lei bucata), campanie de construire cu o machetă 3D a bisericii care se ridică la donații reale, pomelnice și acatiste, program liturgic, blog și aplicație instalabilă (PWA) cu notificări. Optimizat SEO și pentru asistenții AI (ChatGPT, Gemini, Claude)."
   }

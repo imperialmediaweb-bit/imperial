@@ -5,6 +5,7 @@ import { ProjectsListClient } from "@/components/ProjectsList";
 import { FeaturedShowcase } from "@/components/proiecte/FeaturedShowcase";
 import { Showreel } from "@/components/proiecte/Showreel";
 import { PortfolioSeo } from "@/components/proiecte/PortfolioSeo";
+import { FeaturedVideoCase } from "@/components/proiecte/FeaturedVideoCase";
 import { importedProjects } from "@/lib/projects-data";
 
 export const metadata = {
@@ -61,6 +62,8 @@ export default function ProiectePage() {
       </section>
 
       <Showreel />
+
+      <FeaturedVideoCase />
 
       <FeaturedShowcase />
 
