@@ -33,6 +33,10 @@ export type ProjectOverride = {
   };
   // Servicii livrate (pt. bara de meta)
   services?: string[];
+  // Video de prezentare a proiectului (mp4 din /public) + poster + durată ISO 8601
+  video?: string;
+  videoPoster?: string;
+  videoDuration?: string; // ex: "PT37S"
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
@@ -69,6 +73,9 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "Aplicație instalabilă (PWA)", count: "Da" },
       { label: "Panou de administrare", count: "Da" },
     ],
+    video: "/proiecte/parohia-sf-teodora/prezentare.mp4",
+    videoPoster: "/proiecte/parohia-sf-teodora/prezentare-poster.jpg",
+    videoDuration: "PT37S",
     client: "Parohia Sf. Cuv. Teodora de la Sihla",
     industry: "Biserică / Parohie",
     year: "2026",

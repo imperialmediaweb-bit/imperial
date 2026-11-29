@@ -41,7 +41,15 @@ import { siteConfig } from "@/lib/site";
 /** Date structurate pentru o pagină de proiect — citare în Google + AI. */
 function projectJsonLd(
   p: { title: string; slug: string; excerpt?: string; wpImages?: string[]; externalUrl?: string; categories?: string[] },
-  study: { tagline?: string; industry?: string; year?: string; faq?: Array<{ question: string; answer: string }> },
+  study: {
+    tagline?: string;
+    industry?: string;
+    year?: string;
+    faq?: Array<{ question: string; answer: string }>;
+    video?: string;
+    videoPoster?: string;
+    videoDuration?: string;
+  },
 ) {
   const url = `${siteConfig.url}/proiecte/${p.slug}`;
   const img = p.wpImages?.[0]
@@ -74,6 +82,19 @@ function projectJsonLd(
       ],
     },
   ];
+  if (study.video) {
+    graph.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: `Prezentare video — ${p.title}`,
+      description: study.tagline || p.excerpt || `Prezentarea proiectului ${p.title}, realizat de Imperial Media.`,
+      thumbnailUrl: `${siteConfig.url}${study.videoPoster || p.wpImages?.[0] || ""}`,
+      contentUrl: `${siteConfig.url}${study.video}`,
+      uploadDate: "2026-11-29",
+      ...(study.videoDuration ? { duration: study.videoDuration } : {}),
+      publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
+    });
+  }
   if (study.faq?.length) {
     graph.push({
       "@context": "https://schema.org",
@@ -301,6 +322,35 @@ export default async function ProjectDetailPage(
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* VIDEO DE PREZENTARE */}
+      {study.video && (
+        <section className="container-app pb-16 pt-4">
+          <div className="mx-auto max-w-5xl">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="font-jmono text-[11px] tracking-[0.2em] text-brand-magenta">VIDEO</span>
+              <span className="h-px w-14 bg-gradient-to-r from-brand-orange to-brand-magenta" />
+              <span className="font-jmono text-[10px] uppercase tracking-[0.3em] text-white/60">Prezentarea proiectului</span>
+            </div>
+            <h2 className="mb-6 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-tight">
+              Vezi ce am construit — <span className="font-serifd italic text-gradient">în 37 de secunde</span>
+            </h2>
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_100px_-30px_rgba(139,47,247,0.45)]">
+              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-inset ring-white/10" />
+              <video
+                src={study.video}
+                poster={study.videoPoster}
+                controls
+                playsInline
+                preload="none"
+                className="aspect-video w-full"
+              >
+                Browserul tău nu redă video.
+              </video>
             </div>
           </div>
         </section>
