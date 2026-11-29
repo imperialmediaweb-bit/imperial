@@ -275,8 +275,21 @@ export default async function ProjectDetailPage(
               </div>
             </div>
 
-            <div className="relative">
-              {heroImage && (
+            <div className={study.video ? "relative pb-14" : "relative"}>
+              {study.video ? (
+                <div className="relative overflow-hidden rounded-3xl border border-bg-border bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_rgba(255,46,154,0.3)]">
+                  <video
+                    src={study.video}
+                    poster={study.videoPoster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full"
+                  >
+                    Prezentare video a proiectului.
+                  </video>
+                </div>
+              ) : heroImage && (
                 <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-bg-border bg-bg-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_rgba(255,107,26,0.25)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -339,35 +352,6 @@ export default async function ProjectDetailPage(
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* VIDEO DE PREZENTARE */}
-      {study.video && (
-        <section className="container-app pb-16 pt-4">
-          <div className="mx-auto max-w-5xl">
-            <div className="mb-6 flex items-center gap-4">
-              <span className="font-jmono text-[11px] tracking-[0.2em] text-brand-magenta">VIDEO</span>
-              <span className="h-px w-14 bg-gradient-to-r from-brand-orange to-brand-magenta" />
-              <span className="font-jmono text-[10px] uppercase tracking-[0.3em] text-white/60">Prezentarea proiectului</span>
-            </div>
-            <h2 className="mb-6 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-tight">
-              Vezi ce am construit{secundeVideo(study.videoDuration) ? <> — <span className="font-serifd italic text-gradient">în {(secundeVideo(study.videoDuration) ?? 0) >= 100 ? `${Math.round((secundeVideo(study.videoDuration) ?? 0) / 60)} minute` : `${secundeVideo(study.videoDuration)} de secunde`}</span></> : null}
-            </h2>
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_40px_100px_-30px_rgba(139,47,247,0.45)]">
-              <div className="pointer-events-none absolute -inset-px rounded-2xl ring-1 ring-inset ring-white/10" />
-              <video
-                src={study.video}
-                poster={study.videoPoster}
-                controls
-                playsInline
-                preload="none"
-                className="aspect-video w-full"
-              >
-                Browserul tău nu redă video.
-              </video>
             </div>
           </div>
         </section>
