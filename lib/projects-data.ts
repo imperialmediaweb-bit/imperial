@@ -27,8 +27,10 @@ export const importedProjects: ImportedProject[] = [
     "wpImages": [
       "/proiecte/valeriu-iftime/cover.jpg",
       "/proiecte/valeriu-iftime/atlas.jpg",
+      "/proiecte/valeriu-iftime/atlas-simulare.jpg",
       "/proiecte/valeriu-iftime/atlas-proiect.jpg",
-      "/proiecte/valeriu-iftime/atlas-localitate.jpg",
+      "/proiecte/valeriu-iftime/atlas-fisa.jpg",
+      "/proiecte/valeriu-iftime/home-proiecte.jpg",
       "/proiecte/valeriu-iftime/harta.jpg",
       "/proiecte/valeriu-iftime/proiecte.jpg",
       "/proiecte/valeriu-iftime/proiect.jpg",
@@ -36,10 +38,12 @@ export const importedProjects: ImportedProject[] = [
       "/proiecte/valeriu-iftime/prezentare-apa.jpg",
       "/proiecte/valeriu-iftime/pdf-coperta.jpg",
       "/proiecte/valeriu-iftime/pdf-cj.jpg",
-      "/proiecte/valeriu-iftime/pdf-marile-proiecte.jpg"
+      "/proiecte/valeriu-iftime/pdf-marile-proiecte.jpg",
+      "/proiecte/valeriu-iftime/activitate.jpg"
     ],
     "mobileImages": ["/proiecte/valeriu-iftime/mobil-home.jpg", "/proiecte/valeriu-iftime/mobil-atlas.jpg", "/proiecte/valeriu-iftime/mobil-proiect.jpg"],
     "videos": [
+      { "src": "/proiecte/valeriu-iftime/prezentare-site.mp4", "poster": "/proiecte/valeriu-iftime/prezentare-site-poster.jpg", "titlu": "Prezentarea site-ului: paginile, Atlasul 3D și PDF-urile" },
       { "src": "/proiecte/valeriu-iftime/atlas-prezentare.mp4", "poster": "/proiecte/valeriu-iftime/atlas-prezentare-poster.jpg", "titlu": "Prezentarea cu voce din Atlasul economic (fragment)" },
       { "src": "/proiecte/valeriu-iftime/reel-atlas.mp4", "poster": "/proiecte/valeriu-iftime/reel-atlas-poster.jpg", "titlu": "Reel pentru rețelele sociale", "vertical": true }
     ],

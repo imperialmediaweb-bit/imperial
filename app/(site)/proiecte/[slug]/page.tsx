@@ -316,10 +316,11 @@ export default async function ProjectDetailPage(
                 Proiectul <span className="text-gradient">în mișcare</span>
               </h2>
             </div>
-            <div
-              className={`mt-10 grid items-start gap-6 ${p.videos.some((v) => v.vertical) && p.videos.some((v) => !v.vertical) ? "lg:grid-cols-[1fr_300px]" : ""}`}
-            >
-              {p.videos.map((v) => (
+            {(() => {
+              const vids = p.videos ?? [];
+              const orizontale = vids.filter((v) => !v.vertical);
+              const verticale = vids.filter((v) => v.vertical);
+              const clip = (v: NonNullable<typeof p.videos>[number]) => (
                 <figure
                   key={v.src}
                   className={`overflow-hidden rounded-3xl border border-bg-border bg-bg-card shadow-card ${v.vertical ? "mx-auto w-full max-w-[300px]" : ""}`}
@@ -334,8 +335,22 @@ export default async function ProjectDetailPage(
                   />
                   <figcaption className="px-5 py-3 text-sm text-text-subtle">{v.titlu}</figcaption>
                 </figure>
-              ))}
-            </div>
+              );
+              return (
+                <div className={`mt-10 grid items-start gap-6 ${orizontale.length && verticale.length ? "lg:grid-cols-[1fr_300px]" : ""}`}>
+                  {orizontale.length > 0 && (
+                    <div className="grid gap-6">
+                      {orizontale.map(clip)}
+                    </div>
+                  )}
+                  {verticale.length > 0 && (
+                    <div className="grid gap-6">
+                      {verticale.map(clip)}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </section>
       )}
