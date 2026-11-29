@@ -96,7 +96,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
   },
   "platforma-valeriu-iftime-atlas-economic-botosani": {
     tagline:
-      "Toate proiectele unui consiliu județean pe o hartă 3D: Atlas economic pentru 78 de localități, prezentare cu voce, PDF-uri generate automat și un panou din care echipa CJ își actualizează singură datele.",
+      "Proiectele unui județ pe o hartă 3D, cu prezentare cu voce și PDF-uri generate automat.",
     challenge:
       "Consiliul Județean Botoșani are zeci de proiecte în lucru, de la drumuri rapide spre A7 și cale ferată până la apă, energie, parcuri industriale și un spital nou. Președintele avea nevoie ca toate să fie înțelese ușor de cetățeni, presă și investitori, cu cifre reale și surse, mereu la zi, și ca echipa consiliului să le poată verifica și completa singură, fără programator.",
     solution:
@@ -118,8 +118,8 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "Domenii strategice", value: "12" },
       { label: "PDF-uri generate automat", value: "90+" },
     ],
-    client: "Valeriu Iftime, președinte CJ Botoșani",
-    industry: "Administrație publică",
+    client: "Valeriu Iftime",
+    industry: "Administrație",
     year: "2026",
     // Fără „durată” și „echipă” generice: se ascund (șablonul le-ar pune din oficiu).
     duration: "",
