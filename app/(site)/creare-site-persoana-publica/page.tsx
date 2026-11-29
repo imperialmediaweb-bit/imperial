@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
 };
 
-const STUDIU = "/proiecte/platforma-valeriu-iftime-atlas-economic-botosani";
+const STUDIU = "/proiecte/atlas-economic-3d-botosani";
 const COVER = "/proiecte/valeriu-iftime/atlas.jpg";
 
 export default function CreareSitePersoanaPublicaPage() {
@@ -77,7 +77,7 @@ export default function CreareSitePersoanaPublicaPage() {
           ),
         },
         {
-          title: "Studiu de caz: Valeriu Iftime, președintele Consiliului Județean Botoșani",
+          title: "Studiu de caz: Atlas Economic 3D pentru județul Botoșani",
           body: (
             <>
               <Link href={STUDIU} className="group block overflow-hidden rounded-xl border border-white/10">
