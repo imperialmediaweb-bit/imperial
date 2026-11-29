@@ -192,7 +192,7 @@ const DEMO_REPORT: ServiceReport = {
         "Sistem de recenzii: QR pe fiecare cutie + mesaj după comandă",
         "OFFLINE: flyer cu QR spre meniu în fiecare comandă livrată + parteneriat cu 2 hoteluri din zonă pentru recomandări",
       ],
-      investment: "~700€",
+      investment: "~3.500 lei",
       impact: "Apari în căutări, comenzile nu mai depind de telefon",
     },
     {
@@ -204,7 +204,7 @@ const DEMO_REPORT: ServiceReport = {
         "Google Ads local pe „kebab Botoșani” — buget mic, 300 lei/lună, doar la orele de comenzi",
         "OFFLINE: seară de degustare pentru firmele din zonă (catering de birou = comenzi recurente)",
       ],
-      investment: "~400€ + 300 lei/lună ads",
+      investment: "~2.000 lei + 300 lei/lună ads",
       impact: "+15–20 comenzi/lună din clienți complet noi",
     },
     {
@@ -216,7 +216,7 @@ const DEMO_REPORT: ServiceReport = {
         "Catering pentru evenimente și birouri — pagină dedicată pe site",
         "OFFLINE: sponsorizare echipă locală de juniori — logo pe tricouri, comenzi de la părinți",
       ],
-      investment: "~250€",
+      investment: "~1.200 lei",
       impact: "Clientul ocazional devine abonatul tău neoficial",
     },
     {
@@ -228,7 +228,7 @@ const DEMO_REPORT: ServiceReport = {
         "Al doilea val de presă + topuri culinare locale — consolidezi poziția în AI",
         "OFFLINE: colaborare cu Bizz Club Botoșani — networking-ul local aduce evenimente private",
       ],
-      investment: "~450€",
+      investment: "~2.200 lei",
       impact: "De la „kebab-ul de cartier” la primele 3 nume din oraș",
     },
   ],
@@ -261,7 +261,7 @@ export default function ExempluRaportPage() {
         <div className="mx-auto mt-10 max-w-5xl rounded-3xl border border-bg-border bg-bg-card bg-card-gradient p-8 text-center shadow-card">
           <h2 className="font-display text-2xl font-extrabold text-text">Așa arată și al tău — pe cifrele tale.</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-text-muted">
-            Raportul complet + articolul de promovare publicat în 50 de ziare online (pachetul de publicare de 300€, inclus).
+            Raportul complet + articolul de promovare publicat în 50 de ziare online (pachetul de publicare de 1.500 lei, inclus).
             Iar suma plătită se scade integral din orice pachet comanzi în 30 de zile.
           </p>
           <Link href="/service" className="btn-primary mt-5 inline-flex justify-center">

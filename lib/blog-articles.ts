@@ -122,7 +122,7 @@ const GENERAL_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "cat-costa-magazin-online-romania",
-    title: "Preț magazin online 2026: cât costă REAL în România (1.200-4.500€)",
+    title: "Preț magazin online 2026: cât costă REAL în România (6.000–22.500 lei)",
     description: "Prețuri reale pe fiecare tip de magazin online: platformă, plăți, livrare, mentenanță. Ce include fiecare buget și de unde vin costurile ascunse.",
     category: "E-commerce",
     date: "2026-08-16",
@@ -235,7 +235,7 @@ Cea mai rapidă metodă de vizibilitate în ${loc.county}:
 - **50+ linkuri dofollow** → boost SEO masiv
 - Distribuire pe Facebook-ul fiecărei publicații
 - Raport complet în 24h
-- Preț: **200€** per campanie (sau **GRATUIT** la orice site nou)
+- Preț: **1.500 lei** per campanie (sau **GRATUIT** la orice site nou)
 - Includ și ziar local din ${loc.county}: ${loc.name} Expres
 
 ## 4. Social media activ
@@ -249,13 +249,13 @@ Nu trebuie să fii pe TOATE platformele — alege 1-2:
 
 Dacă vrei rezultate IMEDIATE:
 - Campanii locale targetate pe ${loc.name} și ${loc.county}
-- Buget recomandat: 200-500€/lună
-- ROI tipic: 3-5x (la fiecare 1€ investit, câștigi 3-5€)
+- Buget recomandat: 1.000–2.500 lei/lună
+- ROI tipic: 3-5x (la fiecare leu investit, câștigi 3–5 lei)
 
 ## Plan de acțiune pentru afaceri din ${loc.name}
 
 **Luna 1:** Google Business + Site profesional (de la 1.500 lei)
-**Luna 2:** Campanie 50 ziare + Facebook activ (gratuit la site + 0€)
+**Luna 2:** Campanie 50 ziare + Facebook activ (gratuit la site)
 **Luna 3+:** SEO + conținut lunar (administrare de la 100 lei/lună)
 
 **Rezultat estimat:** +30-50% vizibilitate locală în 3 luni.
@@ -307,24 +307,24 @@ Vrei Facebook Ads? Ai nevoie de landing page. Vrei Google Ads? Ai nevoie de site
 
 [Primește estimare gratuită →](/brief)`,
 
-    "cat-costa-magazin-online-romania": `Răspunsul scurt: în România, în 2026, un magazin online profesional costă între **1.200€ și 4.500€** ca investiție inițială, plus **50-150€/lună** întreținere. Mai jos ai defalcarea exactă, ca să știi ce primești la fiecare buget — și unde se ascund costurile despre care nu-ți spune nimeni.
+    "cat-costa-magazin-online-romania": `Răspunsul scurt: în România, în 2026, un magazin online profesional costă între **6.000 lei și 22.500 lei** ca investiție inițială, plus **250–750 lei/lună** întreținere. Mai jos ai defalcarea exactă, ca să știi ce primești la fiecare buget — și unde se ascund costurile despre care nu-ți spune nimeni.
 
 ## Prețuri reale pe tipuri de magazin online
 
-- **1.200-1.800€** — magazin de pornire: până la ~50 de produse, plăți cu cardul, design adaptat pe brand, livrare prin curier integrată manual. Suficient pentru un business la început care vinde o gamă restrânsă.
-- **1.800-3.000€** — magazinul standard serios: sute de produse, integrare curieri (AWB automat), facturare automată, filtre și căutare, blog pentru SEO. Aici se află majoritatea magazinelor care chiar vând.
-- **3.000-4.500€+** — magazin avansat: mii de produse, import automat de la furnizori, abonamente, configuratoare, integrare cu gestiunea (SmartBill, Oblio), multi-limbă.
+- **6.000–9.000 lei** — magazin de pornire: până la ~50 de produse, plăți cu cardul, design adaptat pe brand, livrare prin curier integrată manual. Suficient pentru un business la început care vinde o gamă restrânsă.
+- **9.000–15.000 lei** — magazinul standard serios: sute de produse, integrare curieri (AWB automat), facturare automată, filtre și căutare, blog pentru SEO. Aici se află majoritatea magazinelor care chiar vând.
+- **15.000–22.500 lei+** — magazin avansat: mii de produse, import automat de la furnizori, abonamente, configuratoare, integrare cu gestiunea (SmartBill, Oblio), multi-limbă.
 
 ## Costurile pe care ți le spune abia factura
 
 - **Procesatorul de plăți**: 1-2% + 0,5-1 leu pe tranzacție (Stripe, Netopia, PayU). Nu e evitabil — e costul încasării.
-- **Hosting**: 5-30€/lună la volum normal. La noi, primul an e inclus.
-- **Mentenanța**: 50-150€/lună — actualizări, backup, mici modificări. Un magazin neîntreținut se strică în 6-12 luni, garantat.
-- **Marketing la lansare**: fără buget de promovare, un magazin nou nu are trafic. Calculează minim 200-500€/lună primele 3 luni sau folosește campania de presă în 50 de ziare (la noi e inclusă).
+- **Hosting**: 0–150 lei/lună la volum normal. La noi, primul an e inclus.
+- **Mentenanța**: 250–750 lei/lună — actualizări, backup, mici modificări. Un magazin neîntreținut se strică în 6-12 luni, garantat.
+- **Marketing la lansare**: fără buget de promovare, un magazin nou nu are trafic. Calculează minim 1.000–2.500 lei/lună primele 3 luni sau folosește campania de presă în 50 de ziare (la noi e inclusă).
 
 ## De ce diferă prețurile atât de mult între oferte?
 
-Pentru că „magazin online" înseamnă orice, de la un șablon de 300€ instalat în 2 ore până la o platformă construită pe nevoile tale. Diferențele reale: cine face designul (șablon vs custom), cine răspunde când crapă ceva, viteza (Google penalizează magazinele lente), și dacă SEO e făcut de la structură sau „adăugat" la final. Un magazin ieftin care nu vinde e cel mai scump magazin.
+Pentru că „magazin online" înseamnă orice, de la un șablon de 1.500 lei instalat în 2 ore până la o platformă construită pe nevoile tale. Diferențele reale: cine face designul (șablon vs custom), cine răspunde când crapă ceva, viteza (Google penalizează magazinele lente), și dacă SEO e făcut de la structură sau „adăugat" la final. Un magazin ieftin care nu vinde e cel mai scump magazin.
 
 ## Întrebări pe care să le pui ORICĂRUI furnizor
 
@@ -446,12 +446,12 @@ Poze bune pe fond curat, descrieri UNICE (nu copiate de la furnizor — Google p
 Un magazin nou fără promovare = zero trafic, oricât de frumos ar fi. Ordinea corectă:
 - **Săptămâna 1**: [profil Google Business](/blog/google-business-profile-ghid) + Google Merchant Center (produsele tale în tab-ul Shopping, gratuit)
 - **Luna 1**: campanie de presă — mențiunile în publicații urcă domeniul în Google (la noi, **50 de ziare online incluse** la orice magazin)
-- **Lunile 1-3**: reclame pe produsele vedetă (200-500€/lună) + [SEO local](/blog/seo-local-ghid-romania) dacă ai și punct fizic
+- **Lunile 1-3**: reclame pe produsele vedetă (1.000–2.500 lei/lună) + [SEO local](/blog/seo-local-ghid-romania) dacă ai și punct fizic
 
 ## Cât te costă totul, cinstit
 
-- Magazinul: **1.200-4.500€** o dată ([defalcarea completă pe bugete aici](/blog/cat-costa-magazin-online-romania))
-- Lunar: hosting + mentenanță 50-150€, plăți 1-2% din încasări, marketing 200-500€ la început
+- Magazinul: **6.000–22.500 lei** o dată ([defalcarea completă pe bugete aici](/blog/cat-costa-magazin-online-romania))
+- Lunar: hosting + mentenanță 250–750 lei, plăți 1-2% din încasări, marketing 1.000–2.500 lei la început
 
 Vrei planul exact pe produsele tale? [Consultantul AI îți face estimarea în 2 minute](/consultanta) — ce platformă ți se potrivește, cât costă, în ce ordine lansezi.`,
 
@@ -528,7 +528,7 @@ Nu ai timp de toate astea? La orice site făcut de noi, **setarea Google Busines
 
 ## Prețul REAL, pe 3 ani
 
-- **WordPress cu temă**: 300-800€ la instalare. Dar: plugin-uri premium 100-300€/an, mentenanță obligatorie (actualizări la temă, plugin-uri, PHP — se strică LUNAR câte ceva) 30-80€/lună, curățare după un hack 200-500€. Total realist pe 3 ani: **1.500-3.500€**.
+- **WordPress cu temă**: 1.500–4.000 lei la instalare. Dar: plugin-uri premium 500–1.500 lei/an, mentenanță obligatorie (actualizări la temă, plugin-uri, PHP — se strică LUNAR câte ceva) 150–400 lei/lună, curățare după un hack 1.000–2.500 lei. Total realist pe 3 ani: **7.500–17.500 lei**.
 - **Site custom la noi**: de la 1.500 lei la construire. Fără licențe, fără plugin-uri de actualizat; administrare de la 100 lei/lună (găzduire, backup, modificări mici).
 Ieftin la intrare nu înseamnă ieftin.
 
@@ -544,7 +544,7 @@ WordPress cu temă de 40$ încarcă 2-4 MB de cod generic pe fiecare pagină (pa
 
 Sinceritate completă:
 - Publici articole ZILNIC cu o echipă de redactori — CMS-ul matur ajută
-- Buget sub 500€ și accepți compromisurile de mai sus în cunoștință de cauză
+- Buget sub 2.500 lei și accepți compromisurile de mai sus în cunoștință de cauză
 - Ai deja pe cineva care se ocupă de mentenanță
 
 ## Când custom e fără discuție

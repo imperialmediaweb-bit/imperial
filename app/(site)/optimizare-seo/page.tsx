@@ -21,7 +21,7 @@ export default function OptimizareSeoPage() {
       h1={<>Optimizare SEO — să te găsească <span className="text-gradient">Google ȘI ChatGPT</span></>}
       h1Plain="Optimizare SEO și vizibilitate în motoarele AI"
       intro="SEO-ul în 2026 are două fronturi: Google (unde se caută încă cel mai mult) și motoarele AI — ChatGPT, Gemini, Perplexity — unde clienții întreabă direct „ce firmă îmi recomanzi?”. Le acoperim pe amândouă, iar pentru autoritate lucrăm cu rețeaua parteneră de presă Media Expres."
-      priceText="SEO tehnic inclus la orice site · campanii de autoritate de la 300€"
+      priceText="SEO tehnic inclus la orice site · campanii de autoritate de la 1.500 lei"
       bullets={[
         "SEO tehnic: structură, meta, date structurate schema.org, viteză 90+",
         "Autoritate prin presă reală: rețeaua parteneră Media Expres, 50 de ziare online",
@@ -61,7 +61,7 @@ export default function OptimizareSeoPage() {
         },
       ]}
       faqs={[
-        { q: "Cât costă optimizarea SEO?", a: "SEO-ul tehnic e inclus gratuit în orice site făcut de noi (structură, meta, date structurate, viteză). Campaniile de autoritate prin presă: de la 300€ (articol în 50 de ziare online). Administrarea Complet (300 lei/lună) include un articol de presă pe lună plus monitorizarea pozițiilor." },
+        { q: "Cât costă optimizarea SEO?", a: "SEO-ul tehnic e inclus gratuit în orice site făcut de noi (structură, meta, date structurate, viteză). Campaniile de autoritate prin presă: de la 1.500 lei (articol în 50 de ziare online). Administrarea Complet (300 lei/lună) include un articol de presă pe lună plus monitorizarea pozițiilor." },
         { q: "În cât timp se văd rezultatele SEO?", a: "Cinstit: căutările locale cu concurență mică — 2-4 săptămâni de la indexare; cuvintele competitive — 2-4 luni, accelerate serios de campaniile de presă. Cine promite „prima pagină în 7 zile” minte." },
         { q: "Ce e GEO / optimizarea pentru AI?", a: "Optimizarea prezenței tale în răspunsurile motoarelor AI (ChatGPT, Gemini, Perplexity): mențiuni în presă pe care AI-urile le consideră de încredere, date structurate pe site (schema.org, llms.txt) și conținut formulat ca răspunsuri citabile. O facem pentru site-ul nostru și pentru clienți." },
         { q: "Puteți optimiza și un site existent, făcut de altcineva?", a: "Da — începem cu un audit gratuit (30 de secunde, pe /audit) sau cu Radiografia Afacerii (analiza completă, 299 lei), apoi primești lista exactă: ce reparăm tehnic, ce conținut lipsește și ce campanii de autoritate au sens pentru domeniul tău." },

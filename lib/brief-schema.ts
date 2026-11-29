@@ -27,7 +27,7 @@ export type BriefState = {
   estimate: {
     min: number | null;
     max: number | null;
-    currency: "EUR";
+    currency: "RON";
     reasoning: string;
   };
 
@@ -51,7 +51,7 @@ export const emptyBrief: BriefState = {
   features: [],
   inspiration: "",
   message: "",
-  estimate: { min: null, max: null, currency: "EUR", reasoning: "" },
+  estimate: { min: null, max: null, currency: "RON", reasoning: "" },
   recommendedPackage: "",
   recommendedReason: "",
   readyToSubmit: false,
@@ -217,16 +217,16 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
   // ─── Bază per pachet (ajustată pe complexitate) ───
   if (pkg === "website") {
     if (isComplex) {
-      lines.push({ label: "Website cu funcționalități (bază)", priceMin: 1500, priceMax: 1500 });
+      lines.push({ label: "Website cu funcționalități (bază)", priceMin: 7500, priceMax: 7500 });
     } else {
-      lines.push({ label: "Website Prezentare (bază)", priceMin: 699, priceMax: 699 });
+      lines.push({ label: "Website Prezentare (bază)", priceMin: 3500, priceMax: 3500 });
     }
   } else if (pkg === "shop") {
-    lines.push({ label: "Magazin Online (bază)", priceMin: 1200, priceMax: 1200 });
+    lines.push({ label: "Magazin Online (bază)", priceMin: 3000, priceMax: 3000 });
   } else if (pkg === "promo") {
-    lines.push({ label: "Campanie Promovare", priceMin: 180, priceMax: 220 });
+    lines.push({ label: "Campanie Promovare", priceMin: 1500, priceMax: 1500 });
   } else if (pkg === "admin") {
-    lines.push({ label: "Mentenanță lunară", priceMin: 50, priceMax: 100 });
+    lines.push({ label: "Mentenanță lunară", priceMin: 100, priceMax: 300 });
   } else if (pkg === "personalizat") {
     // Personalizat nu are estimare automată
     return null;
@@ -235,9 +235,9 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
   // ─── Pagini extra (doar pentru website) ───
   if (pkg === "website" && b.pages) {
     if (b.pages.includes("5-15")) {
-      lines.push({ label: "Pagini extra (5-15)", priceMin: 100, priceMax: 200 });
+      lines.push({ label: "Pagini extra (5-15)", priceMin: 500, priceMax: 1000 });
     } else if (b.pages.includes("15+")) {
-      lines.push({ label: "Pagini extra (15+)", priceMin: 300, priceMax: 500 });
+      lines.push({ label: "Pagini extra (15+)", priceMin: 1500, priceMax: 2500 });
     }
   }
 
@@ -245,8 +245,8 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
   if (b.hasLogo === "nu" && (pkg === "website" || pkg === "shop")) {
     lines.push({
       label: "Logo nou (draft inclus — extra dacă vrei variante)",
-      priceMin: pkg === "website" ? 150 : 100,
-      priceMax: pkg === "website" ? 250 : 200,
+      priceMin: pkg === "website" ? 750 : 500,
+      priceMax: pkg === "website" ? 1250 : 1000,
     });
   }
 
@@ -255,18 +255,18 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
     for (const f of b.features) {
       const kind = classifyFeature(f);
       if (kind === "complex") {
-        lines.push({ label: f, priceMin: 250, priceMax: 400 });
+        lines.push({ label: f, priceMin: 1250, priceMax: 2000 });
       } else if (kind === "simple") {
-        lines.push({ label: f, priceMin: 100, priceMax: 200 });
+        lines.push({ label: f, priceMin: 500, priceMax: 1000 });
       } else {
-        lines.push({ label: f, priceMin: 150, priceMax: 300 });
+        lines.push({ label: f, priceMin: 750, priceMax: 1500 });
       }
     }
   }
 
   // ─── Urgență ───
   if (pkg === "website" && b.deadline === "Cât mai repede") {
-    lines.push({ label: "Urgență (prioritate)", priceMin: 100, priceMax: 100 });
+    lines.push({ label: "Urgență (prioritate)", priceMin: 500, priceMax: 500 });
   }
 
   // ─── Plăți card pentru shop ───
@@ -277,11 +277,11 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
   const totalMin = lines.reduce((s, l) => s + l.priceMin, 0);
   const totalMax = lines.reduce((s, l) => s + l.priceMax, 0);
 
-  // Rotunjește la 10€
+  // Rotunjește la 50 lei
   return {
     lines,
-    totalMin: Math.round(totalMin / 10) * 10,
-    totalMax: Math.round(totalMax / 10) * 10,
+    totalMin: Math.round(totalMin / 50) * 50,
+    totalMax: Math.round(totalMax / 50) * 50,
   };
 }
 
@@ -310,7 +310,7 @@ export const briefToolsJsonSchema = {
           type: "string",
           enum: ["website", "shop", "promo", "admin", "personalizat"],
           description:
-            "Pachetul potrivit: website=site prezentare (699€), shop=magazin online (de la 3.000 lei), promo=promovare (200€), admin=mentenanță (50€/lună), personalizat=altceva",
+            "Pachetul potrivit: website=site prezentare (de la 3.500 lei; Site Start 1.500 lei), shop=magazin online (de la 3.000 lei), promo=promovare (1.500 lei), admin=administrare (de la 100 lei/lună), personalizat=altceva",
         },
         industry: { type: "string", description: "Domeniul de activitate" },
         currentSite: { type: "string", description: "URL-ul site-ului actual (dacă există)" },
@@ -359,12 +359,12 @@ export const briefToolsJsonSchema = {
   set_estimate: {
     name: "set_estimate",
     description:
-      "Afișează o estimare ORIENTATIVĂ de buget (nu prețul final). Apelează doar la sfârșit, după ce ai aflat: pachet, număr pagini aproximativ, features, logo. Dă un range rezonabil (min-max). Calculul: website 699€ bază + 100€/feature complex + 150€ dacă nu are logo. Shop: 1200€ bază + 80€/feature + 150€ logo.",
+      "Afișează o estimare ORIENTATIVĂ de buget (nu prețul final). Apelează doar la sfârșit, după ce ai aflat: pachet, număr pagini aproximativ, features, logo. Dă un range rezonabil (min-max). Calculul: website 3.500 lei bază (Site Start 1.500 lei pentru proiecte mici) + 500 lei/feature complex + 300 lei dacă nu are logo. Shop: 3.000 lei bază + 400–800 lei/feature + 300 lei logo.",
     input_schema: {
       type: "object" as const,
       properties: {
-        min: { type: "number", description: "Minim estimat în EUR" },
-        max: { type: "number", description: "Maxim estimat în EUR" },
+        min: { type: "number", description: "Minim estimat în lei" },
+        max: { type: "number", description: "Maxim estimat în lei" },
         reasoning: { type: "string", description: "O frază scurtă cu ce include estimarea" },
       },
       required: ["min", "max", "reasoning"],

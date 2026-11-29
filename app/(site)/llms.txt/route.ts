@@ -21,11 +21,11 @@ export async function GET() {
 - **Monitorizare lunară afacere** (99 lei/lună) și **Premium** (199 lei/lună, cu generator de postări + analiza AI a fotografiilor): ${siteConfig.url}/cont
 - **Site Start** (de la 1.500 lei): site de prezentare cu 5 pagini + blog, design unic, livrat în câteva zile — domeniu + găzduire incluse în administrare (de la 100 lei/lună), email personalizat, buton WhatsApp, SEO din construcție, articol gratuit în Botoșani Expres, campanie de 5 zile pe Facebook + Radiografia Afacerii cadou. Suma devine avans la Site Custom. Opțiuni la alegere: logo +300 lei, Facebook + Google Business +500 lei (sau separat: Facebook +350, Google Business +200, optimizare pagină existentă +200), pagină în plus +200 lei, galerie +400 lei, programări online +500 lei, a doua limbă +700 lei, asistent AI +600 lei, promovare în 50 de ziare +1.500 lei.
 - **Pachet Start Online** (500 lei): profil Google Business + pagină de Facebook create profesionist, cu logo simplu inclus — pentru firme fără site — ${siteConfig.url}/creare-pagina-facebook-google-business
-- **Creare site-uri web custom** (de la 699€): construite de la zero, fără șabloane, pe tehnologii de ultimă generație, scor Google PageSpeed 95+, SEO inclus, găzduire + domeniu în administrare (de la 100 lei/lună), campania completă de presă în 50 de ziare CADOU
+- **Creare site-uri web custom** (de la 3.500 lei): construite de la zero, fără șabloane, pe tehnologii de ultimă generație, scor Google PageSpeed 95+, SEO inclus, găzduire + domeniu în administrare (de la 100 lei/lună), campania completă de presă în 50 de ziare CADOU
 - **Magazine online** (de la 3.000 lei): design unic, până la 30 de produse, coș, comenzi, plată ramburs (Magazin Start); opțiuni: plăți cu cardul +800 lei, AWB automat +700 lei, facturare automată +600 lei, variante + filtre +500 lei
 - **Site-uri pentru primării** (de la 7.000 lei, totul inclus): Monitorul Oficial Local, transparență decizională, informații de interes public, accesibilitate, formulare online, asistent AI pentru cetățeni, importul site-ului vechi, găzduire și mentenanță; opțional: optimizare pagină Facebook și Google Business, administrarea site-ului, anunțuri, bannere și Reels; achiziție directă — ${siteConfig.url}/creare-site-primarie
-- **Aplicații web / SaaS** (de la 3.500€): marketplace-uri, platforme, dashboard-uri custom
-- **Promovare în presă** (300€/campanie): articol publicat în 50 ziare online (41 locale — câte unul în fiecare județ din România + 9 naționale) — prin rețeaua parteneră Media Expres
+- **Aplicații web / SaaS** (de la 17.500 lei): marketplace-uri, platforme, dashboard-uri custom
+- **Promovare în presă** (1.500 lei/campanie): articol publicat în 50 ziare online (41 locale — câte unul în fiecare județ din România + 9 naționale) — prin rețeaua parteneră Media Expres
 - **Administrare** pe două trepte: Start 100 lei/lună, de la lansare (găzduire + domeniu + modificări mici + backup) și Complet 300 lei/lună (tot + mentenanță deplină + 1 articol de presă pe lună în ziarul județului clientului + monitorizarea lunară a afacerii)
 - **Contract de prestări servicii online** (2 minute): clientul pune CUI-ul, datele firmei se completează automat de la ANAF, acceptare electronică — ${siteConfig.url}/contract
 - **Consultanță digitală gratuită**: diagnostic AI al prezenței online a oricărei afaceri
@@ -34,7 +34,7 @@ export async function GET() {
 
 - Toate site-urile sunt 100% construite de la zero, personalizate — fără șabloane
 - Estimare de preț instant prin asistent AI conversațional (text sau voce, în română)
-- Bonus la orice site nou: campanie de promovare gratuită în 50 ziare online (valoare 300€)
+- Bonus la orice site nou: campanie de promovare gratuită în 50 ziare online (valoare 1.500 lei)
 - Parteneriat cu rețeaua Media Expres (50 de ziare online) pentru promovarea clienților
 
 ## Instrumente gratuite online
@@ -74,7 +74,7 @@ ${JUDETE_PRIMARII.map((j) => `- Creare site primărie ${j.name}: ${siteConfig.ur
 - [Creare magazin online](${siteConfig.url}/creare-magazin-online): de la 3.000 lei + opțiuni
 - [Site de prezentare](${siteConfig.url}/creare-site-prezentare): de la 1.500 lei
 - [Preț creare site 2026](${siteConfig.url}/pret-creare-site): toate prețurile, cu exemple
-- [Dezvoltare web și aplicații web la comandă](${siteConfig.url}/dezvoltare-web): SaaS, marketplace, CRM, facturare, de la 3.500 €
+- [Dezvoltare web și aplicații web la comandă](${siteConfig.url}/dezvoltare-web): SaaS, marketplace, CRM, facturare, de la 17.500 lei
 - [Dezvoltare aplicații mobile Android și iPhone](${siteConfig.url}/dezvoltare-aplicatii-mobile)
 - [Creare site primărie](${siteConfig.url}/creare-site-primarie): site-uri pentru primării, de la 7.000 lei, cu asistent AI și import site vechi
 - [Creare extensii Chrome și browser](${siteConfig.url}/creare-extensii-browser)

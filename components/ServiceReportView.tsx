@@ -104,7 +104,7 @@ export function ServiceReportView({
           email,
           selectedPackage: "personalizat",
           industry: "",
-          message: `RAPORT SERVICE — Scor: ${report.overallScore}/100 | Pierderi: ~${report.lostClientsPerMonth} clienți/lună ≈ ${report.lostRevenuePerMonth}€/lună${report.topRecommendation ? `\nRecomandarea #1: ${report.topRecommendation.title}` : ""}${report.projection ? `\nProiecție 12 luni: +${report.projection.return12m}€` : ""}\nRezumat: ${report.summary}`,
+          message: `RAPORT SERVICE — Scor: ${report.overallScore}/100 | Pierderi: ~${report.lostClientsPerMonth} clienți/lună ≈ ${report.lostRevenuePerMonth} lei/lună${report.topRecommendation ? `\nRecomandarea #1: ${report.topRecommendation.title}` : ""}${report.projection ? `\nProiecție 12 luni: +${report.projection.return12m} lei` : ""}\nRezumat: ${report.summary}`,
           source: "service-report",
         }),
       });
@@ -163,7 +163,7 @@ export function ServiceReportView({
             // Umplem vitrina cu ce e mereu adevărat despre raport
             if (chips.length < 4) chips.push({ label: "Arii analizate", value: String(report.diagnostics.length), tone: "neutral" });
             if (chips.length < 4 && report.projection?.return12m) {
-              chips.push({ label: "Potențial estimat / 12 luni", value: `+${report.projection.return12m.toLocaleString("ro-RO")}€`, tone: "good" });
+              chips.push({ label: "Potențial estimat / 12 luni", value: `+${report.projection.return12m.toLocaleString("ro-RO")} lei`, tone: "good" });
             }
             if (chips.length < 4 && report.actionPlan.length > 0) {
               chips.push({ label: "Plan de acțiune", value: `${report.actionPlan.length} faze · 12 luni`, tone: "neutral" });
@@ -202,7 +202,7 @@ export function ServiceReportView({
             <p className="text-sm font-bold text-red-300">clienți pierduți în fiecare lună</p>
             {report.lostRevenuePerMonth > 0 && (
               <p className="mt-2 font-display text-2xl font-extrabold text-text">
-                ≈ <NumberTicker value={report.lostRevenuePerMonth} />€ <span className="text-sm font-semibold text-text-muted">/ lună</span>
+                ≈ <NumberTicker value={report.lostRevenuePerMonth} /> lei <span className="text-sm font-semibold text-text-muted">/ lună</span>
               </p>
             )}
             <p className="mt-2 text-[11px] text-text-subtle">Estimare pe cifrele tale + datele reale scanate</p>
@@ -653,7 +653,7 @@ function CompetitorChart({ report }: { report: ServiceReport }) {
 // Diagramă: investiție vs venit suplimentar, pe 3 și 12 luni.
 function ProjectionChart({ projection }: { projection: NonNullable<ServiceReport["projection"]> }) {
   const max = Math.max(1, projection.invest3m, projection.return3m, projection.invest12m, projection.return12m);
-  const eur = (v: number) => `${v.toLocaleString("ro-RO")}€`;
+  const eur = (v: number) => `${v.toLocaleString("ro-RO")} lei`;
   return (
     <div className="mt-4 space-y-5">
       {[

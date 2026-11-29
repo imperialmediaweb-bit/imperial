@@ -28,7 +28,7 @@ export default function PretCreareSitePage() {
         "Pagină în plus: 99 lei · Blog: 199 lei · Logo: 199 lei",
         "Programări online: 399 lei · A doua limbă: 499 lei",
         "Administrare: de la 100 lei/lună",
-        "Aplicații web la comandă: de la 3.500 €",
+        "Aplicații web la comandă: de la 17.500 lei",
       ]}
       sections={[
         {

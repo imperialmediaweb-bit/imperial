@@ -68,7 +68,7 @@ export default async function ContConsultantPage() {
     `Site: ${f.website ? f.website : "NU ARE SITE"}`,
     `Facebook: ${f.facebook ? f.facebook : "NU ARE PAGINĂ DE FACEBOOK (sau nu a declarat-o)"}`,
     `Profil Google Business: ${f.googleProfileUrl ? `există — creat/livrat de noi (${f.googleProfileUrl})` : r.googleData?.found ? "există, găsit la scanare" : "NU a fost găsit la scanare"}`,
-    `Scor la ultimul raport: ${r.overallScore ?? "?"}/100; pierderi estimate: ~${r.lostClientsPerMonth ?? "?"} clienți/lună (~${r.lostRevenuePerMonth ?? "?"}€/lună)`,
+    `Scor la ultimul raport: ${r.overallScore ?? "?"}/100; pierderi estimate: ~${r.lostClientsPerMonth ?? "?"} clienți/lună (~${r.lostRevenuePerMonth ?? "?"} lei/lună)`,
     r.anafData?.found
       ? `ANAF: ${r.anafData.legalName}, ${r.anafData.active ? "activă" : "INACTIVĂ"}${r.anafData.turnover != null ? `, cifră de afaceri ${r.anafData.turnover} lei (${r.anafData.balanceYear})` : ""}`
       : null,

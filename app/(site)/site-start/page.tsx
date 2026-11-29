@@ -173,7 +173,7 @@ export default function SiteStartPage() {
           </div>
           <p className="mx-auto mt-8 max-w-xl text-sm text-text-muted">
             Cu peste <b className="text-text">10 ani de experiență și 200+ clienți</b>, suntem agenția care
-            construiește și site-urile mari, de mii de euro — Site Start e aceeași calitate, în format mic.
+            construiește și site-urile mari, de zeci de mii de lei — Site Start e aceeași calitate, în format mic.
           </p>
           <div className="mx-auto mt-4 max-w-xl rounded-2xl border border-green-500/30 bg-green-500/5 p-4 text-sm text-text-muted">
             <b className="text-text">💰 Banii tăi nu se pierd niciodată — uite cum:</b> plătești {price} lei acum.

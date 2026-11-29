@@ -100,7 +100,7 @@ export default async function LocationPage(
       icon: Megaphone,
       title: `Promovare online ${loc.name}`,
       text: `Campanii de promovare în 50+ ziare online — vizibilitate și SEO pentru afaceri locale din ${loc.county}.`,
-      price: "de la 200€",
+      price: "1.500 lei",
     },
   ];
 

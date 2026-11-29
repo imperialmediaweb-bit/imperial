@@ -41,7 +41,7 @@ export const packages: Package[] = [
     key: "custom",
     name: "Site Custom",
     price: "3.500 lei",
-    priceNote: "de la (≈ 699 €)",
+    priceNote: "de la",
     highlight: "Design unic, de la zero",
     features: [
       "Design unic premium, creat de la zero",
@@ -71,7 +71,7 @@ export const packages: Package[] = [
     key: "promo",
     name: "Promovare",
     price: "1.500 lei",
-    priceNote: "campanie (≈ 300 €)",
+    priceNote: "campanie",
     highlight: "Rețeaua Media Expres",
     features: [
       "Articol publicat în 50+ ziare online",

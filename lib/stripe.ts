@@ -63,7 +63,7 @@ export async function createReportCheckoutSession(opts: {
     "line_items[0][price_data][product_data][name]":
       `Radiografia afacerii + promovare în 50 de ziare online${opts.labelSuffix ?? ""}`,
     "line_items[0][price_data][product_data][description]":
-      "Raport de consultanță Imperial Media pe date oficiale + articol de promovare publicat în 50 de ziare online — rețeaua Media Expres (pachet de publicare în valoare de 300€)",
+      "Raport de consultanță Imperial Media pe date oficiale + articol de promovare publicat în 50 de ziare online — rețeaua Media Expres (pachet de publicare în valoare de 1.500 lei)",
   });
   if (opts.customerEmail) params.set("customer_email", opts.customerEmail);
   billingParams(params);

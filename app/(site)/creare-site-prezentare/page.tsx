@@ -1,5 +1,5 @@
 // Landingul NAȚIONAL „creare site de prezentare” — cuvântul cheie cu care intră
-// firmele mici; duce natural spre Site Start (1.500) și site-ul complet (699€+).
+// firmele mici; duce natural spre Site Start (1.500) și site-ul complet (3.500 lei+).
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -21,7 +21,7 @@ export default function CreareSitePrezentarePage() {
       h1={<>Site de prezentare pentru firma ta — <span className="text-gradient">de la 1.500 lei</span></>}
       h1Plain="Creare site de prezentare"
       intro="Cartea de vizită online a firmei tale, făcută ca lumea: design custom pe brandul tău, rapid, cu formular de contact și hartă — livrat în câteva zile, nu în luni. Pentru cabinete, saloane, service-uri, firme de servicii, restaurante și orice afacere care vrea să fie găsită."
-      priceText="Site Start 1.500 lei · complet de la 699€"
+      priceText="Site Start 1.500 lei · complet de la 3.500 lei"
       bullets={[
         "Site Start: 4 pagini, 1.500 lei TOTUL inclus, gata în câteva zile",
         "Domeniu .ro + găzduire incluse în administrare (de la 100 lei/lună) · SSL inclus",
@@ -41,11 +41,11 @@ export default function CreareSitePrezentarePage() {
           ),
         },
         {
-          title: "1.500 lei sau 699€ — care ți se potrivește?",
+          title: "1.500 lei sau 3.500 lei — care ți se potrivește?",
           body: (
             <>
               <p><strong className="text-text">Site Start (1.500 lei)</strong> — când vrei să exiști online corect, repede: 4 pagini, design pe brand, livrat în câteva zile. Modulele se adaugă când ai nevoie: programări online +700 lei, galerie +400, blog +500, pagină în plus +200.</p>
-              <p><strong className="text-text">Site-ul complet (de la 699€)</strong> — când afacerea cere mai mult din prima zi: multe pagini și servicii, funcții dedicate, strategie de conținut — plus campania de presă în toate cele 50 de ziare online, cadou.</p>
+              <p><strong className="text-text">Site-ul complet (de la 3.500 lei)</strong> — când afacerea cere mai mult din prima zi: multe pagini și servicii, funcții dedicate, strategie de conținut — plus campania de presă în toate cele 50 de ziare online, cadou.</p>
               <p>Nu poți greși alegerea: cei 1.500 lei de la Site Start devin AVANS dacă treci la site-ul complet în 6 luni.</p>
             </>
           ),

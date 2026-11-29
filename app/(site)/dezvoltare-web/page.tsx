@@ -20,7 +20,7 @@ export default function DezvoltareWebPage() {
       h1={<>Dezvoltare web și <span className="text-gradient">aplicații la comandă</span></>}
       h1Plain="Dezvoltare web și aplicații web la comandă"
       intro="Imperial Media este o firmă de dezvoltare web din Botoșani care construiește de la zero aplicații web, platforme SaaS, marketplace-uri, sisteme de facturare și CRM pentru firme din toată România. Pornim de la problema ta, nu de la un șablon, și livrăm pe etape, cu o versiune funcțională pe care o poți testa devreme."
-      priceText="aplicații web de la 3.500 €"
+      priceText="aplicații web de la 17.500 lei"
       bullets={[
         "Aplicații web și platforme SaaS construite de la zero",
         "Marketplace-uri, CRM, facturare, rezervări, portaluri pentru clienți",
@@ -49,7 +49,7 @@ export default function DezvoltareWebPage() {
         },
       ]}
       faqs={[
-        { q: "Cât costă o aplicație web la comandă?", a: "Aplicațiile web pornesc de la 3.500 €. Prețul exact depinde de funcții: conturi de utilizator, plăți, integrări, panou de administrare. Primești estimarea gratuit, după o discuție scurtă." },
+        { q: "Cât costă o aplicație web la comandă?", a: "Aplicațiile web pornesc de la 17.500 lei. Prețul exact depinde de funcții: conturi de utilizator, plăți, integrări, panou de administrare. Primești estimarea gratuit, după o discuție scurtă." },
         { q: "Cât durează dezvoltarea unei aplicații web?", a: "O primă versiune funcțională e gata de obicei în câteva săptămâni; aplicația completă depinde de numărul de funcții. Lucrăm pe etape, ca să poți testa devreme." },
         { q: "Lucrați și cu firme din afara Botoșaniului?", a: "Da. Avem sediul în Botoșani, dar lucrăm online cu firme din toată România și din diaspora." },
         { q: "Ale cui sunt codul și datele?", a: "Ale tale. La final primești acces complet la cod și la date." },

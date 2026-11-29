@@ -676,7 +676,7 @@ Apoi răspunde DOAR cu JSON (liste goale unde chiar n-ai găsit nimic — nu inv
 - Înregistrată din: ${anafData.regYear ?? "necunoscut"}
 ${hist.length > 0 ? `- ISTORIC BILANȚURI (${hist.length} ${hist.length === 1 ? "an" : "ani"}):
 ${finLines.join("\n")}
-DIRECTIVĂ FINANCIARĂ (obligatorie când există bilanț): include un diagnostic dedicat FINANȚELOR (ex: „Sănătatea financiară & trendul") construit pe cifrele de mai sus — trendul CA, marja, productivitatea pe angajat, raportate la tipicul domeniului. Apoi leagă TOT planul de creșterea cifrei de afaceri: proiecția să spună explicit „de la ${anafData.turnover?.toLocaleString("ro-RO") ?? "?"} lei CA la ~X lei în 12 luni" cu un target realist (nu peste +30% fără motive solide). Pierderile lunare exprimă-le și ca procent din CA reală (1 EUR ≈ 5 lei).` : "- Bilanț: nedepus / indisponibil"}`
+DIRECTIVĂ FINANCIARĂ (obligatorie când există bilanț): include un diagnostic dedicat FINANȚELOR (ex: „Sănătatea financiară & trendul") construit pe cifrele de mai sus — trendul CA, marja, productivitatea pe angajat, raportate la tipicul domeniului. Apoi leagă TOT planul de creșterea cifrei de afaceri: proiecția să spună explicit „de la ${anafData.turnover?.toLocaleString("ro-RO") ?? "?"} lei CA la ~X lei în 12 luni" cu un target realist (nu peste +30% fără motive solide). Pierderile lunare exprimă-le și ca procent din CA reală (toate sumele în lei).` : "- Bilanț: nedepus / indisponibil"}`
     : anafDown
       ? "DATE ANAF: serverele ANAF au fost INDISPONIBILE TEHNIC la momentul scanării — NU e vina firmei și NU concluziona nimic din lipsa datelor financiare. Lucrează cu cifrele declarate de proprietar, fără să pomenești ANAF ca lipsă a firmei."
       : "DATE ANAF: nu s-a dat CUI sau firma nu a fost găsită — lucrează cu cifrele declarate de proprietar.";
@@ -716,7 +716,7 @@ ${businessDesc ? `- AFACEREA, POVESTITĂ DE PATRON (sursa cea mai de încredere 
 MATEMATICA BANILOR — REGULĂ OBLIGATORIE, după modelul de încasare de mai sus (formula APARE EXPLICIT în raport, în summary sau în diagnosticul financiar, ca să înțeleagă exact de unde vine cifra):
 - „Pe vizită / comandă": valoarea declarată e PE TRANZACȚIE. Pierderea lunară = clienți pierduți × valoarea per vizită × frecvența realistă de revenire din domeniu (un client de frizerie revine lunar, unul de service auto de 1-2 ori pe an — folosește frecvența brațului tău de domeniu).
 - „Abonament lunar": valoarea declarată e PE LUNĂ. Un client pierdut = valoarea lunară × retenția tipică domeniului în luni (spune ce retenție ai folosit). Pierderea lunară raportată = clienți neconvertiți/lună × valoarea lunară, dar explică și valoarea pe durata de viață.
-- „Abonament / cotizație anuală": valoarea declarată e PE AN — INTERZIS s-o tratezi ca încasare lunară sau per vizită. Un membru/client pierdut = întreaga valoare anuală. Exprimă pierderea ca VALOARE ANUALĂ DE CONTRACTE pierdută (ex: „2 membri neconvertiți pe lună × 600€/an = 1.200€ valoare anuală de contracte pierdută în fiecare lună") și seteaz-o pe lostRevenuePerMonth ca membri pierduți/lună × valoarea anuală. Formula scrisă negru pe alb.
+- „Abonament / cotizație anuală": valoarea declarată e PE AN — INTERZIS s-o tratezi ca încasare lunară sau per vizită. Un membru/client pierdut = întreaga valoare anuală. Exprimă pierderea ca VALOARE ANUALĂ DE CONTRACTE pierdută (ex: „2 membri neconvertiți pe lună × 3.000 lei/an = 6.000 lei valoare anuală de contracte pierdută în fiecare lună") și seteaz-o pe lostRevenuePerMonth ca membri pierduți/lună × valoarea anuală. Formula scrisă negru pe alb.
 - „Proiect / contract unic": pierderea = proiecte/contracte ratate pe lună × valoarea medie a proiectului; menționează și pipeline-ul (câte oferte trebuie date pentru un contract în domeniul lui).
 Toate proiecțiile (projection, actionPlan impact) folosesc ACEEAȘI logică — coerență totală între cifre, iar dacă există CA reală de la ANAF, pierderile trebuie să fie plauzibile față de ea.
 
@@ -747,7 +747,7 @@ Generează raportul ca JSON EXACT în acest format. REGULĂ ABSOLUTĂ DE FORMAT:
 {
   "overallScore": <0-100, sănătatea digitală+comercială generală>,
   "lostClientsPerMonth": <estimare realistă clienți pierduți lunar>,
-  "lostRevenuePerMonth": <în EUR, calculat STRICT după MATEMATICA BANILOR de mai sus, pe modelul lui de încasare>,
+  "lostRevenuePerMonth": <în lei, calculat STRICT după MATEMATICA BANILOR de mai sus, pe modelul lui de încasare>,
   "diagnostics": [
     {"area":"<arie aleasă de tine, specifică domeniului>","emoji":"<emoji potrivit>","status":"good|warning|bad","finding":"constatare concretă cu cifre, 3-5 fraze: ce am găsit, de ce se întâmplă asta în domeniul lui, cât îl costă","fix":"REZOLVAREA concretă, 2-4 fraze: exact ce face, cu ce unelte/pași, cine o face (el în X minute / noi / un angajat) și în cât timp se văd rezultatele. Dacă canalul lipsește complet (fără pagină Facebook / fără profil Google Business) menționează că i le putem face noi cap-coadă (Pachet Start Online 500 lei) — comandă direct din contul lui, în chatul consultantului, fără telefoane. La status good: cum păstrează și crește avantajul."}
   ],
@@ -758,11 +758,11 @@ Generează raportul ca JSON EXACT în acest format. REGULĂ ABSOLUTĂ DE FORMAT:
     {"week":"Săptămâna 4","focus":"...","tasks":["..."],"result":"..."}
   ],
   "topRecommendation": {"title":"<dacă face UN SINGUR lucru luna asta, care e? scurt, imperativ>","why":"<motivul în cifre, din datele lui reale>","firstStep":"<primul pas concret, de făcut azi>"},
-  "projection": {"invest3m":<EUR investiție primele 3 luni>,"return3m":<EUR venit suplimentar estimat în primele 3 luni>,"invest12m":<EUR investiție totală 12 luni>,"return12m":<EUR venit suplimentar estimat pe 12 luni>,"breakEvenMonth":<luna 1-12 în care investiția e recuperată>,"newClientsPerMonth":<clienți în plus/lună la finalul planului>},
+  "projection": {"invest3m":<lei, investiție primele 3 luni>,"return3m":<lei, venit suplimentar estimat în primele 3 luni>,"invest12m":<lei, investiție totală 12 luni>,"return12m":<lei, venit suplimentar estimat pe 12 luni>,"breakEvenMonth":<luna 1-12 în care investiția e recuperată>,"newClientsPerMonth":<clienți în plus/lună la finalul planului>},
   "industryLeaders": {"practices":["<3-4 lucruri concrete pe care le fac liderii din domeniul lui ca să domine>"],"gap":"<diferența principală dintre el și lideri, o frază directă>"},
   "socialPlan": {"reelsPerWeek":<nr realist de reels/săptămână pentru domeniul lui>,"postsPerWeek":<nr postări>,"storiesPerWeek":<nr story-uri>,"ideas":["<4-6 idei CONCRETE de conținut specifice domeniului — ce filmează/postează exact, nu generalități; ex salon: transformare înainte/după cu acordul clientei; restaurant: felul zilei filmat la 12:00">"]},
   "actionPlan": [
-    {"phase":"FAZA 1 — URGENT (luna 1)","title":"...","actions":["acțiune specifică domeniului","..."],"investment":"X-Y€","impact":"+N clienți/lună estimat"},
+    {"phase":"FAZA 1 — URGENT (luna 1)","title":"...","actions":["acțiune specifică domeniului","..."],"investment":"X-Y lei","impact":"+N clienți/lună estimat"},
     {"phase":"FAZA 2 — CREȘTERE (lunile 2-3)","title":"...","actions":["..."],"investment":"...","impact":"..."},
     {"phase":"FAZA 3 — CONSOLIDARE (lunile 4-6)","title":"...","actions":["..."],"investment":"...","impact":"..."},
     {"phase":"FAZA 4 — DOMINARE (lunile 6-12)","title":"...","actions":["..."],"investment":"...","impact":"poziție de lider"}
@@ -772,7 +772,7 @@ Generează raportul ca JSON EXACT în acest format. REGULĂ ABSOLUTĂ DE FORMAT:
 
 Reguli pentru projection: estimări REALISTE și CONSERVATOARE (mai bine sub-promiți decât să exagerezi), coerente cu investițiile din actionPlan și cu prețurile Imperial Media de mai jos.${anafData.turnover != null ? " Raportează return12m și la cifra de afaceri reală din bilanț." : ""}
 
-Prețuri de referință Imperial Media: site prezentare 699-1.500€, site cu funcții 1.400-2.500€, magazin de la 3.000 lei + opțiuni (card, AWB, facturare), promovare 50 ziare 300€ (deja INCLUSĂ în acest raport — cititorul o primește cadou; în plan trateaz-o ca resursă existentă, ex. „campania ta de presă din 50 de ziare, inclusă", NU ca achiziție separată), administrare de la 100 lei/lună, plătită de la lansare (200 lei/lună cu asistent AI), Google Business setup gratuit la orice comandă. Pachet Start Online 500 lei (pentru cine NU vrea încă site): creăm noi Google Business Profile complet + pagină Facebook cu design profesionist (logo simplu, cover, descriere, primele postări) — dacă firma nu are site și pare reticentă la investiție, include-l în FAZA 1 ca prim pas accesibil.
+Prețuri de referință Imperial Media: Site Start 1.500 lei, site prezentare 3.500–7.500 lei, site cu funcții 7.500–12.500 lei, magazin de la 3.000 lei + opțiuni (card, AWB, facturare), promovare 50 ziare 1.500 lei (deja INCLUSĂ în acest raport — cititorul o primește cadou; în plan trateaz-o ca resursă existentă, ex. „campania ta de presă din 50 de ziare, inclusă", NU ca achiziție separată), administrare de la 100 lei/lună, plătită de la lansare (200 lei/lună cu asistent AI), Google Business setup gratuit la orice comandă. Pachet Start Online 500 lei (pentru cine NU vrea încă site): creăm noi Google Business Profile complet + pagină Facebook cu design profesionist (logo simplu, cover, descriere, primele postări) — dacă firma nu are site și pare reticentă la investiție, include-l în FAZA 1 ca prim pas accesibil.
 
 PARTENER: dacă firma e din Botoșani sau județ și i-ar folosi networking-ul, mentoratul antreprenorial sau schimbul de experiență cu alți patroni, include în plan (o singură dată, unde se potrivește natural) recomandarea Bizz Club Botoșani (botosani.bizz.club) — partenerul nostru pentru dezvoltare, o comunitate de antreprenori de calitate din zonă, unde se leagă relații de business reale. Noi acoperim datele și implementarea, ei comunitatea.`;
 

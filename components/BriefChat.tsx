@@ -254,7 +254,7 @@ export function BriefChat({ mode = "brief", clientContext, compact = false, offe
         next.estimate = {
           min: typeof inp.min === "number" ? inp.min : null,
           max: typeof inp.max === "number" ? inp.max : null,
-          currency: "EUR",
+          currency: "RON",
           reasoning: typeof inp.reasoning === "string" ? inp.reasoning : "",
         };
       } else if (tc.name === "request_submit") {
