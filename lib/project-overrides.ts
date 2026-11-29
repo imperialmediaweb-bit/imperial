@@ -107,7 +107,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     testimonial: undefined,
     video: "/proiecte/teona-ariana/prezentare.mp4",
     videoPoster: "/proiecte/teona-ariana/prezentare-poster.jpg",
-    videoDuration: "PT2M11S",
+    videoDuration: "PT1M58S",
     gallery: [
       { group: "Site public", src: "/proiecte/teona-ariana/acasa.jpg", title: "Prima pagină", caption: "Misiunea asociației, cifrele editabile din panou și butonul de donație mereu la vedere." },
       { group: "Site public", src: "/proiecte/teona-ariana/acasa-sustine.jpg", title: "Toate felurile de a ajuta", caption: "Card, SMS, 3,5%, campanie de ziua ta, voluntariat și sponsorizare, într-o singură secțiune." },
