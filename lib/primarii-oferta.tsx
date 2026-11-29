@@ -61,7 +61,7 @@ export const PRIMARIE_SECTIONS: Array<{ title: string; body: ReactNode }> = [
     title: "Cum se cumpără",
     body: (
       <>
-        <p>Site-ul se poate achiziționa direct, prin catalogul SEAP/SICAP, conform procedurilor de achiziție publică. Trimitem oferta tehnică și financiară, documentele necesare și, după semnare, un calendar clar de lucru.</p>
+        <p>Site-ul se achiziționează prin achiziție directă, conform procedurilor de achiziție publică. Trimitem oferta tehnică și financiară, documentele necesare și, după semnare, un calendar clar de lucru.</p>
         <p>Pașii: 1. Discuție și ofertă. 2. Achiziția. 3. Importul site-ului vechi și structura nouă. 4. Instruirea angajaților care vor publica. 5. Lansare, apoi găzduire și mentenanță.</p>
       </>
     ),
@@ -72,7 +72,7 @@ export const PRIMARIE_FAQS = [
   { q: "Cine face site-uri pentru primării?", a: "Imperial Media face site-uri complete pentru primării din toată România, de la 7.000 lei. Prețul include Monitorul Oficial Local, transparență decizională, accesibilitate, formulare online, un asistent AI pentru cetățeni, importul site-ului vechi și găzduire." },
   { q: "Cât costă un site de primărie?", a: "Un site complet de primărie pornește de la 7.000 lei, totul inclus: secțiunile cerute de lege, asistentul AI, importul site-ului vechi, găzduirea și mentenanța. Prețul exact depinde de volumul de documente și de funcțiile în plus pe care le doriți." },
   { q: "Ce trebuie să conțină obligatoriu site-ul unei primării?", a: "Monitorul Oficial Local (statut, regulamente, hotărâri ale consiliului local, dispoziții ale primarului, documente financiare), secțiunea de transparență decizională, informațiile de interes public (organigramă, program, declarații de avere și de interese, buget) și cerințele de accesibilitate pentru instituțiile publice." },
-  { q: "Se poate cumpăra site-ul prin SEAP?", a: "Da. Site-ul se poate achiziționa direct, prin SEAP/SICAP, conform procedurilor de achiziție publică. Trimitem oferta și toate documentele necesare." },
+  { q: "Cum poate cumpăra o primărie site-ul?", a: "Prin achiziție directă, conform procedurilor de achiziție publică. Trimitem oferta tehnică și financiară și toate documentele necesare." },
   { q: "Cât durează realizarea unui site de primărie?", a: "De obicei câteva săptămâni, în funcție de cât conținut trebuie mutat de pe site-ul vechi. Primiți un calendar clar de la început." },
   { q: "Se pot muta documentele de pe site-ul vechi?", a: "Da. Preluăm toate paginile, hotărârile și documentele de pe site-ul actual și le organizăm pe secțiunile noi, ca nimic să nu se piardă." },
   { q: "Cum ajută un asistent AI pe site-ul primăriei?", a: "Asistentul răspunde oricând la întrebările cetățenilor, cum ar fi acte necesare, termene de plată sau program, folosind doar documentele primăriei. Trimite la formularul sau documentul potrivit, așa că scad telefoanele și drumurile la ghișeu." },
