@@ -180,7 +180,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     ],
     video: "/proiecte/parohia-sf-teodora/prezentare.mp4",
     videoPoster: "/proiecte/parohia-sf-teodora/prezentare-poster.jpg",
-    videoDuration: "PT70S",
+    videoDuration: "PT84S",
     client: "Parohia Sf. Cuv. Teodora de la Sihla",
     industry: "Biserică / Parohie",
     year: "2026",

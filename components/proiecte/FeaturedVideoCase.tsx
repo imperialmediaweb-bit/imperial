@@ -25,7 +25,7 @@ export function FeaturedVideoCase() {
     thumbnailUrl: `${siteConfig.url}${P}/prezentare-poster.jpg`,
     contentUrl: `${siteConfig.url}${P}/prezentare.mp4`,
     uploadDate: "2026-11-29",
-    duration: "PT70S",
+    duration: "PT84S",
     publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
   }).replace(/<\/script/gi, "<\\/script");
 
