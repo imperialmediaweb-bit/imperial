@@ -41,6 +41,23 @@ export const PRIMARIE_SECTIONS: Array<{ title: string; body: ReactNode }> = [
     ),
   },
   {
+    title: "Servicii opționale: Facebook, Google, anunțuri, Reels",
+    body: (
+      <>
+        <p>Dacă primăria dorește, ne ocupăm și de restul prezenței online, ca informația să ajungă la oameni acolo unde sunt deja:</p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Optimizarea paginii de Facebook a primăriei: profil complet, imagini, informații de contact și program corecte.</li>
+          <li>Optimizarea profilului Google Business: adresă, program, telefoane, fotografii, ca primăria să apară corect pe Google Maps.</li>
+          <li>Administrarea lunară a site-ului: publicăm noi hotărârile, anunțurile și documentele pe care ni le trimiteți.</li>
+          <li>Anunțuri publice redactate și puse în pagină profesionist, pentru site și Facebook.</li>
+          <li>Bannere și materiale grafice pentru evenimente, campanii de informare, sărbători și proiecte.</li>
+          <li>Reels și clipuri scurte pentru Facebook și Instagram: evenimente, investiții, mesaje ale primarului.</li>
+        </ul>
+        <p>Se aleg separat, după nevoile primăriei, iar prețul se stabilește în ofertă.</p>
+      </>
+    ),
+  },
+  {
     title: "Cum se cumpără",
     body: (
       <>
@@ -59,5 +76,6 @@ export const PRIMARIE_FAQS = [
   { q: "Cât durează realizarea unui site de primărie?", a: "De obicei câteva săptămâni, în funcție de cât conținut trebuie mutat de pe site-ul vechi. Primiți un calendar clar de la început." },
   { q: "Se pot muta documentele de pe site-ul vechi?", a: "Da. Preluăm toate paginile, hotărârile și documentele de pe site-ul actual și le organizăm pe secțiunile noi, ca nimic să nu se piardă." },
   { q: "Cum ajută un asistent AI pe site-ul primăriei?", a: "Asistentul răspunde oricând la întrebările cetățenilor, cum ar fi acte necesare, termene de plată sau program, folosind doar documentele primăriei. Trimite la formularul sau documentul potrivit, așa că scad telefoanele și drumurile la ghișeu." },
+  { q: "Vă ocupați și de pagina de Facebook a primăriei?", a: "Da, opțional. Optimizăm pagina de Facebook și profilul Google Business, putem administra lunar site-ul și realizăm anunțuri, bannere și Reels pentru Facebook și Instagram. Fiecare serviciu se alege separat." },
   { q: "Angajații primăriei pot actualiza singuri site-ul?", a: "Da. Site-ul are un panou de administrare simplu, din care angajații publică hotărâri, anunțuri și documente fără cunoștințe tehnice. Instruirea este inclusă." },
 ];
