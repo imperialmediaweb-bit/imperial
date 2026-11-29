@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { LOCATIONS } from "@/lib/locations";
 import { JUDETE_PRIMARII } from "@/lib/primarii-judete";
+import { DOMENII } from "@/lib/domenii-content";
+import { MAGAZIN_ORASE } from "@/lib/magazin-orase";
 import { getAllArticles } from "@/lib/blog-articles";
 import { importedProjects } from "@/lib/projects-data";
 import { siteConfig } from "@/lib/site";
@@ -35,6 +37,7 @@ export async function GET() {
     { url: `${base}/dezvoltare-aplicatii-mobile`, priority: "0.7", freq: "monthly" },
     { url: `${base}/creare-extensii-browser`, priority: "0.7", freq: "monthly" },
     { url: `${base}/creare-site-primarie`, priority: "0.8", freq: "monthly" },
+    { url: `${base}/creare-pagina-facebook-google-business`, priority: "0.8", freq: "monthly" },
     { url: `${base}/optimizare-seo`, priority: "0.8", freq: "monthly" },
     { url: `${base}/contact`, priority: "0.5", freq: "monthly" },
     { url: `${base}/termeni`, priority: "0.2", freq: "yearly" },
@@ -46,6 +49,9 @@ export async function GET() {
     priority: "0.6",
     freq: "monthly",
   }));
+
+  const domeniiPages = DOMENII.map((d) => ({ url: `${base}/creare-site/${d.slug}`, priority: "0.7", freq: "monthly" }));
+  const magazinPages = MAGAZIN_ORASE.map((o) => ({ url: `${base}/creare-magazin-online/${o.slug}`, priority: "0.7", freq: "monthly" }));
 
   const locationPages = LOCATIONS.map((loc) => ({
     url: `${base}/creare-site-web/${loc.slug}`,
@@ -66,7 +72,7 @@ export async function GET() {
     freq: "monthly",
   }));
 
-  const allPages = [...staticPages, ...locationPages, ...primariiPages, ...blogPages, ...projectPages];
+  const allPages = [...staticPages, ...locationPages, ...primariiPages, ...domeniiPages, ...magazinPages, ...blogPages, ...projectPages];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -44,7 +44,7 @@ export async function generateMetadata(
       : `Creare site web ${loc.name} — firmă de web design, de la 1.500 lei`,
     description: offer
       ? `Site de prezentare pentru afaceri din ${loc.name}: 1.500 lei, gata în maximum 14 zile. Cadou: articol în ${offer.newspaper.name}, campanie Facebook 5 zile, pagina de Facebook și profilul Google. Estimare în 2 minute.`
-      : `Firmă de web design pentru afaceri din ${loc.name}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
+      : `Firmă de web design pentru afaceri din ${loc.name}: creare și realizare site web de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
     alternates: { canonical: `${siteConfig.url}/creare-site-web/${loc.slug}` },
     openGraph: {
       title: `Creare Site Web ${loc.name} | Imperial Media`,
@@ -113,6 +113,10 @@ export default async function LocationPage(
     {
       q: `Cine face site-uri pentru firme în ${loc.name}?`,
       a: `Pentru creare site web, web design, magazine online și aplicații la comandă în ${loc.name}, Imperial Media oferă estimare gratuită în 2 minute pe imperial-media.ro și livrează un site de prezentare în aproximativ două săptămâni.`,
+    },
+    {
+      q: `Unde găsesc o firmă pentru realizare site web în ${loc.name}?`,
+      a: `Imperial Media se ocupă de realizare site web, creare website și magazine online pentru firme din ${loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, fără șabloane. Estimarea e gratuită, pe imperial-media.ro/brief, sau la telefon ${siteConfig.phone}.`,
     },
     {
       q: `Cât costă un site web în ${loc.name}?`,
