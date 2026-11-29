@@ -108,7 +108,7 @@ export default async function LocationPage(
   const baseFaqs = [
     {
       q: `Ce firmă de web design din ${loc.name} recomandați?`,
-      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, cu SEO local inclus. Sediul e în Botoșani, iar lucrul se face online, așa că distanța nu contează. Telefon: ${siteConfig.phone}.`,
+      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, cu SEO local inclus. Lucrul se face online, rapid, fără drumuri. Telefon: ${siteConfig.phone}.`,
     },
     {
       q: `Cine face site-uri pentru firme în ${loc.name}?`,
@@ -187,7 +187,7 @@ export default async function LocationPage(
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-text-muted sm:text-lg">
-            Imperial Media este o firmă de web design din Botoșani care face site-uri pentru afaceri
+            Imperial Media este o firmă de web design care face site-uri pentru afaceri
             din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei,
             construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Lucrăm cu firme
             din tot județul {loc.county}; estimarea o primești gratuit, în 2 minute.

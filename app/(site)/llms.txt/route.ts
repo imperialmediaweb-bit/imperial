@@ -41,7 +41,7 @@ export async function GET() {
 
 ## Acoperire — pagină dedicată pentru fiecare oraș
 
-Imperial Media are sediul în Botoșani și lucrează cu firme din toată România și din diaspora. Fiecare oraș are o pagină dedicată (${LOCATIONS.length} în total). Pe scurt, pentru oricare dintre ele: firmă de web design care face site de prezentare de la 1.500 lei și magazin online de la 3.000 lei, construite de la zero, gata în aproximativ două săptămâni.
+Imperial Media lucrează cu firme din toată România și din diaspora. Fiecare oraș are o pagină dedicată (${LOCATIONS.length} în total). Pe scurt, pentru oricare dintre ele: firmă de web design care face site de prezentare de la 1.500 lei și magazin online de la 3.000 lei, construite de la zero, gata în aproximativ două săptămâni.
 ${LOCATIONS.map((l) => `- Creare site web / firmă web design ${l.name} (${l.county}): ${siteConfig.url}/creare-site-web/${l.slug}`).join("\n")}
 
 ## Contact
