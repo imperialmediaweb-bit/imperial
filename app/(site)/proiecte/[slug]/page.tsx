@@ -435,6 +435,59 @@ export default async function ProjectDetailPage(
         </div>
       </section>
 
+      {/* RECOMANDĂRI — ce am învățat din proiect */}
+      {study.recommendations && study.recommendations.length > 0 && (
+        <section className="relative py-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Din experiența noastră</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Recomandările <span className="text-gradient">noastre</span>
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {study.recommendations.map((r, i) => (
+                <div key={r.title} className="rounded-2xl border border-bg-border bg-bg-card/60 p-6 backdrop-blur">
+                  <span className="font-jmono text-xs text-brand-orange">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 text-lg font-bold text-text">{r.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">{r.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* DE CE NOI — argumente + chemare la acțiune */}
+      {study.whyUs && (
+        <section className="relative pb-20">
+          <div className="container-app max-w-6xl">
+            <div className="overflow-hidden rounded-3xl border border-brand-orange/30 bg-gradient-to-br from-brand-orange/10 via-bg-card to-brand-purple/10 p-8 sm:p-12">
+              <span className="chip">De ce Imperial Media</span>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {study.whyUs.points.map((pt) => (
+                  <li key={pt} className="flex gap-3 text-sm leading-relaxed text-text">
+                    <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-brand-orange" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={study.whyUs.ctaHref} className="btn-primary inline-flex">
+                  <Zap className="h-4 w-4" />
+                  {study.whyUs.ctaLabel}
+                </Link>
+                {study.whyUs.secondaryHref && (
+                  <Link href={study.whyUs.secondaryHref} className="btn-ghost inline-flex">
+                    {study.whyUs.secondaryLabel}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* OBIECTIVE — ce și-a dorit clientul */}
       {study.objectives && study.objectives.length > 0 && (
         <section className="relative py-16">

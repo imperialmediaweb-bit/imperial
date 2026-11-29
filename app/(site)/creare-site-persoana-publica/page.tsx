@@ -11,12 +11,17 @@ import { ServiceLanding } from "@/components/ServiceLanding";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Creare site pentru persoane publice și instituții — proiecte pe hartă 3D",
+  title: "Creare site pentru primării, persoane publice și politicieni",
   description:
-    "Site pentru persoane publice, primari și instituții: proiectele pe hartă 3D, pagină pentru fiecare proiect, prezentare cu voce, PDF-uri automate și panou de actualizare.",
+    "Site pentru primării, primari, persoane publice și politicieni: proiectele pe hartă 3D, pagină pentru fiecare proiect, site de campanie, PDF-uri automate și panou de actualizare.",
   alternates: { canonical: `${siteConfig.url}/creare-site-persoana-publica` },
   keywords: [
+    "creare site primărie",
+    "site primărie",
     "creare site persoană publică",
+    "creare site politician",
+    "site de campanie electorală",
+    "site pentru candidat la alegeri",
     "site pentru primar",
     "site pentru președinte de consiliu județean",
     "site pentru instituții publice",
@@ -34,14 +39,14 @@ export default function CreareSitePersoanaPublicaPage() {
   return (
     <ServiceLanding
       slug="creare-site-persoana-publica"
-      chip="🏛️ Site pentru persoane publice și instituții"
+      chip="🏛️ Site pentru primării, persoane publice și politicieni"
       h1={
         <>
-          Creare site pentru <span className="text-gradient">persoane publice și instituții</span>
+          Creare site pentru <span className="text-gradient">primării, persoane publice și politicieni</span>
         </>
       }
-      h1Plain="Creare site pentru persoane publice și instituții"
-      intro="Construim site-uri pentru primari, președinți de consilii județene, aleși locali și instituții publice: toate proiectele pe o hartă 3D, cu pagină pentru fiecare proiect, cifre reale, prezentare cu voce și documente gata de prezentat. Optimizat pentru Google și pentru asistenții AI. Firmă din Botoșani, pentru toată România."
+      h1Plain="Creare site pentru primării, persoane publice și politicieni"
+      intro="Construim site-uri pentru primării, primari, președinți de consilii județene, aleși locali și politicieni, inclusiv site-uri de campanie: toate proiectele pe o hartă 3D, cu pagină pentru fiecare proiect, cifre reale, prezentare cu voce și documente gata de prezentat. Lucrăm cu persoane publice din orice partid. Optimizat pentru Google și pentru asistenții AI. Firmă din Botoșani, pentru toată România."
       priceText="Estimare gratuită în 24 de ore"
       bullets={[
         "Hartă 3D a proiectelor (Atlas economic), pe date publice INS și OpenStreetMap",
@@ -100,6 +105,25 @@ export default function CreareSitePersoanaPublicaPage() {
           ),
         },
         {
+          title: "Site de campanie electorală",
+          body: (
+            <>
+              <p>
+                Pentru candidați facem <strong className="text-text">site de campanie</strong> gata în
+                câteva săptămâni: prezentarea candidatului, programul pe domenii, proiectele pe hartă,
+                formular pentru voluntari și susținători, galerie și noutăți din Facebook, plus linkuri
+                de distribuit pentru fiecare idee din program.
+              </p>
+              <p>
+                Ținem cont de regulile pentru materialele de campanie: mențiunile despre mandatarul
+                financiar și codul de identificare de la AEP apar unde trebuie, iar cheltuiala se
+                facturează corect, pe numele candidatului sau al partidului. Detaliile legale le
+                confirmă mandatarul financiar al campaniei.
+              </p>
+            </>
+          ),
+        },
+        {
           title: "Găsit de Google ȘI de ChatGPT, Gemini și Claude",
           body: (
             <>
@@ -120,8 +144,20 @@ export default function CreareSitePersoanaPublicaPage() {
       ]}
       faqs={[
         {
-          q: "Faceți site pentru primar, președinte de consiliu județean sau altă persoană publică?",
+          q: "Faceți site pentru primar, președinte de consiliu județean, politician sau altă persoană publică?",
           a: "Da. Construim site-uri pentru persoane publice și instituții, cu proiectele pe hartă, pagină pentru fiecare proiect, prezentare cu voce, PDF-uri automate și panou de actualizare. Avem un proiect real livrat: platforma lui Valeriu Iftime, președintele Consiliului Județean Botoșani, cu Atlas economic 3D.",
+        },
+        {
+          q: "Faceți site pentru primărie?",
+          a: "Da. Facem site-uri pentru primării, cu proiectele comunei pe hartă, pagină pentru fiecare investiție (stadiu, valoare, finanțare), anunțuri, documente și un panou din care angajații actualizează singuri. Site-ul e rapid, accesibil și găsit în Google.",
+        },
+        {
+          q: "Faceți site de campanie electorală pentru candidați și politicieni?",
+          a: "Da. Facem site-uri de campanie pentru candidați și politicieni din orice partid: prezentarea candidatului, programul, proiectele pe hartă, voluntari, noutăți și linkuri de distribuit. Factura se emite corect, pe numele candidatului sau al partidului, iar mențiunile obligatorii pe materialele de campanie (mandatar financiar, cod AEP) sunt incluse.",
+        },
+        {
+          q: "În cât timp e gata site-ul?",
+          a: "Un site de prezentare sau de campanie e gata de obicei în 2–4 săptămâni, în funcție de conținut. O platformă cu hartă 3D, prezentare cu voce și PDF-uri automate se construiește în etape, iar primele pagini pot fi publicate repede.",
         },
         {
           q: "Ce este Atlasul economic?",
@@ -142,6 +178,10 @@ export default function CreareSitePersoanaPublicaPage() {
         {
           q: "Site-ul va fi găsit în Google și citat de AI?",
           a: "Da. Fiecare site este optimizat SEO și pregătit pentru motoarele AI (ChatGPT, Gemini, Claude, Perplexity): date structurate, sitemap, llms.txt, acces pentru roboții AI și conținut care răspunde direct la întrebări.",
+        },
+        {
+          q: "Lucrați cu politicieni din orice partid? Păstrați confidențialitatea?",
+          a: "Da. Lucrăm cu persoane publice din orice partid, iar ce discutăm și materialele din lucru rămân confidențiale. În portofoliu arătăm un proiect doar cu acordul clientului.",
         },
         {
           q: "Lucrați și în afara Botoșaniului?",

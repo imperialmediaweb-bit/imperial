@@ -16,8 +16,8 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: "Da. Construim site-uri pentru parohii și biserici, cu donații online (card și transfer), campanii de construire a bisericii, pomelnice și acatiste, program liturgic și blog. Exemplu real: Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani.",
   },
   {
-    q: "Faceți site-uri pentru persoane publice și instituții?",
-    a: "Da. Facem site-uri pentru primari, președinți de consilii județene, aleși locali și instituții publice, cu proiectele pe o hartă 3D, pagină pentru fiecare proiect, prezentare cu voce, PDF-uri automate și panou de actualizare. Exemplu real: platforma lui Valeriu Iftime, președintele Consiliului Județean Botoșani, cu Atlas economic 3D.",
+    q: "Faceți site-uri pentru primării, persoane publice și politicieni?",
+    a: "Da. Facem site-uri pentru primării, primari, președinți de consilii județene, aleși locali, politicieni și candidați (inclusiv site de campanie electorală) și instituții publice, cu proiectele pe o hartă 3D, pagină pentru fiecare proiect, prezentare cu voce, PDF-uri automate și panou de actualizare. Exemplu real: platforma lui Valeriu Iftime, președintele Consiliului Județean Botoșani, cu Atlas economic 3D.",
   },
   {
     q: "Faceți site-uri pentru ONG-uri și asociații?",

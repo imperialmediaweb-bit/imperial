@@ -33,6 +33,10 @@ export type ProjectOverride = {
   };
   // Servicii livrate (pt. bara de meta)
   services?: string[];
+  // Ce am învățat din proiect: sfaturi pentru clienții din aceeași nișă
+  recommendations?: Array<{ title: string; text: string }>;
+  // De ce noi: argumente scurte + chemare la acțiune spre pagina nișei
+  whyUs?: { points: string[]; ctaLabel: string; ctaHref: string; secondaryLabel?: string; secondaryHref?: string };
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
@@ -133,6 +137,40 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       "Panou de administrare",
       "SEO",
     ],
+    recommendations: [
+      {
+        title: "Arată proiectele pe hartă, nu în liste",
+        text: "Oamenii caută întâi comuna lor. O hartă pe care își găsesc localitatea și văd ce se face acolo spune mai mult decât zece pagini de text.",
+      },
+      {
+        title: "Cifre reale, cu sursă",
+        text: "Fiecare sumă, termen sau stadiu are în spate un act sau o sursă publică. Încrederea se câștigă cu date verificabile, iar ce e estimare trebuie marcat clar.",
+      },
+      {
+        title: "Materiale gata de ședință",
+        text: "Din aceleași date ies automat PDF-uri pentru fiecare localitate și domeniu și un film al prezentării. La o întâlnire cu primarii nu mai pregătește nimeni slide-uri de mână.",
+      },
+      {
+        title: "Echipa să actualizeze singură",
+        text: "Un site de proiecte îmbătrânește repede dacă depinde de programator. Un panou simplu, din care oamenii instituției bifează și publică, ține totul la zi.",
+      },
+      {
+        title: "Gândit pentru WhatsApp și telefon",
+        text: "Cele mai multe vizite vin de pe telefon, din linkuri trimise mai departe. Fiecare comună și fiecare proiect trebuie să aibă linkul lui, care se deschide direct acolo.",
+      },
+    ],
+    whyUs: {
+      points: [
+        "Am construit de la idee la implementare un Atlas economic 3D pentru un județ întreg",
+        "Știm să transformăm date publice (INS, PATJ, OpenStreetMap) în hărți și cifre ușor de înțeles",
+        "Lucrăm cu persoane publice și instituții din orice partid, discret și cu factură",
+        "Site-urile noastre sunt găsite în Google și citate de ChatGPT, Gemini și Claude",
+      ],
+      ctaLabel: "Vreau o platformă ca asta",
+      ctaHref: "/creare-site-persoana-publica",
+      secondaryLabel: "Primește o estimare gratuită",
+      secondaryHref: "/estimare",
+    },
     objectives: [
       "Toate proiectele consiliului într-un singur loc, explicate simplu",
       "Fiecare cetățean să vadă ce se face în comuna lui",
@@ -199,9 +237,9 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     ],
     faq: [
       {
-        question: "Faceți site pentru persoane publice sau instituții?",
+        question: "Faceți site pentru primării, persoane publice sau politicieni?",
         answer:
-          "Da. Facem site-uri pentru primari, președinți de consilii județene, aleși locali și instituții publice, cu proiectele pe hartă, pagină pentru fiecare proiect, PDF-uri automate și panou de actualizare. Detalii pe pagina imperial-media.ro/creare-site-persoana-publica.",
+          "Da. Facem site-uri pentru primării, primari, președinți de consilii județene, aleși locali, politicieni (inclusiv site de campanie) și instituții publice, cu proiectele pe hartă, pagină pentru fiecare proiect, PDF-uri automate și panou de actualizare. Detalii pe pagina imperial-media.ro/creare-site-persoana-publica.",
       },
       {
         question: "De unde vin datele din Atlas?",
