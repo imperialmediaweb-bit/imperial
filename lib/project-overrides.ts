@@ -94,6 +94,132 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       },
     ],
   },
+  "platforma-valeriu-iftime-atlas-economic-botosani": {
+    tagline:
+      "Toate proiectele unui consiliu județean pe o hartă 3D: Atlas economic pentru 78 de localități, prezentare cu voce, PDF-uri generate automat și un panou din care echipa CJ își actualizează singură datele.",
+    challenge:
+      "Consiliul Județean Botoșani are zeci de proiecte în lucru, de la drumuri rapide spre A7 și cale ferată până la apă, energie, parcuri industriale și un spital nou. Președintele avea nevoie ca toate să fie înțelese ușor de cetățeni, presă și investitori, cu cifre reale și surse, mereu la zi, și ca echipa consiliului să le poată verifica și completa singură, fără programator.",
+    solution:
+      "Am propus și am construit o platformă completă pe Next.js. Piesa centrală, Atlasul economic 3D, e un concept propriu Imperial Media, de la idee la implementare: o hartă în WebGL construită pe datele INS, PATJ Botoșani și OpenStreetMap. Harta arată fiecare localitate și ce câștigă din proiecte, are o prezentare cu voce care zboară singură de la un proiect la altul și generează automat PDF-uri în stilul unei prezentări pentru fiecare localitate și domeniu. Un panou de verificare îi lasă pe oamenii consiliului să bifeze, să completeze din acte și să publice proiectele dintr-un buton.",
+    highlights: [
+      "Atlasul: concept și implementare Imperial Media",
+      "Atlas economic 3D (WebGL)",
+      "78 de localități, date INS și PATJ",
+      "Prezentare cu voce, sincronizată cu harta",
+      "PDF-uri generate automat, cu cod QR",
+      "Simulare: minute câștigate cu fiecare drum",
+      "Linkuri de distribuit pe WhatsApp",
+      "Panou de verificare pentru echipa CJ",
+      "Video și reel-uri generate din Atlas",
+    ],
+    results: [
+      { label: "Localități pe hartă", value: "78" },
+      { label: "Proiecte prezentate", value: "69" },
+      { label: "Domenii strategice", value: "12" },
+      { label: "PDF-uri generate automat", value: "90+" },
+    ],
+    client: "Valeriu Iftime, președinte CJ Botoșani",
+    industry: "Administrație publică",
+    year: "2026",
+    // Fără „durată” și „echipă” generice: se ascund (șablonul le-ar pune din oficiu).
+    duration: "",
+    teamSize: "",
+    services: [
+      "Dezvoltare web",
+      "Hărți 3D și vizualizare de date",
+      "Design UI/UX",
+      "Prezentări PDF automate",
+      "Video și voce",
+      "Panou de administrare",
+      "SEO",
+    ],
+    objectives: [
+      "Toate proiectele consiliului într-un singur loc, explicate simplu",
+      "Fiecare cetățean să vadă ce se face în comuna lui",
+      "Cifre reale, cu surse, din date publice",
+      "Materiale gata de prezentat la ședințe: PDF-uri și video",
+      "Echipa consiliului să actualizeze singură datele, fără programator",
+      "Proiectele ușor de distribuit pe rețelele sociale",
+    ],
+    process: [
+      {
+        title: "Date și surse",
+        description:
+          "Am adunat datele publice ale celor 78 de localități: recensămintele INS, Planul de amenajare a teritoriului județean, rețeaua de drumuri din OpenStreetMap și luminile de noapte de la NASA. Pe ele am calculat timpii de drum reali și indicatorii fiecărei localități.",
+      },
+      {
+        title: "Site-ul și proiectele",
+        description:
+          "Fiecare proiect are pagina lui, cu stadiu, valoare, finanțare, cronologie și surse, plus o hartă a investițiilor și filtre pe domenii, stadii și localități.",
+      },
+      {
+        title: "Atlasul economic 3D",
+        description:
+          "Ideea Atlasului ne aparține: am propus-o și am dus-o până la capăt. Harta 3D în WebGL arată județul în relief, cu indicatori, traseele noilor drumuri, ale căii ferate și ale conductelor. La deschidere e curată, iar proiectele apar pe măsură ce omul apasă pe ele.",
+      },
+      {
+        title: "Prezentarea cu voce",
+        description:
+          "Narațiunea în română e sincronizată cu harta: camera zboară de la un proiect la altul, iar cifrele apar exact când sunt rostite. Din ea se generează automat filmul și reel-urile.",
+      },
+      {
+        title: "PDF-uri și distribuire",
+        description:
+          "Din aceleași date se generează prezentări PDF pentru fiecare localitate, fiecare domeniu și tot planul, cu cod QR spre site, plus linkuri care deschid Atlasul direct pe o comună sau pe un proiect.",
+      },
+      {
+        title: "Panoul consiliului",
+        description:
+          "Oamenii consiliului bifează proiectele, le completează din acte (citite automat din PDF sau link) și le publică dintr-un buton. Fiecare modificare ajunge pe site, în Atlas și în PDF-uri.",
+      },
+    ],
+    metrics: [
+      { label: "Localități", value: "78", hint: "fiecare cu fișa ei, pe hartă și în PDF" },
+      { label: "Proiecte", value: "69", hint: "cu valoare totală de peste 3 miliarde de lei" },
+      { label: "Prezentare cu voce", value: "14 min", hint: "plus varianta scurtă, de 3 minute" },
+      { label: "Domenii strategice", value: "12", hint: "fiecare cu prezentarea lui în PDF" },
+    ],
+    deliverables: [
+      { label: "Fișe PDF de localitate", count: "78" },
+      { label: "Prezentări PDF pe domenii", count: "12" },
+      { label: "Pagini de proiect", count: "69" },
+      { label: "Film și reel-uri", count: "3" },
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "deck.gl / WebGL",
+      "OpenStreetMap / OSRM",
+      "Date INS și PATJ",
+      "Voce sintetizată în română",
+      "Asistent AI pentru acte",
+      "Playwright (PDF și video)",
+      "Infrastructură cloud",
+    ],
+    faq: [
+      {
+        question: "De unde vin datele din Atlas?",
+        answer:
+          "Din surse publice: recensămintele INS, Planul de amenajare a teritoriului județean Botoșani, OpenStreetMap pentru drumuri și NASA pentru luminile de noapte. Proiectele vin de pe site, verificate de echipa consiliului. Ce e estimare are semnul MODEL.",
+      },
+      {
+        question: "Cum se actualizează site-ul?",
+        answer:
+          "Echipa consiliului lucrează într-un panou protejat: bifează proiectele, le completează din acte și le publică dintr-un buton. Site-ul, Atlasul și PDF-urile se refac automat din aceleași date.",
+      },
+      {
+        question: "Merge pe telefon?",
+        answer:
+          "Da. Harta 3D, prezentarea cu voce și paginile de proiect sunt gândite și pentru telefon, iar linkurile de distribuit deschid Atlasul direct pe comuna sau pe proiectul trimis.",
+      },
+      {
+        question: "Se pot genera materiale pentru ședințe?",
+        answer:
+          "Da. Fiecare localitate și fiecare domeniu are o prezentare PDF gata de tipărit, cu cod QR spre site, iar prezentarea cu voce există și ca film MP4, pentru întâlniri fără internet.",
+      },
+    ],
+  },
   "site-clinica-sfantul-gheorghe-botosani": {
     tagline:
       "Site complet pentru un spital privat nou din Botoșani: programări online, pagină pentru fiecare medic, asistent virtual AI și panou de administrare.",
@@ -754,6 +880,7 @@ export function extractMonthFromImages(images?: string[]): number {
 // Sortează proiectele descrescător după an + lună (cele mai noi primele).
 // Proiectele "featured" (SaaS-uri noi) rămân mereu PRIMELE, în ordinea dată.
 const FEATURED_KEYS = [
+  "valeriu-iftime",
   "teona-ariana",
   "clinica-sf-gheorghe",
   "sarami-media",

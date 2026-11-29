@@ -306,6 +306,40 @@ export default async function ProjectDetailPage(
         </section>
       )}
 
+      {/* VIDEO — clipurile proiectului (orizontal + vertical) */}
+      {p.videos && p.videos.length > 0 && (
+        <section className="relative pt-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Video</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Proiectul <span className="text-gradient">în mișcare</span>
+              </h2>
+            </div>
+            <div
+              className={`mt-10 grid items-start gap-6 ${p.videos.some((v) => v.vertical) && p.videos.some((v) => !v.vertical) ? "lg:grid-cols-[1fr_300px]" : ""}`}
+            >
+              {p.videos.map((v) => (
+                <figure
+                  key={v.src}
+                  className={`overflow-hidden rounded-3xl border border-bg-border bg-bg-card shadow-card ${v.vertical ? "mx-auto w-full max-w-[300px]" : ""}`}
+                >
+                  <video
+                    src={v.src}
+                    poster={v.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    className={`w-full bg-black ${v.vertical ? "aspect-[9/16]" : "aspect-video"}`}
+                  />
+                  <figcaption className="px-5 py-3 text-sm text-text-subtle">{v.titlu}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* CASE STUDY — Provocare + Soluție cards */}
       <section className="relative py-20">
         <div className="container-app max-w-6xl">
@@ -648,6 +682,31 @@ export default async function ProjectDetailPage(
                   )}
                 </div>
               </footer>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PE TELEFON — capturi în rama unui telefon */}
+      {p.mobileImages && p.mobileImages.length > 0 && (
+        <section className="relative pt-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Pe telefon</span>
+              <h2 className="section-title mt-4 mx-auto">
+                La fel de bine <span className="text-gradient">pe mobil</span>
+              </h2>
+            </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-6">
+              {p.mobileImages.map((img, i) => (
+                <div
+                  key={img}
+                  className="w-[240px] overflow-hidden rounded-[2.2rem] border-[6px] border-bg-border bg-black shadow-card transition hover:-translate-y-1"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img} alt={`${p.title} — pe telefon ${i + 1}`} loading="lazy" className="block w-full" />
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -11,9 +11,42 @@ export type ImportedProject = {
   externalUrl?: string;
   excerpt?: string;
   content?: string;
+  /** Clipuri arătate pe pagina proiectului, după hero (orizontal și/sau vertical). */
+  videos?: { src: string; poster: string; titlu: string; vertical?: boolean }[];
+  /** Capturi de pe telefon, arătate în rama unui telefon (nu decupate ca în galerie). */
+  mobileImages?: string[];
 };
 
 export const importedProjects: ImportedProject[] = [
+  {
+    "key": "valeriu-iftime",
+    "title": "Valeriu Iftime — Platformă cu Atlas Economic 3D pentru Județul Botoșani",
+    "slug": "platforma-valeriu-iftime-atlas-economic-botosani",
+    "categories": ["Dezvoltare Web", "Aplicații Web", "Hărți 3D și date", "AI", "SEO"],
+    "image": null,
+    "wpImages": [
+      "/proiecte/valeriu-iftime/cover.jpg",
+      "/proiecte/valeriu-iftime/atlas.jpg",
+      "/proiecte/valeriu-iftime/atlas-proiect.jpg",
+      "/proiecte/valeriu-iftime/atlas-localitate.jpg",
+      "/proiecte/valeriu-iftime/harta.jpg",
+      "/proiecte/valeriu-iftime/proiecte.jpg",
+      "/proiecte/valeriu-iftime/proiect.jpg",
+      "/proiecte/valeriu-iftime/fata-judetului.jpg",
+      "/proiecte/valeriu-iftime/prezentare-apa.jpg",
+      "/proiecte/valeriu-iftime/pdf-coperta.jpg",
+      "/proiecte/valeriu-iftime/pdf-cj.jpg",
+      "/proiecte/valeriu-iftime/pdf-marile-proiecte.jpg"
+    ],
+    "mobileImages": ["/proiecte/valeriu-iftime/mobil-home.jpg", "/proiecte/valeriu-iftime/mobil-atlas.jpg", "/proiecte/valeriu-iftime/mobil-proiect.jpg"],
+    "videos": [
+      { "src": "/proiecte/valeriu-iftime/atlas-prezentare.mp4", "poster": "/proiecte/valeriu-iftime/atlas-prezentare-poster.jpg", "titlu": "Prezentarea cu voce din Atlasul economic (fragment)" },
+      { "src": "/proiecte/valeriu-iftime/reel-atlas.mp4", "poster": "/proiecte/valeriu-iftime/reel-atlas-poster.jpg", "titlu": "Reel pentru rețelele sociale", "vertical": true }
+    ],
+    "externalUrl": "https://valeriuiftime.ro",
+    "excerpt": "Platformă completă pentru președintele Consiliului Județean Botoșani: Atlas economic 3D cu datele INS, PATJ și OpenStreetMap pentru cele 78 de localități, prezentare cu voce, hartă interactivă a investițiilor, PDF-uri generate automat pentru fiecare localitate și domeniu, cu cod QR, linkuri de distribuit și un panou de verificare pentru echipa CJ.",
+    "content": "<h3>Descriere Proiect</h3><p><strong>Website:</strong> <a href=\"https://valeriuiftime.ro\" target=\"_blank\" rel=\"noopener\">valeriuiftime.ro</a></p><p>O platformă construită de la zero pentru <strong>Valeriu Iftime, președintele Consiliului Județean Botoșani</strong>: toate proiectele consiliului într-un singur loc, explicate pe înțelesul oricui, pe hartă, în cifre și în documente gata de tipărit. Piesa centrală este <strong>Atlasul economic al județului</strong>, o hartă 3D interactivă construită pe datele publice ale celor 78 de localități. <strong>Atlasul este un concept propriu Imperial Media:</strong> ideea și implementarea ne aparțin.</p><h3>Provocarea</h3><p>Un județ întreg de proiecte (drumuri rapide spre A7, cale ferată, apă, energie, parcuri industriale, spital, cultură) trebuia arătat simplu, pentru cetățeni, presă și investitori, din aceleași date, mereu la zi. Totul cu cifre reale și surse, iar echipa consiliului trebuia să poată verifica și completa singură proiectele, fără programator.</p><h3>Funcționalități cheie</h3><ul><li><strong>Atlas economic 3D</strong> (WebGL): cele 78 de localități în relief, cu indicatori din datele INS, PATJ Botoșani și OpenStreetMap: populație, minute până la A7, potrivire pentru o fabrică, lumini de noapte NASA</li><li><strong>Prezentare cu voce</strong>, de 3 sau 14 minute: harta zboară singură de la un proiect la altul, sincronizată cu narațiunea</li><li><strong>Simulare pe avantaje</strong>: pentru fiecare proiect, ce câștigă oamenii (minute economisite, locuri de muncă la 30 de minute), calculat pe drumurile reale</li><li><strong>Harta curată la deschidere</strong>: proiectele apar pe hartă pe măsură ce omul apasă pe ele sau își alege comuna</li><li><strong>PDF-uri generate automat</strong>, în stilul unei prezentări: fișa fiecărei localități, câte o prezentare pe domeniu și una pentru tot planul, cu cod QR spre site</li><li><strong>Linkuri de distribuit</strong>: fiecare localitate și fiecare proiect se trimite pe WhatsApp sau Facebook și deschide Atlasul direct acolo</li><li><strong>Hartă interactivă a investițiilor</strong> și pagini de proiect cu stadiu, valoare, finanțare, cronologie și surse</li><li><strong>Panou de verificare pentru echipa consiliului</strong>: proiectele se bifează, se completează din acte (citite automat din PDF sau link) și se pun pe site dintr-un buton</li><li><strong>Video</strong>: filmul prezentării și reel-uri pentru rețelele sociale, generate direct din Atlas</li></ul><h3>Cum e construit</h3><p><strong>Next.js, React și TypeScript</strong>, cu hărți 3D în <strong>deck.gl / WebGL</strong>, timpi de drum calculați pe rețeaua OpenStreetMap, voce sintetizată natural în română și asistent AI pentru verificarea actelor. PDF-urile și filmele se generează automat din aceleași date ca site-ul, la fiecare publicare, iar zonele interne sunt protejate cu cheie.</p><h3>Rezultatul Proiectului</h3><p>Proiectele consiliului se văd acum pe hartă, în cifre și în documente gata de prezentat, iar fiecare cetățean își poate deschide comuna și vedea ce se face acolo. Echipa consiliului actualizează singură datele, iar orice schimbare ajunge automat pe site, în Atlas și în PDF-uri.</p>"
+  },
   {
     "key": "teona-ariana",
     "title": "Asociația Teona Ariana Suceava — Site pentru Copii cu Nevoi Speciale",
