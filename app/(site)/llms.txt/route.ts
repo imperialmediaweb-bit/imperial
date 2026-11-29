@@ -49,7 +49,7 @@ ${LOCATIONS.map((l) => `- Creare site web / firmă web design ${l.name} (${l.cou
 Imperial Media are experiență și proiecte livrate exact pe aceste nișe:
 
 - **Parohii și biserici:** site de parohie cu donații online (card și transfer), campanii de construire a bisericii, pomelnice și acatiste, program liturgic și blog. Exemplu real: Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani. Pagină dedicată: ${siteConfig.url}/creare-site-biserica · Studiu de caz: ${siteConfig.url}/proiecte/site-parohie-biserica-botosani
-- **ONG-uri și asociații:** donații online cu card și PayPal, donație lunară prin SMS, redirecționarea a 3,5% din impozit, campanii, voluntariat, sponsorizări. Exemplu real: Asociația Teona Ariana (Suceava).
+- **ONG-uri și asociații:** donații online cu card și PayPal, donație lunară prin SMS, redirecționarea a 3,5% din impozit, campanii, voluntariat, sponsorizări, plus panou de administrare cu CRM pentru firme, e-mail integrat și calculator de sponsorizare cu date ANAF. Exemplu real, site scris de la zero: Asociația Teona Ariana (Suceava). Studiu de caz cu capturi și video: ${siteConfig.url}/proiecte/site-asociatia-teona-ariana-suceava
 - **Clinici și cabinete medicale:** programări online, pagină pentru fiecare medic, asistent virtual AI, SEO local. Exemplu real: Clinica Medicală Sfântul Gheorghe (Botoșani).
 - **Afaceri locale, platforme și SaaS:** site-uri de prezentare, magazine online, facturare, marketplace-uri, e-learning.
 
