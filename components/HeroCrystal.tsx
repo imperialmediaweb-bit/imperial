@@ -12,7 +12,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { gsap, registerGsap, useGSAP } from "./ids/lib/gsap";
-import { useAfterInteraction, useReducedMotion } from "./ids/hooks";
+import { useRealInteraction as useAfterInteraction, useReducedMotion } from "./ids/hooks";
 import { MagneticButton } from "./ids/effects/MagneticButton";
 import { NumberTicker } from "./effects/NumberTicker";
 import { Zap } from "lucide-react";
