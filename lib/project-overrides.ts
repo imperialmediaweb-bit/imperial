@@ -207,10 +207,12 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     challenge:
       "Consiliul Județean Botoșani are zeci de proiecte în lucru, de la drumuri rapide spre A7 și cale ferată până la apă, energie, parcuri industriale și un spital nou. Președintele avea nevoie ca toate să fie înțelese ușor de cetățeni, presă și investitori, cu cifre reale și surse, mereu la zi, și ca echipa consiliului să le poată verifica și completa singură, fără programator.",
     solution:
-      "Am propus și am construit o platformă completă pe Next.js. Piesa centrală, Atlasul economic 3D, e un concept propriu Imperial Media, de la idee la implementare: o hartă în WebGL construită pe datele INS, PATJ Botoșani și OpenStreetMap. Harta arată fiecare localitate și ce câștigă din proiecte, are o prezentare cu voce care zboară singură de la un proiect la altul și generează automat PDF-uri în stilul unei prezentări pentru fiecare localitate și domeniu. Un panou de verificare îi lasă pe oamenii consiliului să bifeze, să completeze din acte și să publice proiectele dintr-un buton.",
+      "Am propus și am construit o platformă completă pe Next.js. Piesa centrală, Atlasul economic 3D, e un concept propriu Imperial Media, de la idee la implementare: o hartă 3D proprie, construită pe date publice. Harta arată fiecare localitate și ce câștigă din proiecte, are o prezentare cu voce care zboară singură de la un proiect la altul și generează automat PDF-uri în stilul unei prezentări pentru fiecare localitate și domeniu. Un panou de verificare îi lasă pe oamenii consiliului să bifeze, să completeze din acte și să publice proiectele dintr-un buton.",
     highlights: [
       "Atlasul: concept și implementare Imperial Media",
-      "Atlas economic 3D (WebGL)",
+      "Atlas economic 3D",
+      "Securitate avansată: zone interne cu cheie, protecție la atacuri",
+      "SEO complet + vizibilitate în ChatGPT, Gemini, Claude",
       "78 de localități, date INS și PATJ",
       "Prezentare cu voce, sincronizată cu harta",
       "PDF-uri generate automat, cu cod QR",
@@ -233,7 +235,8 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     teamSize: "",
     services: [
       "Dezvoltare web",
-      "Hărți 3D și vizualizare de date",
+      "Hărți 3D",
+      "Securitate avansată",
       "Design UI/UX",
       "Prezentări PDF automate",
       "Video și voce",
@@ -265,7 +268,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     whyUs: {
       points: [
         "Am construit de la idee la implementare un Atlas economic 3D pentru un județ întreg",
-        "Știm să transformăm date publice (INS, PATJ, OpenStreetMap) în hărți și cifre ușor de înțeles",
+        "Știm să transformăm date publice (INS, PATJ) în hărți și cifre ușor de înțeles",
         "Lucrăm cu persoane publice și instituții din orice partid, discret și cu factură",
         "Site-urile noastre sunt găsite în Google și citate de ChatGPT, Gemini și Claude",
       ],
@@ -286,7 +289,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       {
         title: "Date și surse",
         description:
-          "Am adunat datele publice ale celor 78 de localități: recensămintele INS, Planul de amenajare a teritoriului județean, rețeaua de drumuri din OpenStreetMap și luminile de noapte de la NASA. Pe ele am calculat timpii de drum reali și indicatorii fiecărei localități.",
+          "Am adunat datele publice ale celor 78 de localități: recensămintele INS, Planul de amenajare a teritoriului județean, rețeaua de drumuri și luminile de noapte. Pe ele am calculat timpii de drum reali și indicatorii fiecărei localități.",
       },
       {
         title: "Site-ul și proiectele",
@@ -296,7 +299,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       {
         title: "Atlasul economic 3D",
         description:
-          "Ideea Atlasului ne aparține: am propus-o și am dus-o până la capăt. Harta 3D în WebGL arată județul în relief, cu indicatori, traseele noilor drumuri, ale căii ferate și ale conductelor. La deschidere e curată, iar proiectele apar pe măsură ce omul apasă pe ele.",
+          "Ideea Atlasului ne aparține: am propus-o și am dus-o până la capăt. Harta 3D arată județul în relief, cu indicatori, traseele noilor drumuri, ale căii ferate și ale conductelor. La deschidere e curată, iar proiectele apar pe măsură ce omul apasă pe ele.",
       },
       {
         title: "Prezentarea cu voce",
@@ -307,6 +310,11 @@ export const projectOverrides: Record<string, ProjectOverride> = {
         title: "PDF-uri și distribuire",
         description:
           "Din aceleași date se generează prezentări PDF pentru fiecare localitate, fiecare domeniu și tot planul, cu cod QR spre site, plus linkuri care deschid Atlasul direct pe o comună sau pe un proiect.",
+      },
+      {
+        title: "Securitate și SEO",
+        description:
+          "Zonele interne sunt protejate cu cheie, cu politici stricte de securitate în browser și limitarea încercărilor greșite. Site-ul e rapid și are date structurate pentru Google și pentru motoarele AI, ca proiectele să fie găsite și citate corect.",
       },
       {
         title: "Panoul consiliului",
@@ -326,18 +334,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "Pagini de proiect", count: "69" },
       { label: "Film și reel-uri", count: "3" },
     ],
-    technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "deck.gl / WebGL",
-      "OpenStreetMap / OSRM",
-      "Date INS și PATJ",
-      "Voce sintetizată în română",
-      "Asistent AI pentru acte",
-      "Playwright (PDF și video)",
-      "Infrastructură cloud",
-    ],
+    technologies: ["Next.js", "Tailwind CSS"],
     faq: [
       {
         question: "Faceți site pentru primării, persoane publice sau politicieni?",
@@ -345,9 +342,14 @@ export const projectOverrides: Record<string, ProjectOverride> = {
           "Da. Facem site-uri pentru primării, primari, președinți de consilii județene, aleși locali, politicieni (inclusiv site de campanie) și instituții publice, cu proiectele pe hartă, pagină pentru fiecare proiect, PDF-uri automate și panou de actualizare. Detalii pe pagina imperial-media.ro/creare-site-persoana-publica.",
       },
       {
+        question: "Cât de sigur e site-ul?",
+        answer:
+          "Foarte sigur. Zonele interne (panoul echipei, variantele cu date interne) se deschid numai cu cheie, cu politici stricte de securitate și protecție la încercări repetate. Partea publică nu expune nimic din ce e intern.",
+      },
+      {
         question: "De unde vin datele din Atlas?",
         answer:
-          "Din surse publice: recensămintele INS, Planul de amenajare a teritoriului județean Botoșani, OpenStreetMap pentru drumuri și NASA pentru luminile de noapte. Proiectele vin de pe site, verificate de echipa consiliului. Ce e estimare are semnul MODEL.",
+          "Din surse publice: recensămintele INS, Planul de amenajare a teritoriului județean Botoșani și alte surse publice. Proiectele vin de pe site, verificate de echipa consiliului. Ce e estimare are semnul MODEL.",
       },
       {
         question: "Cum se actualizează site-ul?",

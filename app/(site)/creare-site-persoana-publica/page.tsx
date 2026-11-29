@@ -50,7 +50,7 @@ export default function CreareSitePersoanaPublicaPage() {
       intro="Construim site-uri pentru primării, primari, președinți de consilii județene, aleși locali și politicieni, inclusiv site-uri de campanie: toate proiectele pe o hartă 3D, cu pagină pentru fiecare proiect, cifre reale, prezentare cu voce și documente gata de prezentat. Lucrăm cu persoane publice din orice partid. Optimizat pentru Google și pentru asistenții AI. Firmă din Botoșani, pentru toată România."
       priceText="Estimare gratuită în 24 de ore"
       bullets={[
-        "Hartă 3D a proiectelor (Atlas economic), pe date publice INS și OpenStreetMap",
+        "Hartă 3D a proiectelor (Atlas economic), pe date publice",
         "Pagină pentru fiecare proiect: stadiu, valoare, finanțare, cronologie și surse",
         "Prezentare cu voce și video, generate direct din hartă",
         "PDF-uri automate pentru fiecare localitate și domeniu, cu cod QR",
