@@ -7,6 +7,8 @@ import Image from "next/image";
 import { DemoBanner } from "@/components/demo/DemoBanner";
 import { DemoForm } from "@/components/demo/DemoForm";
 import type { Demo } from "@/lib/demos";
+import { SenatorChat } from "@/components/demo/SenatorChat";
+import { INITIATIVE, PRESA } from "@/lib/propunere-jitaru";
 
 export const metadata: Metadata = { title: "Ovidiu Jitaru — propunere de site · Imperial Media" };
 
@@ -94,10 +96,19 @@ export default function PropunereJitaru() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 rounded-2xl border border-dashed p-6 text-[15px]" style={{ borderColor: BLUE }}>
-            <p className="font-semibold">Aici apar automat, de pe senat.ro:</p>
-            <p className="mt-1 text-[#5a6a82]">inițiativele legislative, întrebările și interpelările, luările de cuvânt și voturile — actualizate singure, fără ca dumneavoastră să scrieți nimic.</p>
-          </div>
+          <h3 className="mt-10 text-xl font-bold" style={{ color: BLUE }}>Inițiative legislative</h3>
+          <ul className="mt-4 divide-y rounded-2xl border" style={{ borderColor: line }}>
+            {INITIATIVE.map((i) => (
+              <li key={i.nr} className="flex flex-col gap-1 p-4 sm:flex-row sm:items-baseline sm:gap-4" style={{ borderColor: line }}>
+                <a href={i.url} target="_blank" rel="noopener noreferrer" className="shrink-0 font-mono text-sm font-semibold underline-offset-2 hover:underline" style={{ color: BLUE }}>{i.nr}</a>
+                <span className="flex-1">
+                  <span className="font-medium">{i.titlu}</span>
+                  <span className="block text-sm text-[#5a6a82]">{i.rol === "primul inițiator" ? <b style={{ color: "#b07f00" }}>Primul inițiator</b> : "Co-inițiator"} · {i.stadiu}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-[#5a6a82]">Lista se actualizează automat de pe senat.ro la fiecare inițiativă nouă.</p>
         </div>
       </section>
 
@@ -124,16 +135,17 @@ export default function PropunereJitaru() {
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <H2>Știri și apariții în presă</H2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {["Din Facebook", "Din Senat", "Din presă"].map((s) => (
-              <div key={s} className="rounded-2xl border border-dashed p-6" style={{ borderColor: line }}>
-                <p className="text-sm font-semibold uppercase tracking-[0.15em]" style={{ color: "#b07f00" }}>{s}</p>
-                <p className="mt-3 h-3 w-4/5 rounded bg-[#e4e9f2]" />
-                <p className="mt-2 h-3 w-3/5 rounded bg-[#e4e9f2]" />
-                <p className="mt-4 text-sm text-[#5a6a82]">Preluate automat — site-ul nu mai rămâne niciodată neactualizat.</p>
-              </div>
+          <ul className="mt-6 grid gap-4 md:grid-cols-2">
+            {PRESA.map((a) => (
+              <li key={a.url}>
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="block h-full rounded-2xl border p-5 transition hover:shadow-md" style={{ borderColor: line }}>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: "#b07f00" }}>{a.sursa} · {new Date(a.data).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}</span>
+                  <span className="mt-2 block font-semibold leading-snug">{a.titlu}</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-3 text-sm text-[#5a6a82]">Preluate automat din presă și de pe Facebook — titlul și linkul către articol.</p>
         </div>
       </section>
 
@@ -145,11 +157,9 @@ export default function PropunereJitaru() {
           <div className="mt-6"><DemoForm demo={formDemo} /></div>
         </div>
         <div>
-          <H2>Cabinetul parlamentar</H2>
-          <div className="mt-6 rounded-2xl border border-dashed p-6 text-[15px]" style={{ borderColor: line }}>
-            <p className="font-semibold">Aici apar adresa, programul de audiențe și telefonul cabinetului.</p>
-            <p className="mt-2 text-[#5a6a82]">Plus „Întreabă senatorul” — un asistent care răspunde cetățenilor, oricând, din informațiile de pe site.</p>
-          </div>
+          <H2>Întreabă senatorul</H2>
+          <div className="mt-6"><SenatorChat accent={BLUE} /></div>
+          <p className="mt-3 text-sm text-[#5a6a82]">Asistent demonstrativ: răspunde doar din informațiile publice de pe site. Adresa și programul cabinetului se adaugă la lansare.</p>
         </div>
       </section>
 
