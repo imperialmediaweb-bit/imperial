@@ -7,8 +7,8 @@ import type { Addon } from "./site-start-addons";
 export const SHOP_BASE = 3000;
 
 export const SHOP_ADDONS: Addon[] = [
-  { key: "card", name: "Plăți online cu cardul", price: 800, desc: "Stripe sau Netopia, banii direct în contul tău" },
-  { key: "awb", name: "AWB automat la curieri", price: 700, desc: "Fan Courier, Sameday și alții — AWB generat din comandă" },
+  { key: "card", name: "Plăți online cu cardul", price: 1200, desc: "Stripe sau Netopia, banii direct în contul tău; ne ocupăm noi de cont, tu doar semnezi" },
+  { key: "awb", name: "AWB automat la curieri", price: 1200, desc: "Fan Courier, Sameday, GLS — AWB generat din comandă; ne ocupăm noi de cont, tu doar semnezi" },
   { key: "factura", name: "Facturare automată", price: 600, desc: "SmartBill sau Oblio — factura pleacă singură la comandă" },
   { key: "variante", name: "Variante de produs + filtre", price: 500, desc: "mărimi, culori și filtre de căutare în magazin" },
   { key: "produse", name: "Încărcare produse peste 30", price: 200, unit: "30 de produse", desc: "le încărcăm noi, cu poze și descrieri" },
