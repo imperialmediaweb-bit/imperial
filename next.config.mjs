@@ -15,6 +15,7 @@ const nextConfig = {
       { protocol: "https", hostname: "s0.wp.com" },
       { protocol: "https", hostname: "image.thum.io" },
       { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
   async rewrites() {

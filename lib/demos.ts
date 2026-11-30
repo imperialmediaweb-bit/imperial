@@ -23,6 +23,8 @@ export type Demo = {
   intro: string;
   theme: DemoTheme;
   hero: string;
+  logo?: string; // doar la demo-urile personalizate
+  listFromPhotos?: boolean; // serviciile au fost citite de pe afișele firmei
   gallery: string[];
   highlights: { title: string; text: string }[];
   listTitle: string; // „Meniu”, „Servicii și prețuri”
