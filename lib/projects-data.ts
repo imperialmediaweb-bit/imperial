@@ -15,6 +15,26 @@ export type ImportedProject = {
 
 export const importedProjects: ImportedProject[] = [
   {
+    "key": "parohia-sf-teodora",
+    "title": "Parohia Sf. Cuvioasă Teodora de la Sihla Botoșani — Site cu donații online și aplicație",
+    "slug": "site-parohia-sf-teodora-de-la-sihla-botosani",
+    "categories": ["Dezvoltare Web", "Website de Prezentare", "Donații Online", "Aplicație PWA", "SEO"],
+    "image": null,
+    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg", "/proiecte/parohia-sf-teodora/doneaza.jpg", "/proiecte/parohia-sf-teodora/instaleaza.jpg", "/proiecte/parohia-sf-teodora/blog.jpg"],
+    "externalUrl": "https://parohiasfteodoradelasihla.ro",
+    "excerpt": "Site pentru parohia care își construiește biserica: donații online cu cardul sau prin transfer, de la 29 de lei (10 cărămizi), biserica desenată care se ridică bucată cu bucată pe măsură ce vin darurile, aplicație care se instalează pe telefon și trimite notificări cu veștile parohiei, plus noutățile preluate automat de pe pagina de Facebook."
+  },
+  {
+    "key": "valeriu-iftime",
+    "title": "Valeriu Iftime — Site pentru Președintele Consiliului Județean Botoșani",
+    "slug": "site-valeriu-iftime-presedinte-consiliul-judetean-botosani",
+    "categories": ["Dezvoltare Web", "Website de Prezentare", "SEO"],
+    "image": null,
+    "wpImages": ["/proiecte/valeriu-iftime/cover.jpg"],
+    "externalUrl": "https://valeriuiftime.ro",
+    "excerpt": "Site de prezentare și transparență pentru Președintele Consiliului Județean Botoșani: proiectele județului pe hartă, Atlasul economic cu hartă 3D și prezentare cu voce, pagini pentru fiecare localitate, sesizări, date deschise, versiune în engleză și un asistent care răspunde la întrebări."
+  },
+  {
     "key": "teona-ariana",
     "title": "Asociația Teona Ariana Suceava — Site pentru Copii cu Nevoi Speciale",
     "slug": "site-asociatia-teona-ariana-suceava",

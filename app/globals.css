@@ -679,3 +679,23 @@ html {
   }
 }
 
+
+/* ───── /proiecte — „expoziția" ───── */
+@keyframes expo-left { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes expo-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+.expo-row { will-change: transform; animation: expo-left 90s linear infinite; }
+.expo-row[data-dir="right"] { animation-name: expo-right; animation-duration: 110s; }
+@media (max-width: 767px) {
+  .expo-row { animation-duration: 180s; }
+  .expo-row[data-dir="right"] { animation-duration: 220s; }
+}
+.expo-static .expo-row { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .expo-row { animation: none !important; }
+  .expo-scroll-img { transition: none !important; transform: none !important; }
+}
+/* captura lungă care „derulează" la hover, ca o vizită pe site */
+.expo-scroll-img { transform: translate3d(0, 0, 0); transition: transform 6s cubic-bezier(.45,.05,.35,1); }
+.expo-card:hover .expo-scroll-img,
+.expo-card:focus-visible .expo-scroll-img { transform: translate3d(0, calc(-100% + 100cqh), 0); }
+.expo-frame { container-type: size; }

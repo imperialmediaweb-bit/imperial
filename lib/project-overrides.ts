@@ -36,6 +36,26 @@ export type ProjectOverride = {
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
+  "site-parohia-sf-teodora-de-la-sihla-botosani": {
+    tagline: "Site pentru parohia care își construiește biserica: donații online, biserica care se ridică la fiecare dar și aplicație pe telefon.",
+    solution:
+      "Am construit de la zero un site cu donații online prin card sau transfer, de la 29 de lei (10 cărămizi), cu biserica desenată care se ridică bucată cu bucată pe măsură ce vin darurile, o aplicație care se instalează pe telefon și trimite notificări cu veștile parohiei și un blog alimentat automat cu postările de pe Facebook.",
+    highlights: ["Donații online de la 29 lei", "Biserica se ridică la fiecare dar", "Aplicație cu notificări", "Blog automat din Facebook"],
+    client: "Parohia Sf. Cuvioasă Teodora de la Sihla",
+    industry: "Biserică / parohie",
+    technologies: ["Next.js", "Tailwind CSS", "Plăți Stripe", "Aplicație PWA"],
+    services: ["Site de prezentare", "Donații online", "Aplicație PWA", "SEO"],
+  },
+  "site-valeriu-iftime-presedinte-consiliul-judetean-botosani": {
+    tagline: "Site de prezentare și transparență pentru Președintele Consiliului Județean Botoșani.",
+    solution:
+      "Am construit de la zero un site cu proiectele județului pe hartă, Atlasul economic cu hartă 3D și prezentare cu voce, pagini pentru fiecare localitate, sesizări, date deschise, versiune în engleză și un asistent care răspunde la întrebările oamenilor.",
+    highlights: ["Proiectele județului pe hartă", "Atlas economic 3D", "Pagini pe localități", "Asistent pentru întrebări"],
+    client: "Valeriu Iftime",
+    industry: "Administrație publică",
+    technologies: ["Next.js", "Tailwind CSS", "Hartă 3D"],
+    services: ["Site de prezentare", "Hărți interactive", "SEO"],
+  },
   "site-clinica-sfantul-gheorghe-botosani": {
     tagline:
       "Site complet pentru un spital privat nou din Botoșani: programări online, pagină pentru fiecare medic, asistent virtual AI și panou de administrare.",
@@ -696,6 +716,8 @@ export function extractMonthFromImages(images?: string[]): number {
 // Sortează proiectele descrescător după an + lună (cele mai noi primele).
 // Proiectele "featured" (SaaS-uri noi) rămân mereu PRIMELE, în ordinea dată.
 const FEATURED_KEYS = [
+  "parohia-sf-teodora",
+  "valeriu-iftime",
   "teona-ariana",
   "clinica-sf-gheorghe",
   "sarami-media",

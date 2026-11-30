@@ -252,6 +252,30 @@ export const DOMENII: Domeniu[] = [
       { q: "Pot publica singur anunțurile pentru părinți?", a: "Da, dintr-un panou simplu, fără cunoștințe tehnice." },
     ],
   },
+  {
+    slug: "biserica-parohie",
+    name: "biserică și parohie",
+    chip: "⛪ Site pentru biserici",
+    keyword: "creare site biserica",
+    intro: "Imperial Media face site-uri pentru biserici, parohii și mănăstiri, de la 1.500 lei: program de slujbe, anunțuri, istoric și galerie, plus, la cerere, donații online pentru construcție sau pictură, aplicație pe telefon cu notificări și preluarea automată a postărilor de pe Facebook. Am făcut deja un astfel de site pentru Parohia Sf. Cuvioasă Teodora de la Sihla din Botoșani.",
+    needs: [
+      "Program de slujbe și anunțuri, ușor de actualizat",
+      "Donații online cu cardul sau prin transfer, pentru construcție, pictură sau proiecte sociale",
+      "Arătarea progresului lucrărilor, ca oamenii să vadă unde merge darul",
+      "Aplicație pe telefon, cu notificări pentru veștile parohiei",
+      "Postările de pe Facebook preluate automat pe site",
+      "Istoric, galerie, pomelnice și contact",
+    ],
+    paragraphs: [
+      "Credincioșii, mai ales cei plecați departe sau în străinătate, vor să afle programul, să trimită un pomelnic sau să ajute la construcția bisericii fără să fie nevoiți să vină în persoană. Un site clar, cu donații online, le face asta simplu.",
+      "La Parohia Sf. Cuvioasă Teodora de la Sihla, desenul bisericii se ridică bucată cu bucată pe măsură ce vin darurile, așa că fiecare donator vede cum contribuie.",
+    ],
+    faqs: [
+      { q: "Cât costă un site pentru biserică sau parohie?", a: "Un site de prezentare pentru biserică pornește de la 1.500 lei. Donațiile online, aplicația pe telefon și preluarea automată de pe Facebook se adaugă la cerere și primiți prețul exact în ofertă." },
+      { q: "Se pot primi donații online pe site-ul parohiei?", a: "Da, cu cardul sau prin transfer bancar, direct pe site, pentru construcție, pictură sau proiecte sociale." },
+      { q: "Ați mai făcut site-uri pentru biserici?", a: "Da, de exemplu pentru Parohia Sf. Cuvioasă Teodora de la Sihla din Botoșani: donații online de la 29 de lei, biserica care se ridică la fiecare dar, aplicație cu notificări și blog preluat automat de pe Facebook." },
+    ],
+  },
 ];
 
 export function getDomeniu(slug: string): Domeniu | undefined {
