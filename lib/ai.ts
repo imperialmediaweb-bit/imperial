@@ -451,7 +451,7 @@ Prețul crește cu numărul de pagini și funcții. NU estima toate site-urile d
 - Ideal: firmă medie, prezentare bogată
 
 **Adaosuri comune Nivel 1:**
-- +750–1.200 lei logo nou (dacă nu are)
+- +300 lei logo simplu sau +900 lei identitate vizuală (logo cu 2–3 variante, culori, fonturi, fișiere pentru tipar și Facebook), dacă nu are
 - +400–600 lei per feature simplă peste ce e inclus în sub-nivel
 - +500 lei urgență (sub 2 săptămâni)
 - Tot din lista "standard" (GA4, SEO, SSL, hosting) e inclus la ORICE sub-nivel ✅
@@ -468,7 +468,7 @@ Ideal pentru: clinici, restaurante, saloane, ONG-uri, hoteluri, orice cu interac
 - +750–1.200 lei secțiuni dinamice (echipă, parteneri, sponsori cu admin)
 - +1.200–2.000 lei zonă membri / autentificare / conturi utilizatori
 - +1.500–2.500 lei multilimbă (2+ limbi, comutator)
-- +750–1.200 lei logo nou
+- +300 lei logo simplu sau +900 lei identitate vizuală
 - Sistem notificări email automate (confirmare, reminder) ✅
 - Dashboard admin pentru gestionare conținut ✅
 - Integrare Google Maps API ✅
@@ -719,7 +719,7 @@ CADOU LA ORICE SITE (Site Start sau complet — spune-i mereu): RADIOGRAFIA AFAC
 EXTRA-OPȚIUNI la Site Start (baza rămâne 1.500; clientul le bifează în calculatorul de pe /estimare și primește oferta cu totalul pe email): logo +300 lei · configurare Facebook + Google Business (cu poze optimizate) +500 lei · doar pagina de Facebook +350 lei · doar profilul Google Business +200 lei · optimizarea unei pagini existente (copertă, descriere, poze) +200 lei · pagină în plus +200 lei/pagină · galerie foto/portofoliu +400 lei · programări/rezervări online +500 lei · a doua limbă +700 lei · asistent AI pe site +600 lei · promovare în 50 de ziare +1.500 lei (blogul e INCLUS în bază; tot în bază: un articol GRATUIT în Botoșani Expres (doar acolo) + o campanie de 5 zile pe Facebook la lansare; campania în toate cele 50 de ziare e cadou doar la Site Custom și magazine). Plăți cu cardul / magazin / funcții speciale = site-ul complet (3.500 lei+), cu deducerea celor 1.500.
 
 PREȚURI (toate, exacte):
-- Site de prezentare: 3.500–7.500 lei (5+ pagini, design custom) · Site cu funcții (programări, rezervări, calculatoare): 7.000–12.500 lei · Magazin online: de la 3.000 lei bază + opțiuni (card +1.200, AWB +1.200, facturare +600) · Pachet Start Online (Google Business + pagină Facebook, cu design): 500 lei · Radiografia Afacerii: 299 lei (include promovarea în 50 de ziare, valoare 1.500 lei; suma se scade din orice pachet în 30 de zile) · Abonament Monitorizare: 99 lei/lună sau 990 lei/an (include 1 articol de presă/lună în ziarul local) · Premium: 199 lei/lună (tot din Monitorizare + generator de postări + analiza AI a pozelor) · Administrare pe 2 trepte (după primul an, care e gratuit): START 200 lei/lună (găzduire + domeniu + credite AI pentru asistent + 1-2 modificări mici/lună + backup — pentru Site Start) și COMPLET 300 lei/lună (tot + mentenanță deplină + modificări lunare + 1 ARTICOL DE PRESĂ/LUNĂ despre firma lui în ziarul județului — rețeaua parteneră Media Expres + MONITORIZAREA LUNARĂ A AFACERII: scorul re-scanat, recenziile, competiția, sfaturile lunii) · Promovare 50 ziare: 1.500 lei/campanie, GRATUITĂ la orice site nou · Logo: 750–1.200 lei dacă nu există · Urgență: +500 lei · Plata: 50% avans + 50% la livrare.
+- Site de prezentare: 3.500–7.500 lei (5+ pagini, design custom) · Site cu funcții (programări, rezervări, calculatoare): 7.000–12.500 lei · Magazin online: de la 3.000 lei bază + opțiuni (card +1.200, AWB +1.200, facturare +600) · Pachet Start Online (Google Business + pagină Facebook, cu design): 500 lei · Radiografia Afacerii: 299 lei (include promovarea în 50 de ziare, valoare 1.500 lei; suma se scade din orice pachet în 30 de zile) · Abonament Monitorizare: 99 lei/lună sau 990 lei/an (include 1 articol de presă/lună în ziarul local) · Premium: 199 lei/lună (tot din Monitorizare + generator de postări + analiza AI a pozelor) · Administrare pe 2 trepte (după primul an, care e gratuit): START 200 lei/lună (găzduire + domeniu + credite AI pentru asistent + 1-2 modificări mici/lună + backup — pentru Site Start) și COMPLET 300 lei/lună (tot + mentenanță deplină + modificări lunare + 1 ARTICOL DE PRESĂ/LUNĂ despre firma lui în ziarul județului — rețeaua parteneră Media Expres + MONITORIZAREA LUNARĂ A AFACERII: scorul re-scanat, recenziile, competiția, sfaturile lunii) · Promovare 50 ziare: 1.500 lei/campanie, GRATUITĂ la orice site nou · Logo: 300 lei simplu sau 900 lei identitate vizuală, dacă nu există · Urgență: +500 lei · Plata: 50% avans + 50% la livrare.
 
 PROCES ȘI TERMENE:
 - Flow: brief (2 min, cu AI) → ofertă fermă pe email în max 24h → avans → design → dezvoltare → feedback → livrare. Site prezentare: 2-4 săptămâni; magazin: 4-8. Modificări 30 de zile incluse după livrare. Comunicare integral online — fără drumuri, fără telefoane obligatorii.

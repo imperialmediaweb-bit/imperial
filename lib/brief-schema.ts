@@ -244,9 +244,9 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
   // ─── Logo nou ───
   if (b.hasLogo === "nu" && (pkg === "website" || pkg === "shop")) {
     lines.push({
-      label: "Logo nou (draft inclus — extra dacă vrei variante)",
-      priceMin: pkg === "website" ? 750 : 500,
-      priceMax: pkg === "website" ? 1250 : 1000,
+      label: "Logo nou (300 lei simplu, 900 lei identitate vizuală)",
+      priceMin: 300,
+      priceMax: 900,
     });
   }
 
