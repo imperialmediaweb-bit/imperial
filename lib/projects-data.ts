@@ -11,38 +11,55 @@ export type ImportedProject = {
   externalUrl?: string;
   excerpt?: string;
   content?: string;
+  /** Clipuri arătate pe pagina proiectului, după hero (orizontal și/sau vertical). */
+  videos?: { src: string; poster: string; titlu: string; vertical?: boolean }[];
+  /** Capturi de pe telefon, arătate în rama unui telefon (nu decupate ca în galerie). */
+  mobileImages?: string[];
 };
 
 export const importedProjects: ImportedProject[] = [
   {
-    "key": "parohia-sf-teodora",
-    "title": "Parohia Sf. Cuvioasă Teodora de la Sihla Botoșani — Site cu donații online și aplicație",
-    "slug": "site-parohia-sf-teodora-de-la-sihla-botosani",
-    "categories": ["Dezvoltare Web", "Website de Prezentare", "Donații Online", "Aplicație PWA", "SEO"],
-    "image": null,
-    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg", "/proiecte/parohia-sf-teodora/doneaza.jpg", "/proiecte/parohia-sf-teodora/instaleaza.jpg", "/proiecte/parohia-sf-teodora/blog.jpg"],
-    "externalUrl": "https://parohiasfteodoradelasihla.ro",
-    "excerpt": "Site pentru parohia care își construiește biserica: donații online cu cardul sau prin transfer, de la 29 de lei (10 cărămizi), biserica desenată care se ridică bucată cu bucată pe măsură ce vin darurile, aplicație care se instalează pe telefon și trimite notificări cu veștile parohiei, plus noutățile preluate automat de pe pagina de Facebook."
-  },
-  {
     "key": "valeriu-iftime",
-    "title": "Valeriu Iftime — Site pentru Președintele Consiliului Județean Botoșani",
-    "slug": "site-valeriu-iftime-presedinte-consiliul-judetean-botosani",
-    "categories": ["Dezvoltare Web", "Website de Prezentare", "SEO"],
+    "title": "valeriuiftime.ro — Site de prezentare cu Atlas economic 3D",
+    "slug": "site-prezentare-valeriuiftime-ro",
+    "categories": ["Persoană publică / Instituții", "Dezvoltare Web", "Aplicații Web", "Hărți 3D și date", "AI", "SEO"],
     "image": null,
-    "wpImages": ["/proiecte/valeriu-iftime/cover.jpg"],
+    "wpImages": [
+      "/proiecte/valeriu-iftime/cover.jpg",
+      "/proiecte/valeriu-iftime/atlas.jpg",
+      "/proiecte/valeriu-iftime/atlas-simulare.jpg",
+      "/proiecte/valeriu-iftime/atlas-proiect.jpg",
+      "/proiecte/valeriu-iftime/atlas-fisa.jpg",
+      "/proiecte/valeriu-iftime/home-proiecte.jpg",
+      "/proiecte/valeriu-iftime/harta.jpg",
+      "/proiecte/valeriu-iftime/proiecte.jpg",
+      "/proiecte/valeriu-iftime/proiect.jpg",
+      "/proiecte/valeriu-iftime/fata-judetului.jpg",
+      "/proiecte/valeriu-iftime/prezentare-apa.jpg",
+      "/proiecte/valeriu-iftime/pdf-coperta.jpg",
+      "/proiecte/valeriu-iftime/pdf-cj.jpg",
+      "/proiecte/valeriu-iftime/pdf-marile-proiecte.jpg",
+      "/proiecte/valeriu-iftime/activitate.jpg"
+    ],
+    "mobileImages": ["/proiecte/valeriu-iftime/mobil-home.jpg", "/proiecte/valeriu-iftime/mobil-atlas.jpg", "/proiecte/valeriu-iftime/mobil-proiect.jpg"],
+    "videos": [
+      { "src": "/proiecte/valeriu-iftime/prezentare-site.mp4", "poster": "/proiecte/valeriu-iftime/prezentare-site-poster.jpg", "titlu": "Prezentarea proiectului, cu voce: site-ul, Atlasul 3D și PDF-urile" },
+      { "src": "/proiecte/valeriu-iftime/atlas-prezentare.mp4", "poster": "/proiecte/valeriu-iftime/atlas-prezentare-poster.jpg", "titlu": "Prezentarea cu voce din Atlasul economic (fragment)" },
+      { "src": "/proiecte/valeriu-iftime/reel-atlas.mp4", "poster": "/proiecte/valeriu-iftime/reel-atlas-poster.jpg", "titlu": "Reel pentru rețelele sociale", "vertical": true }
+    ],
     "externalUrl": "https://valeriuiftime.ro",
-    "excerpt": "Site de prezentare și transparență pentru Președintele Consiliului Județean Botoșani: proiectele județului pe hartă, Atlasul economic cu hartă 3D și prezentare cu voce, pagini pentru fiecare localitate, sesizări, date deschise, versiune în engleză și un asistent care răspunde la întrebări."
+    "excerpt": "Imperial Media a conceput și construit site-ul de prezentare valeriuiftime.ro, pentru președintele Consiliului Județean Botoșani: toate proiectele pe pagini proprii și pe hartă, plus un Atlas economic 3D cu cele 78 de localități pe o hartă interactivă, cu date INS, PATJ și alte surse publice, prezentare cu voce, hartă a investițiilor, PDF-uri generate automat cu cod QR, linkuri de distribuit și un panou de verificare. Proiect realizat pentru președintele Consiliului Județean Botoșani.",
+    "content": "<h3>Descriere Proiect</h3><p><strong>Website:</strong> <a href=\"https://valeriuiftime.ro\" target=\"_blank\" rel=\"noopener\">valeriuiftime.ro</a></p><p><strong>Imperial Media</strong> a conceput și construit de la zero, pentru președintele Consiliului Județean Botoșani, o platformă cu toate proiectele consiliului într-un singur loc, explicate pe înțelesul oricui, pe hartă, în cifre și în documente gata de tipărit. Piesa centrală este <strong>Atlasul economic al județului</strong>, o hartă 3D interactivă construită pe datele publice ale celor 78 de localități. <strong>Atlasul este un concept propriu Imperial Media:</strong> ideea și implementarea ne aparțin.</p><h3>Provocarea</h3><p>Un județ întreg de proiecte (drumuri rapide spre A7, cale ferată, apă, energie, parcuri industriale, spital, cultură) trebuia arătat simplu, pentru cetățeni, presă și investitori, din aceleași date, mereu la zi. Totul cu cifre reale și surse, iar echipa consiliului trebuia să poată verifica și completa singură proiectele, fără programator.</p><h3>Funcționalități cheie</h3><ul><li><strong>Atlas economic 3D</strong>: cele 78 de localități în relief, cu indicatori din datele INS, PATJ Botoșani și alte surse publice: populație, minute până la A7, potrivire pentru o fabrică</li><li><strong>Prezentare cu voce</strong>, de 3 sau 14 minute: harta zboară singură de la un proiect la altul, sincronizată cu narațiunea</li><li><strong>Simulare pe avantaje</strong>: pentru fiecare proiect, ce câștigă oamenii (minute economisite, locuri de muncă la 30 de minute), calculat pe drumurile reale</li><li><strong>Harta curată la deschidere</strong>: proiectele apar pe hartă pe măsură ce omul apasă pe ele sau își alege comuna</li><li><strong>PDF-uri generate automat</strong>, în stilul unei prezentări: fișa fiecărei localități, câte o prezentare pe domeniu și una pentru tot planul, cu cod QR spre site</li><li><strong>Linkuri de distribuit</strong>: fiecare localitate și fiecare proiect se trimite pe WhatsApp sau Facebook și deschide Atlasul direct acolo</li><li><strong>Hartă interactivă a investițiilor</strong> și pagini de proiect cu stadiu, valoare, finanțare, cronologie și surse</li><li><strong>Panou de verificare pentru echipa consiliului</strong>: proiectele se bifează, se completează din acte (citite automat din PDF sau link) și se pun pe site dintr-un buton</li><li><strong>Video</strong>: filmul prezentării și reel-uri pentru rețelele sociale, generate direct din Atlas</li></ul><h3>Cum e construit</h3><p>Site rapid pe <strong>Next.js</strong>, cu o hartă 3D proprie, <strong>securitate avansată</strong> (zone interne cu cheie, politici stricte, protecție la atacuri) și <strong>SEO complet</strong>, cu date structurate pentru Google și pentru motoarele AI. PDF-urile și video-urile se generează automat din aceleași date ca site-ul.</p><h3>Rezultatul Proiectului</h3><p>Proiectele consiliului se văd acum pe hartă, în cifre și în documente gata de prezentat, iar fiecare cetățean își poate deschide comuna și vedea ce se face acolo. Echipa consiliului actualizează singură datele, iar orice schimbare ajunge automat pe site, în Atlas și în PDF-uri.</p>"
   },
   {
     "key": "teona-ariana",
-    "title": "Asociația Teona Ariana Suceava — Site pentru Copii cu Nevoi Speciale",
+    "title": "Creare site ONG: Asociația Teona Ariana Suceava",
     "slug": "site-asociatia-teona-ariana-suceava",
-    "categories": ["Dezvoltare Web", "Website de Prezentare", "SEO"],
+    "categories": ["Dezvoltare Web", "Site ONG", "Donații Online", "CRM", "Panou de Administrare", "SEO"],
     "image": null,
-    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/home.jpg"],
+    "wpImages": ["/proiecte/teona-ariana/cover.jpg", "/proiecte/teona-ariana/admin-firme.jpg"],
     "externalUrl": "https://teona-ariana.ro",
-    "excerpt": "Site complet pentru Asociația Teona Ariana din Suceava, care sprijină copiii cu autism, sindrom Down și alte nevoi speciale: donații online cu card și PayPal, donație lunară prin SMS (SUSTIN la 8835), redirecționarea celor 3,5%, campanii (Tabăra RESPIRO, Casa Teona), pagină de voluntariat și sponsorizări pentru firme."
+    "excerpt": "Site de ONG scris de la zero pentru Asociația Teona Ariana din Suceava: donații online cu cardul, PayPal și transfer, donație lunară, 3,5%, calculator de sponsorizare cu date ANAF și contract generat pe loc, plus panou de administrare cu CRM pentru firme, e-mail integrat, donatori, rapoarte și editor de conținut."
   },
   {
     "key": "clinica-sf-gheorghe",
@@ -382,5 +399,15 @@ export const importedProjects: ImportedProject[] = [
     ],
     "externalUrl": "https://www.cununa-film.ro/",
     "content": "<img src=\"https://www.imperial-media.ro/wp-content/uploads/2026/01/Screenshot_38-1520x775.png\" alt=\"\" width=\"640\" height=\"326\" />\r\n<a target=\"_blank\">\r\nFacebook\r\n</a>\r\n<a target=\"_blank\">\r\nWhatsapp\r\n</a>\r\n<a target=\"_blank\">\r\nDribbble\r\n</a>\r\n<h3>Descriere Proiect</h3>\r\n<h1 data-start=\"234\" data-end=\"251\"><strong data-start=\"236\" data-end=\"251\">Cununa Film</strong></h1>\r\n<p data-start=\"253\" data-end=\"293\"><strong data-start=\"253\" data-end=\"265\">Website:</strong> <a href=\"https://www.cununa-film.ro/\" target=\"_new\" rel=\"noopener\" data-start=\"266\" data-end=\"293\">https://www.cununa-film.ro/</a></p>\r\n<hr data-start=\"295\" data-end=\"298\" />\r\n<h2 data-start=\"300\" data-end=\"324\"><strong data-start=\"303\" data-end=\"324\">Descriere Proiect</strong></h2>\r\n<p data-start=\"326\" data-end=\"598\"><strong data-start=\"326\" data-end=\"341\">Cununa Film</strong> este o platformă digitală dedicată producției de film documentar și proiectelor culturale, concepută ca <strong data-start=\"446\" data-end=\"480\">site de prezentare profesional</strong>, <strong data-start=\"482\" data-end=\"510\">portofoliu video și foto</strong> și <strong data-start=\"514\" data-end=\"552\">instrument de susținere financiară</strong> pentru proiecte cinematografice independente.</p>\r\n<p data-start=\"600\" data-end=\"738\">Website-ul centralizează proiectele realizate și permite finanțarea directă a proiectelor viitoare prin <strong data-start=\"704\" data-end=\"737\">donații online (card, PayPal)</strong>.</p>\r\n<ul>\r\n  <li>Integrare social media</li>\r\n  <li>Programare dinamică</li>\r\n  <li>Conținut optimizat SEO</li>\r\n  <li>Module de securitate</li>\r\n  <li>Modul Donatii</li>\r\n</ul>\r\n<ul>\r\n  <li>Web Design și Web Development</li>\r\n  <li>Creare conținut</li>\r\n  <li>Formular de înscriere</li>\r\n  <li>Identitate de brand</li>\r\n  <li>\r\nGăzduire web</li>\r\n</ul>\r\n<h3>Provocările Proiectului</h3>\r\n<p data-start=\"1224\" data-end=\"1348\">Provocarea principală a fost dezvoltarea unui <strong data-start=\"1270\" data-end=\"1315\">site de prezentare pentru film documentar</strong>, capabil să gestioneze eficient:</p>\r\n<ul data-start=\"1350\" data-end=\"1550\">\r\n  <li data-start=\"1350\" data-end=\"1416\">\r\n<p data-start=\"1352\" data-end=\"1416\">conținut video (trailere, documentare, materiale promoționale)</p>\r\n</li>\r\n  <li data-start=\"1417\" data-end=\"1458\">\r\n<p data-start=\"1419\" data-end=\"1458\">galerii foto din producție și filmări</p>\r\n</li>\r\n  <li data-start=\"1459\" data-end=\"1505\">\r\n<p data-start=\"1461\" data-end=\"1505\">prezentarea clară a proiectelor finalizate</p>\r\n</li>\r\n  <li data-start=\"1506\" data-end=\"1550\">\r\n<p data-start=\"1508\" data-end=\"1550\">integrarea unui sistem de donații online</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1552\" data-end=\"1688\">Un element esențial a fost implementarea unui mecanism de susținere financiară simplu și sigur, fără a afecta experiența utilizatorului.</p>\r\n<img src=\"https://www.imperial-media.ro/wp-content/uploads/2026/01/Screenshot_39-750x320.png\" alt=\"\" width=\"640\" height=\"273\" />\r\n<img src=\"https://www.imperial-media.ro/wp-content/uploads/2026/01/Screenshot_40-750x320.png\" alt=\"\" width=\"640\" height=\"273\" />\r\n<h3>Rezultatul Proiectului</h3>\r\n<p data-start=\"776\" data-end=\"877\">Website-ul Cununa Film este astăzi o platformă digitală modernă, clar structurată și intuitivă, care:</p>\r\n<ul data-start=\"879\" data-end=\"1096\">\r\n  <li data-start=\"879\" data-end=\"924\">\r\n<p data-start=\"881\" data-end=\"924\">prezintă proiectele documentare realizate</p>\r\n</li>\r\n  <li data-start=\"925\" data-end=\"976\">\r\n<p data-start=\"927\" data-end=\"976\">oferă vizibilitate producțiilor cinematografice</p>\r\n</li>\r\n  <li data-start=\"977\" data-end=\"1033\">\r\n<p data-start=\"979\" data-end=\"1033\">permite susținerea financiară a proiectelor viitoare</p>\r\n</li>\r\n  <li data-start=\"1034\" data-end=\"1096\">\r\n<p data-start=\"1036\" data-end=\"1096\">consolidează imaginea profesională a brandului Cununa Film</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"1098\" data-end=\"1185\">Platforma este gândită pentru public larg, sponsori, parteneri culturali și instituții.</p>\r\n<h3>Funcționalități cheie:</h3>\r\n<ul>\r\n  <li data-start=\"1839\" data-end=\"1911\">\r\n<ul>\r\n  <li data-start=\"79\" data-end=\"104\">\r\n<p data-start=\"81\" data-end=\"104\">Website de prezentare</p>\r\n</li>\r\n  <li data-start=\"105\" data-end=\"128\">\r\n<p data-start=\"107\" data-end=\"128\">Portofoliu proiecte</p>\r\n</li>\r\n  <li data-start=\"129\" data-end=\"163\">\r\n<p data-start=\"131\" data-end=\"163\">Secțiuni video și galerie foto</p>\r\n</li>\r\n  <li data-start=\"164\" data-end=\"207\">\r\n<p data-start=\"166\" data-end=\"207\">Sistem de donații online (card, PayPal)</p>\r\n</li>\r\n  <li data-start=\"208\" data-end=\"243\">\r\n<p data-start=\"210\" data-end=\"243\">Formular colectare date donator</p>\r\n</li>\r\n  <li data-start=\"244\" data-end=\"270\">\r\n<p data-start=\"246\" data-end=\"270\">Conținut optimizat SEO</p>\r\n</li>\r\n  <li data-start=\"271\" data-end=\"297\">\r\n<p data-start=\"273\" data-end=\"297\">Integrare social media</p>\r\n</li>\r\n  <li data-start=\"298\" data-end=\"319\">\r\n<p data-start=\"300\" data-end=\"319\">Design responsive</p>\r\n</li>\r\n  <li data-start=\"320\" data-end=\"350\">\r\n<p data-start=\"322\" data-end=\"350\">Securitate și găzduire web</p>\r\n</li>\r\n</ul>\r\n</li>\r\n</ul>\r\n<h3>Studiu de caz</h3>\r\n<p data-start=\"3533\" data-end=\"3832\">Platforma <strong data-start=\"124\" data-end=\"139\">Cununa Film</strong> este utilizată ca punct central de prezentare a proiectelor documentare realizate și ca instrument de finanțare pentru producțiile viitoare. Vizitatorii pot explora filmele, materialele video și galeriile foto, iar susținerea proiectelor se face direct prin donații online, folosind cardul sau PayPal. Site-ul facilitează comunicarea cu publicul și partenerii și oferă o bază solidă pentru dezvoltarea de noi proiecte cinematografice.</p>\r\n<h3>Ai nevoie de un website profesional pentru afacerea ta?</h3>\r\n<p data-start=\"175\" data-end=\"248\"><strong data-start=\"175\" data-end=\"193\">Imperial Media</strong> creează website-uri dedicate <strong data-start=\"223\" data-end=\"240\">video &amp; photo</strong> pentru:</p>\r\n<ul data-start=\"249\" data-end=\"509\">\r\n  <li data-start=\"249\" data-end=\"297\">\r\n<p data-start=\"251\" data-end=\"297\">prezentarea profesională a proiectelor video</p>\r\n</li>\r\n  <li data-start=\"298\" data-end=\"339\">\r\n<p data-start=\"300\" data-end=\"339\">afișarea organizată a galeriilor foto</p>\r\n</li>\r\n  <li data-start=\"340\" data-end=\"383\">\r\n<p data-start=\"342\" data-end=\"383\">promovarea producțiilor cinematografice</p>\r\n</li>\r\n  <li data-start=\"384\" data-end=\"418\">\r\n<p data-start=\"386\" data-end=\"418\">creșterea vizibilității online</p>\r\n</li>\r\n  <li data-start=\"419\" data-end=\"466\">\r\n<p data-start=\"421\" data-end=\"466\">atragerea de clienți, parteneri și sponsori</p>\r\n</li>\r\n  <li data-start=\"467\" data-end=\"509\">\r\n<p data-start=\"469\" data-end=\"509\">monetizare prin donații sau colaborări</p>\r\n</li>\r\n</ul>\r\n<p data-start=\"511\" data-end=\"644\">Un website dedicat oferă <strong data-start=\"536\" data-end=\"573\">control total asupra conținutului</strong>, identitate proprie și un spațiu sigur pentru materiale video și foto.</p>"
+  },
+  {
+    "key": "parohia-sf-teodora",
+    "title": "Parohia Sfânta Cuvioasă Teodora de la Sihla — Site de Biserică cu Donații Online",
+    "slug": "site-parohie-biserica-botosani",
+    "categories": ["Dezvoltare Web", "Website de Prezentare", "Biserică / Parohie", "Donații Online", "SEO", "PWA"],
+    "image": null,
+    "wpImages": ["/proiecte/parohia-sf-teodora/cover.jpg", "/proiecte/parohia-sf-teodora/home.jpg", "/proiecte/parohia-sf-teodora/campanie-donatii.jpg", "/proiecte/parohia-sf-teodora/biserica-se-ridica.jpg", "/proiecte/parohia-sf-teodora/biserica-3d.jpg", "/proiecte/parohia-sf-teodora/ce-zidesti.jpg", "/proiecte/parohia-sf-teodora/cat-costa-zidirea.jpg", "/proiecte/parohia-sf-teodora/formular-donatie.jpg", "/proiecte/parohia-sf-teodora/mobil.jpg", "/proiecte/parohia-sf-teodora/blog.jpg"],
+    "externalUrl": "https://parohiasfteodoradelasihla.ro",
+    "excerpt": "Site complet pentru o parohie ortodoxă din Botoșani care își ridică prima biserică: donații online cu cardul și prin transfer (de la 10 cărămizi, 2,90 lei bucata), campanie de construire cu o machetă 3D a bisericii care se ridică la donații reale, pomelnice și acatiste, program liturgic, blog și aplicație instalabilă (PWA) cu notificări. Optimizat SEO și pentru asistenții AI (ChatGPT, Gemini, Claude)."
   }
 ];

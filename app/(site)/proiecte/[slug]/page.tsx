@@ -36,6 +36,95 @@ import {
   getDefaultCaseStudy,
   extractYearFromImages,
 } from "@/lib/project-overrides";
+import { siteConfig } from "@/lib/site";
+
+/** „PT1M11S” → 71 */
+function secundeVideo(iso?: string): number | null {
+  const m = iso?.match(/^PT(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!m || (!m[1] && !m[2])) return null;
+  return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
+}
+
+/** Date structurate pentru o pagină de proiect — citare în Google + AI. */
+function projectJsonLd(
+  p: { title: string; slug: string; excerpt?: string; wpImages?: string[]; externalUrl?: string; categories?: string[] },
+  study: {
+    tagline?: string;
+    industry?: string;
+    year?: string;
+    faq?: Array<{ question: string; answer: string }>;
+    video?: string;
+    videoPoster?: string;
+    videoDuration?: string;
+    gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
+  },
+) {
+  const url = `${siteConfig.url}/proiecte/${p.slug}`;
+  const img = p.wpImages?.[0]
+    ? p.wpImages[0].startsWith("http")
+      ? p.wpImages[0]
+      : `${siteConfig.url}${p.wpImages[0]}`
+    : undefined;
+  const graph: any[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": `${url}#project`,
+      name: p.title,
+      headline: p.title,
+      url,
+      ...(img ? { image: img } : {}),
+      description: study.tagline || p.excerpt || `Proiect realizat de Imperial Media: ${p.title}`,
+      ...(p.externalUrl ? { sameAs: p.externalUrl } : {}),
+      ...(p.categories?.length ? { keywords: p.categories.join(", ") } : {}),
+      ...(study.industry ? { about: study.industry } : {}),
+      creator: { "@type": "ProfessionalService", name: "Imperial Media", url: siteConfig.url },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Acasă", item: siteConfig.url },
+        { "@type": "ListItem", position: 2, name: "Proiecte", item: `${siteConfig.url}/proiecte` },
+        { "@type": "ListItem", position: 3, name: p.title, item: url },
+      ],
+    },
+  ];
+  const abs = (u: string) => (u.startsWith("http") ? u : `${siteConfig.url}${u}`);
+  if (study.video) {
+    graph.push({
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: `Prezentare video — ${p.title}`,
+      description: study.tagline || p.excerpt || `Prezentarea proiectului ${p.title}, realizat de Imperial Media.`,
+      thumbnailUrl: `${siteConfig.url}${study.videoPoster || p.wpImages?.[0] || ""}`,
+      contentUrl: `${siteConfig.url}${study.video}`,
+      uploadDate: "2026-11-29",
+      ...(study.videoDuration ? { duration: study.videoDuration } : {}),
+      publisher: { "@type": "Organization", name: "Imperial Media", url: siteConfig.url },
+    });
+  }
+  if (study.gallery?.length) {
+    graph[0].image = study.gallery.map((g) => ({
+      "@type": "ImageObject",
+      contentUrl: abs(g.src),
+      name: g.title,
+      caption: g.caption,
+    }));
+  }
+  if (study.faq?.length) {
+    graph.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: study.faq.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    });
+  }
+  return graph;
+}
 
 export function generateStaticParams() {
   return importedProjects.map((p) => ({ slug: p.slug }));
@@ -52,6 +141,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       override?.tagline ??
       p.excerpt ??
       `Proiect realizat de Imperial Media: ${p.title}`,
+    alternates: { canonical: `/proiecte/${p.slug}` },
+    keywords: p.categories,
     openGraph: {
       title: p.title,
       description: override?.tagline ?? p.excerpt ?? "",
@@ -106,6 +197,12 @@ export default async function ProjectDetailPage(
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd(p, study)).replace(/<\/script/gi, "<\\/script"),
+        }}
+      />
       {/* HERO */}
       <section className="relative overflow-hidden pb-20 pt-10 sm:pt-16">
         <Aurora />
@@ -178,8 +275,21 @@ export default async function ProjectDetailPage(
               </div>
             </div>
 
-            <div className="relative">
-              {heroImage && (
+            <div className={study.video ? "relative pb-14" : "relative"}>
+              {study.video ? (
+                <div className="relative overflow-hidden rounded-3xl border border-bg-border bg-black shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_rgba(255,46,154,0.3)]">
+                  <video
+                    src={study.video}
+                    poster={study.videoPoster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="aspect-video w-full"
+                  >
+                    Prezentare video a proiectului.
+                  </video>
+                </div>
+              ) : heroImage && (
                 <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-bg-border bg-bg-card shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_60px_rgba(255,107,26,0.25)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -243,6 +353,55 @@ export default async function ProjectDetailPage(
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* VIDEO — clipurile proiectului (orizontal + vertical) */}
+      {p.videos && p.videos.length > 0 && (
+        <section className="relative pt-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Video</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Proiectul <span className="text-gradient">în mișcare</span>
+              </h2>
+            </div>
+            {(() => {
+              const vids = p.videos ?? [];
+              const orizontale = vids.filter((v) => !v.vertical);
+              const verticale = vids.filter((v) => v.vertical);
+              const clip = (v: NonNullable<typeof p.videos>[number]) => (
+                <figure
+                  key={v.src}
+                  className={`overflow-hidden rounded-3xl border border-bg-border bg-bg-card shadow-card ${v.vertical ? "mx-auto w-full max-w-[300px]" : ""}`}
+                >
+                  <video
+                    src={v.src}
+                    poster={v.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    className={`w-full bg-black ${v.vertical ? "aspect-[9/16]" : "aspect-video"}`}
+                  />
+                  <figcaption className="px-5 py-3 text-sm text-text-subtle">{v.titlu}</figcaption>
+                </figure>
+              );
+              return (
+                <div className={`mt-10 grid items-start gap-6 ${orizontale.length && verticale.length ? "lg:grid-cols-[1fr_300px]" : ""}`}>
+                  {orizontale.length > 0 && (
+                    <div className="grid gap-6">
+                      {orizontale.map(clip)}
+                    </div>
+                  )}
+                  {verticale.length > 0 && (
+                    <div className="grid gap-6">
+                      {verticale.map(clip)}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </section>
       )}
@@ -341,6 +500,59 @@ export default async function ProjectDetailPage(
           )}
         </div>
       </section>
+
+      {/* RECOMANDĂRI — ce am învățat din proiect */}
+      {study.recommendations && study.recommendations.length > 0 && (
+        <section className="relative py-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Din experiența noastră</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Recomandările <span className="text-gradient">noastre</span>
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {study.recommendations.map((r, i) => (
+                <div key={r.title} className="rounded-2xl border border-bg-border bg-bg-card/60 p-6 backdrop-blur">
+                  <span className="font-jmono text-xs text-brand-orange">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 text-lg font-bold text-text">{r.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-muted">{r.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* DE CE NOI — argumente + chemare la acțiune */}
+      {study.whyUs && (
+        <section className="relative pb-20">
+          <div className="container-app max-w-6xl">
+            <div className="overflow-hidden rounded-3xl border border-brand-orange/30 bg-gradient-to-br from-brand-orange/10 via-bg-card to-brand-purple/10 p-8 sm:p-12">
+              <span className="chip">De ce Imperial Media</span>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {study.whyUs.points.map((pt) => (
+                  <li key={pt} className="flex gap-3 text-sm leading-relaxed text-text">
+                    <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-brand-orange" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={study.whyUs.ctaHref} className="btn-primary inline-flex">
+                  <Zap className="h-4 w-4" />
+                  {study.whyUs.ctaLabel}
+                </Link>
+                {study.whyUs.secondaryHref && (
+                  <Link href={study.whyUs.secondaryHref} className="btn-ghost inline-flex">
+                    {study.whyUs.secondaryLabel}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* OBIECTIVE — ce și-a dorit clientul */}
       {study.objectives && study.objectives.length > 0 && (
@@ -594,8 +806,76 @@ export default async function ProjectDetailPage(
         </section>
       )}
 
+      {/* PE TELEFON — capturi în rama unui telefon */}
+      {p.mobileImages && p.mobileImages.length > 0 && (
+        <section className="relative pt-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Pe telefon</span>
+              <h2 className="section-title mt-4 mx-auto">
+                La fel de bine <span className="text-gradient">pe mobil</span>
+              </h2>
+            </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-6">
+              {p.mobileImages.map((img, i) => (
+                <div
+                  key={img}
+                  className="w-[240px] overflow-hidden rounded-[2.2rem] border-[6px] border-bg-border bg-black shadow-card transition hover:-translate-y-1"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img} alt={`${p.title} — pe telefon ${i + 1}`} loading="lazy" className="block w-full" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* GALERIE CU EXPLICAȚII, PE GRUPE */}
+      {study.gallery && study.gallery.length > 0 && (
+        <section className="relative py-20">
+          <div className="container-app max-w-6xl">
+            <div className="text-center">
+              <span className="chip">Galerie</span>
+              <h2 className="section-title mt-4 mx-auto">
+                Ce am <span className="text-gradient">construit</span>
+              </h2>
+            </div>
+            {Array.from(new Set(study.gallery.map((g) => g.group))).map((grup) => (
+              <div key={grup} className="mt-14">
+                <h3 className="text-2xl font-semibold text-text">{grup}</h3>
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  {study.gallery!.filter((g) => g.group === grup).map((g) => (
+                    <figure
+                      key={g.src}
+                      className="group overflow-hidden rounded-2xl border border-bg-border bg-bg-card shadow-card transition hover:-translate-y-1 hover:border-brand-orange/50"
+                    >
+                      <a href={g.src} target="_blank" rel="noopener" className="block overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={g.src}
+                          alt={`${g.title} — ${g.caption}`}
+                          loading="lazy"
+                          width={1600}
+                          height={1000}
+                          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      </a>
+                      <figcaption className="p-5">
+                        <p className="font-semibold text-text">{g.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-text-muted">{g.caption}</p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* GALERIE — fără duplicate hero image */}
-      {galleryImages.length > 0 && (
+      {!study.gallery && galleryImages.length > 0 && (
         <section className="relative py-20">
           <div className="container-app max-w-6xl">
             <div className="text-center">

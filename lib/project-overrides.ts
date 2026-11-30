@@ -33,28 +33,340 @@ export type ProjectOverride = {
   };
   // Servicii livrate (pt. bara de meta)
   services?: string[];
+  // Ce am învățat din proiect: sfaturi pentru clienții din aceeași nișă
+  recommendations?: Array<{ title: string; text: string }>;
+  // De ce noi: argumente scurte + chemare la acțiune spre pagina nișei
+  whyUs?: { points: string[]; ctaLabel: string; ctaHref: string; secondaryLabel?: string; secondaryHref?: string };
+  // Video de prezentare a proiectului (mp4 din /public) + poster + durată ISO 8601
+  video?: string;
+  videoPoster?: string;
+  videoDuration?: string; // ex: "PT37S"
+  // Galerie cu explicații, pe grupe (înlocuiește galeria simplă din wpImages)
+  gallery?: Array<{ group: string; src: string; title: string; caption: string }>;
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
-  "site-parohia-sf-teodora-de-la-sihla-botosani": {
-    tagline: "Site pentru parohia care își construiește biserica: donații online, biserica care se ridică la fiecare dar și aplicație pe telefon.",
+  "site-asociatia-teona-ariana-suceava": {
+    tagline:
+      "Creare site ONG de la zero pentru Asociația Teona Ariana Suceava: donații online cu cardul, PayPal și transfer, donație lunară, redirecționarea a 3,5% și sponsorizări pentru firme, plus un panou de administrare cu CRM pentru firme, e-mail integrat, rapoarte și editor de conținut.",
+    challenge:
+      "Asociația sprijină copii cu dizabilități din Suceava (Tabăra RESPIRO, Casa Teona) și avea un site WordPress cu temă și Elementor: donațiile treceau printr-un modul separat, fiecare cifră sau text schimbat cerea un mesaj către dezvoltator, iar relația cu firmele sponsoare se ținea în e-mailuri și tabele. Era nevoie de un site care să strângă bani mai ușor, pe telefon, și de un loc în care echipa să lucreze singură: donatori, firme, contracte, formulare, conținut.",
     solution:
-      "Am construit de la zero un site cu donații online prin card sau transfer, de la 29 de lei (10 cărămizi), cu biserica desenată care se ridică bucată cu bucată pe măsură ce vin darurile, o aplicație care se instalează pe telefon și trimite notificări cu veștile parohiei și un blog alimentat automat cu postările de pe Facebook.",
-    highlights: ["Donații online de la 29 lei", "Biserica se ridică la fiecare dar", "Aplicație cu notificări", "Blog automat din Facebook"],
-    client: "Parohia Sf. Cuvioasă Teodora de la Sihla",
-    industry: "Biserică / parohie",
-    technologies: ["Next.js", "Tailwind CSS", "Plăți Stripe", "Aplicație PWA"],
-    services: ["Site de prezentare", "Donații online", "Aplicație PWA", "SEO"],
+      "Am scris site-ul de la zero, pe Next.js și TypeScript, și am mutat tot conținutul vechi: 35 de pagini, 31 de proiecte și 389 de fișiere media, cu redirecționări de pe adresele vechi. Partea publică are donații online (card prin Stripe, PayPal, transfer bancar anunțat de donator, donație lunară cu oprire din contul donatorului), SMS, redirecționarea a 3,5% (Formularul 230 online sau pe hârtie) și o pagină pentru firme cu calculator de sponsorizare care completează datele firmei din CUI, direct de la ANAF, și generează contractul pe loc, cu număr din registru, iar fișa firmei apare singură în CRM. În spate am construit un panou de administrare complet: tablou de bord cu „de făcut acum”, donații și donatori cu canalul din care a venit fiecare (Facebook, Google, e-mail, QR), CRM pentru firme pe coloane, e-mailuri trimise firmelor din panou cu deschideri, clicuri și răspunsurile lor primite tot acolo, registru de contracte, rapoarte PDF, conturi cu roluri, editor pentru blog, campanii și tabere, cifrele și textele site-ului editabile, sponsori, documente, coduri QR, listă de presă, radar de finanțări și aplicație instalabilă pe telefon.",
+    highlights: [
+      "Site scris de la zero, fără temă WordPress",
+      "Donații: card (Stripe), PayPal, transfer bancar",
+      "Donație lunară, oprită de donator din contul lui",
+      "Redirecționare 3,5% — Formularul 230",
+      "CUI scris → firma găsită singură la ANAF",
+      "Calculator de sponsorizare din bilanțul firmei",
+      "Contract generat pe loc, numerotat automat în registru",
+      "Fișa firmei creată singură în CRM din contract",
+      "Formularele de pe site intră singure în panou",
+      "CRM pentru firme, pe coloane",
+      "E-mail integrat: trimis, deschis, răspuns — în panou",
+      "Canalul fiecărei donații (Facebook, Google, QR, e-mail)",
+      "Panou cu roluri și conturi separate",
+      "Editor pentru blog, campanii și tabere",
+      "Aplicație instalabilă (PWA) pentru panou",
+    ],
+    results: [
+      { label: "Pagini publice", value: "33" },
+      { label: "Pagini în panoul de administrare", value: "38" },
+      { label: "Fișiere media migrate", value: "389" },
+      { label: "Accesibilitate și SEO (Lighthouse)", value: "100" },
+    ],
+    client: "Asociația Teona Ariana Suceava",
+    industry: "Non-profit / ONG",
+    year: "2026",
+    duration: undefined,
+    teamSize: undefined,
+    objectives: [
+      "Donație simplă de pe telefon, cu toate căile de plată la vedere",
+      "Firmele să afle singure cât pot sponsoriza și să primească contractul pe loc",
+      "Echipa asociației să schimbe singură cifrele, textele, pozele și sponsorii",
+      "Toată relația cu firmele (e-mailuri, răspunsuri, contracte) într-un singur loc",
+      "Să se vadă de unde vin donatorii, ca banii de reclame să fie judecați corect",
+      "Site găsit în Google și citat corect de ChatGPT, Gemini și Claude",
+    ],
+    process: [
+      { title: "Inventar și migrare", description: "Am exportat site-ul WordPress, am curățat datele personale și am mutat paginile, proiectele și pozele într-o structură nouă." },
+      { title: "Site public", description: "Design nou, gândit întâi pentru telefon, după caietul de sarcini al asociației: donații, 3,5%, firme, voluntariat, proiecte." },
+      { title: "Plăți și firme", description: "Stripe, PayPal, transfer bancar, calculatorul cu ANAF și contractul generat automat." },
+      { title: "Panou de administrare", description: "CRM, e-mail integrat, donatori, rapoarte, editor de conținut, conturi cu roluri — construite pe cererile echipei." },
+      { title: "Probe și lansare", description: "Scenarii automate de verificare pentru plăți, formulare și panou, apoi lansare pe domeniul asociației." },
+    ],
+    technologies: ["Next.js", "Tailwind CSS"],
+    services: ["Creare site web de la zero", "Donații online", "Panou de administrare și CRM", "Integrare e-mail", "SEO și optimizare pentru AI", "Migrare din WordPress"],
+    deliverables: [
+      { label: "Pagini publice", count: "33" },
+      { label: "Pagini în panou", count: "38" },
+      { label: "Proiecte migrate", count: "31" },
+      { label: "Fișiere media migrate", count: "389" },
+    ],
+    metrics: [
+      { label: "Accesibilitate (Lighthouse)", value: "100", hint: "Audit pe zece pagini" },
+      { label: "SEO (Lighthouse)", value: "100", hint: "Audit pe zece pagini" },
+    ],
+    testimonial: undefined,
+    video: "/proiecte/teona-ariana/prezentare.mp4",
+    videoPoster: "/proiecte/teona-ariana/prezentare-poster.jpg",
+    videoDuration: "PT1M56S",
+    gallery: [
+      { group: "Site public", src: "/proiecte/teona-ariana/acasa.jpg", title: "Prima pagină", caption: "Misiunea asociației, cifrele editabile din panou și butonul de donație mereu la vedere." },
+      { group: "Site public", src: "/proiecte/teona-ariana/acasa-sustine.jpg", title: "Toate felurile de a ajuta", caption: "Card, SMS, 3,5%, campanie de ziua ta, voluntariat și sponsorizare, într-o singură secțiune." },
+      { group: "Site public", src: "/proiecte/teona-ariana/doneaza.jpg", title: "Donații online", caption: "Card prin Stripe, PayPal în euro sau transfer bancar; o dată sau lunar." },
+      { group: "Site public", src: "/proiecte/teona-ariana/redirectionare.jpg", title: "Redirecționează 3,5%", caption: "Formularul 230 completat online sau descărcat pentru hârtie, cu pașii explicați." },
+      { group: "Site public", src: "/proiecte/teona-ariana/proiecte.jpg", title: "Proiecte și tabere", caption: "Fiecare tabără cu pagina și galeria ei; pozele urcate din panou apar singure." },
+      { group: "Site public", src: "/proiecte/teona-ariana/casa-teona.jpg", title: "Casa Teona", caption: "Pagina centrului de zi, cu text editabil de asociație din panou." },
+      { group: "Site public", src: "/proiecte/teona-ariana/voluntar.jpg", title: "Devino voluntar", caption: "Formular care intră direct în baza de voluntari din panou." },
+      { group: "Site public", src: "/proiecte/teona-ariana/mobil.jpg", title: "Pe telefon", caption: "Prima pagină, meniul și pagina de donații pe mobil." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/calculator.jpg", title: "1. Scrii CUI-ul, firma se găsește singură", caption: "Din CUI, site-ul cere datele publice de la ANAF: denumirea, sediul, cifra de afaceri și impozitul din ultimul bilanț. Calculatorul arată pe loc cât poate sponsoriza firma: cea mai mică sumă dintre 20% din impozitul pe profit și 0,75% din cifra de afaceri. (Exemplu cu o firmă de probă.)" },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/contract-form.jpg", title: "2. Formularul de contract, deja completat", caption: "Denumirea, sediul și numărul de la registrul comerțului vin singure de la ANAF; firma mai scrie doar cine semnează, e-mailul și suma. CUI-ul e verificat cu cifra de control înainte de orice cerere." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/contract-pdf.jpg", title: "3. Contractul iese pe loc, cu număr din registru", caption: "Word sau PDF, cu diacritice, cu clauzele asociației și cu numărul dat automat (1/2026, 2/2026…) și data de azi. A doua descărcare pentru aceeași firmă și aceeași sumă păstrează același număr." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/contract-dupa.jpg", title: "4. Pașii următori, scriși pentru firmă", caption: "După descărcare, firma vede ce are de făcut: semnează și trimite contractul înapoi pe e-mail, cu adresa și subiectul deja completate." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/admin-firma-contract.jpg", title: "5. Fișa firmei apare singură în CRM", caption: "În același moment, în panou se creează fișa firmei, cu persoana de contact, suma, canalul din care a venit (Google, Facebook, direct) și stadiul „Contract trimis”." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/admin-contracte.jpg", title: "6. Registrul de contracte se ține singur", caption: "Numerotare pe an, fără dubluri, totalul anului, „semnate, bani neintrați” și lista firmelor care au sponsorizat anul trecut și anul acesta încă nu." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/r35-anunt.jpg", title: "7. Redirecționarea 3,5%", caption: "Omul completează Formularul 230 online sau pe hârtie și anunță pe site că l-a completat. Site-ul nu cere și nu ține CNP-uri; omul primește pe e-mail ce mai are de făcut până pe 25 mai." },
+      { group: "Ce se face singur", src: "/proiecte/teona-ariana/admin-formulare.jpg", title: "8. Formularele 230 în panou", caption: "Fiecare anunț intră în panou, cu buton de WhatsApp și e-mail, cu stadiu și cu eticheta „2 ani” pentru cei care au bifat distribuirea pe doi ani." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-bord.jpg", title: "Tablou de bord", caption: "„De făcut acum”: cereri noi, firme care au răspuns, transferuri de confirmat; apoi banii lunii și cât vine lunar." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-donatii.jpg", title: "Donații", caption: "Fiecare donație cu metoda de plată și canalul din care a venit omul: Facebook, Google, e-mail, cod QR sau direct." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-donatori.jpg", title: "Donatori", caption: "Istoricul fiecărui donator, segmente („s-au oprit”, „donatori mari”) și export pentru Excel." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-firme.jpg", title: "CRM pentru firme", caption: "Firmele se mută singure între coloane — de contactat, așteaptă răspuns, au răspuns, contract semnat — după ultimul e-mail." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-firma-mesaje.jpg", title: "E-mail integrat cu firmele", caption: "Discuția cu o firmă: ce s-a trimis, dacă l-a deschis, ce a răspuns și atașamentele, direct în panou." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-email-nou.jpg", title: "E-mail nou către firme", caption: "Același mesaj către mai multe firme, fiecare cu e-mailul ei, cu atașamente și campanii de pe site." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-cereri.jpg", title: "Cereri", caption: "Mesajele din formulare (contact, voluntariat, sponsorizare, 3,5%) într-o singură listă, cu filtru de spam." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-editor.jpg", title: "Editor de conținut", caption: "Blog, campanii și tabere scrise ca într-un document: formatare, linkuri, poze, video YouTube și Facebook." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-cifre.jpg", title: "Cifrele site-ului", caption: "Asociația schimbă singură cifrele; se actualizează pe toate paginile deodată." },
+      { group: "Panou de administrare", src: "/proiecte/teona-ariana/admin-qr.jpg", title: "Coduri QR pentru afișe", caption: "Coduri etichetate pe locuri, ca în panou să se vadă care afiș a adus donatori." },
+    ],
+    faq: [
+      { question: "Ce se întâmplă automat când o firmă vrea să sponsorizeze?", answer: "Firma scrie CUI-ul, iar site-ul îi aduce de la ANAF denumirea, sediul și cifrele din ultimul bilanț și calculează cât poate sponsoriza. Contractul se completează singur, primește un număr din registru și data de azi și se descarcă în Word sau PDF. În același timp, în panou apare fișa firmei, cu suma, persoana de contact și canalul din care a venit." },
+      { question: "Cum funcționează redirecționarea 3,5% pe site?", answer: "Omul completează Formularul 230 online sau pe hârtie și anunță pe site că l-a completat. Anunțul intră în panou, cu buton de WhatsApp, iar omul primește pe e-mail pașii rămași. Site-ul nu cere și nu păstrează CNP-uri." },
+      { question: "Cât costă crearea unui site pentru un ONG?", answer: "Depinde de ce trebuie să facă site-ul: un site de prezentare costă mai puțin decât unul cu donații online, CRM și panou de administrare ca acesta. Îți facem o ofertă după o discuție despre ce are nevoie asociația ta." },
+      { question: "Poate un site de ONG să primească donații online cu cardul?", answer: "Da. Site-ul Asociației Teona Ariana primește donații cu cardul prin Stripe, prin PayPal și prin transfer bancar, o dată sau lunar; donatorul își poate opri singur donația lunară din contul lui." },
+      { question: "Ce face panoul de administrare?", answer: "Echipa asociației vede donațiile și donatorii, ține relația cu firmele într-un CRM, trimite și primește e-mailuri cu firmele din panou, generează contracte de sponsorizare, scrie articole și campanii și schimbă singură cifrele, textele și sponsorii de pe site." },
+      { question: "Cum ajută site-ul firmele care vor să sponsorizeze?", answer: "Firma scrie CUI-ul, iar datele ei vin automat de la ANAF; calculatorul arată cât poate direcționa din impozitul pe profit, iar contractul de sponsorizare se generează pe loc, în Word sau PDF." },
+      { question: "Site-ul a fost făcut pe WordPress?", answer: "Nu. Vechiul site era pe WordPress; cel nou a fost scris de la zero pe Next.js, iar conținutul vechi a fost migrat cu redirecționări de pe adresele vechi." },
+      { question: "Poate asociația să modifice singură site-ul?", answer: "Da: cifrele, textele paginilor principale, articolele, campaniile, taberele cu pozele lor, echipa, aparițiile în presă, sponsorii și documentele de descărcat se schimbă din panou, fără dezvoltator." },
+    ],
   },
-  "site-valeriu-iftime-presedinte-consiliul-judetean-botosani": {
-    tagline: "Site de prezentare și transparență pentru Președintele Consiliului Județean Botoșani.",
+  "site-parohie-biserica-botosani": {
+    tagline:
+      "Site de parohie cu donații online, biserica 3D care se ridică la donații reale și aplicație instalabilă pe telefon.",
+    challenge:
+      "O parohie nou înființată trebuia să strângă fonduri pentru prima biserică, de la oameni care donează mai ales de pe telefon.",
     solution:
-      "Am construit de la zero un site cu proiectele județului pe hartă, Atlasul economic cu hartă 3D și prezentare cu voce, pagini pentru fiecare localitate, sesizări, date deschise, versiune în engleză și un asistent care răspunde la întrebările oamenilor.",
-    highlights: ["Proiectele județului pe hartă", "Atlas economic 3D", "Pagini pe localități", "Asistent pentru întrebări"],
-    client: "Valeriu Iftime",
-    industry: "Administrație publică",
-    technologies: ["Next.js", "Tailwind CSS", "Hartă 3D"],
-    services: ["Site de prezentare", "Hărți interactive", "SEO"],
+      "Am construit un site unde donezi în câteva secunde (card sau transfer), vezi progresul real al zidirii și primești notificări — plus panou de administrare pentru părinte.",
+    highlights: [
+      "Donații online: card + transfer",
+      "De la 10 cărămizi (2,90 lei)",
+      "Biserica 3D care se ridică la donații",
+      "Costuri transparente",
+      "Pomelnice și acatiste",
+      "Aplicație PWA + notificări",
+      "Panou de administrare",
+      "SEO + vizibilitate în AI",
+    ],
+    objectives: [
+      "Donație ușoară, direct de pe telefon",
+      "Fonduri pentru prima biserică",
+      "Progres real, vizibil pentru toți",
+      "Găsit în Google și recomandat de AI",
+    ],
+    process: [],
+    metrics: [],
+    deliverables: [
+      { label: "Metode de donație", count: "2" },
+      { label: "Machetă 3D", count: "1" },
+      { label: "Aplicație PWA", count: "Da" },
+      { label: "Panou admin", count: "Da" },
+    ],
+    video: "/proiecte/parohia-sf-teodora/prezentare.mp4",
+    videoPoster: "/proiecte/parohia-sf-teodora/prezentare-poster.jpg",
+    videoDuration: "PT68S",
+    client: "Parohia Sf. Cuv. Teodora de la Sihla",
+    industry: "Biserică / Parohie",
+    year: "2026",
+    services: ["Dezvoltare web", "Donații online", "Machetă 3D", "Aplicație PWA", "Panou admin", "SEO & AI"],
+    technologies: ["Next.js", "React", "TypeScript", "Stripe", "Three.js", "PostgreSQL", "PWA"],
+    faq: [
+      {
+        question: "Faceți site-uri pentru parohii și biserici?",
+        answer: "Da. Acesta e un site de parohie cu donații online, campanie de construire, pomelnice, program liturgic și aplicație instalabilă.",
+      },
+      {
+        question: "Cum donează oamenii?",
+        answer: "Online cu cardul (Stripe) sau prin transfer, de la 10 cărămizi (29 lei). Numele e pomenit la Sfânta Liturghie.",
+      },
+    ],
+  },
+  "site-prezentare-valeriuiftime-ro": {
+    tagline:
+      "Site de prezentare făcut de Imperial Media: proiectele pe pagini și pe hartă, Atlas economic 3D, prezentare cu voce și PDF-uri automate.",
+    challenge:
+      "Consiliul Județean Botoșani are zeci de proiecte în lucru, de la drumuri rapide spre A7 și cale ferată până la apă, energie, parcuri industriale și un spital nou. Președintele avea nevoie ca toate să fie înțelese ușor de cetățeni, presă și investitori, cu cifre reale și surse, mereu la zi, și ca echipa consiliului să le poată verifica și completa singură, fără programator.",
+    solution:
+      "Am propus și am construit o platformă completă pe Next.js. Piesa centrală, Atlasul economic 3D, e un concept propriu Imperial Media, de la idee la implementare: o hartă 3D proprie, construită pe date publice. Harta arată fiecare localitate și ce câștigă din proiecte, are o prezentare cu voce care zboară singură de la un proiect la altul și generează automat PDF-uri în stilul unei prezentări pentru fiecare localitate și domeniu. Un panou de verificare îi lasă pe oamenii consiliului să bifeze, să completeze din acte și să publice proiectele dintr-un buton.",
+    highlights: [
+      "Atlasul: concept și implementare Imperial Media",
+      "Atlas economic 3D",
+      "Securitate avansată: zone interne cu cheie, protecție la atacuri",
+      "SEO complet + vizibilitate în ChatGPT, Gemini, Claude",
+      "78 de localități, date INS și PATJ",
+      "Prezentare cu voce, sincronizată cu harta",
+      "PDF-uri generate automat, cu cod QR",
+      "Simulare: minute câștigate cu fiecare drum",
+      "Linkuri de distribuit pe WhatsApp",
+      "Panou de verificare pentru echipa CJ",
+      "Video și reel-uri generate din Atlas",
+    ],
+    results: [
+      { label: "Localități pe hartă", value: "78" },
+      { label: "Proiecte prezentate", value: "69" },
+      { label: "Domenii strategice", value: "12" },
+      { label: "PDF-uri generate automat", value: "90+" },
+    ],
+    client: "CJ Botoșani · Valeriu Iftime",
+    industry: "Administrație",
+    year: "2026",
+    // Fără „durată” și „echipă” generice: se ascund (șablonul le-ar pune din oficiu).
+    duration: "",
+    teamSize: "",
+    services: [
+      "Dezvoltare web",
+      "Hărți 3D",
+      "Securitate avansată",
+      "Design UI/UX",
+      "Prezentări PDF automate",
+      "Video și voce",
+      "Panou de administrare",
+      "SEO",
+    ],
+    recommendations: [
+      {
+        title: "Arată proiectele pe hartă, nu în liste",
+        text: "Oamenii caută întâi comuna lor. O hartă pe care își găsesc localitatea și văd ce se face acolo spune mai mult decât zece pagini de text.",
+      },
+      {
+        title: "Cifre reale, cu sursă",
+        text: "Fiecare sumă, termen sau stadiu are în spate un act sau o sursă publică. Încrederea se câștigă cu date verificabile, iar ce e estimare trebuie marcat clar.",
+      },
+      {
+        title: "Materiale gata de ședință",
+        text: "Din aceleași date ies automat PDF-uri pentru fiecare localitate și domeniu și un film al prezentării. La o întâlnire cu primarii nu mai pregătește nimeni slide-uri de mână.",
+      },
+      {
+        title: "Echipa să actualizeze singură",
+        text: "Un site de proiecte îmbătrânește repede dacă depinde de programator. Un panou simplu, din care oamenii instituției bifează și publică, ține totul la zi.",
+      },
+      {
+        title: "Gândit pentru WhatsApp și telefon",
+        text: "Cele mai multe vizite vin de pe telefon, din linkuri trimise mai departe. Fiecare comună și fiecare proiect trebuie să aibă linkul lui, care se deschide direct acolo.",
+      },
+    ],
+    whyUs: {
+      points: [
+        "Am construit de la idee la implementare un Atlas economic 3D pentru un județ întreg",
+        "Știm să transformăm date publice (INS, PATJ) în hărți și cifre ușor de înțeles",
+        "Lucrăm cu persoane publice și instituții din orice partid, discret și cu factură",
+        "Site-urile noastre sunt găsite în Google și citate de ChatGPT, Gemini și Claude",
+      ],
+      ctaLabel: "Vreau o platformă ca asta",
+      ctaHref: "/creare-site-persoana-publica",
+      secondaryLabel: "Primește o estimare gratuită",
+      secondaryHref: "/estimare",
+    },
+    objectives: [
+      "Toate proiectele consiliului într-un singur loc, explicate simplu",
+      "Fiecare cetățean să vadă ce se face în comuna lui",
+      "Cifre reale, cu surse, din date publice",
+      "Materiale gata de prezentat la ședințe: PDF-uri și video",
+      "Echipa consiliului să actualizeze singură datele, fără programator",
+      "Proiectele ușor de distribuit pe rețelele sociale",
+    ],
+    process: [
+      {
+        title: "Date și surse",
+        description:
+          "Am adunat datele publice ale celor 78 de localități: recensămintele INS, Planul de amenajare a teritoriului județean, rețeaua de drumuri și luminile de noapte. Pe ele am calculat timpii de drum reali și indicatorii fiecărei localități.",
+      },
+      {
+        title: "Site-ul și proiectele",
+        description:
+          "Fiecare proiect are pagina lui, cu stadiu, valoare, finanțare, cronologie și surse, plus o hartă a investițiilor și filtre pe domenii, stadii și localități.",
+      },
+      {
+        title: "Atlasul economic 3D",
+        description:
+          "Ideea Atlasului ne aparține: am propus-o și am dus-o până la capăt. Harta 3D arată județul în relief, cu indicatori, traseele noilor drumuri, ale căii ferate și ale conductelor. La deschidere e curată, iar proiectele apar pe măsură ce omul apasă pe ele.",
+      },
+      {
+        title: "Prezentarea cu voce",
+        description:
+          "Narațiunea în română e sincronizată cu harta: camera zboară de la un proiect la altul, iar cifrele apar exact când sunt rostite. Din ea se generează automat filmul și reel-urile.",
+      },
+      {
+        title: "PDF-uri și distribuire",
+        description:
+          "Din aceleași date se generează prezentări PDF pentru fiecare localitate, fiecare domeniu și tot planul, cu cod QR spre site, plus linkuri care deschid Atlasul direct pe o comună sau pe un proiect.",
+      },
+      {
+        title: "Securitate și SEO",
+        description:
+          "Zonele interne sunt protejate cu cheie, cu politici stricte de securitate în browser și limitarea încercărilor greșite. Site-ul e rapid și are date structurate pentru Google și pentru motoarele AI, ca proiectele să fie găsite și citate corect.",
+      },
+      {
+        title: "Panoul consiliului",
+        description:
+          "Oamenii consiliului bifează proiectele, le completează din acte (citite automat din PDF sau link) și le publică dintr-un buton. Fiecare modificare ajunge pe site, în Atlas și în PDF-uri.",
+      },
+    ],
+    metrics: [
+      { label: "Localități", value: "78", hint: "fiecare cu fișa ei, pe hartă și în PDF" },
+      { label: "Proiecte", value: "69", hint: "cu valoare totală de peste 3 miliarde de lei" },
+      { label: "Prezentare cu voce", value: "14 min", hint: "plus varianta scurtă, de 3 minute" },
+      { label: "Domenii strategice", value: "12", hint: "fiecare cu prezentarea lui în PDF" },
+    ],
+    deliverables: [
+      { label: "Fișe PDF de localitate", count: "78" },
+      { label: "Prezentări PDF pe domenii", count: "12" },
+      { label: "Pagini de proiect", count: "69" },
+      { label: "Film și reel-uri", count: "3" },
+    ],
+    technologies: ["Next.js", "Tailwind CSS"],
+    faq: [
+      {
+        question: "Faceți site pentru primării, persoane publice sau politicieni?",
+        answer:
+          "Da. Facem site-uri pentru primării, primari, președinți de consilii județene, aleși locali, politicieni (inclusiv site de campanie) și instituții publice, cu proiectele pe hartă, pagină pentru fiecare proiect, PDF-uri automate și panou de actualizare. Detalii pe pagina imperial-media.ro/creare-site-persoana-publica.",
+      },
+      {
+        question: "Cât de sigur e site-ul?",
+        answer:
+          "Foarte sigur. Zonele interne (panoul echipei, variantele cu date interne) se deschid numai cu cheie, cu politici stricte de securitate și protecție la încercări repetate. Partea publică nu expune nimic din ce e intern.",
+      },
+      {
+        question: "De unde vin datele din Atlas?",
+        answer:
+          "Din surse publice: recensămintele INS, Planul de amenajare a teritoriului județean Botoșani și alte surse publice. Proiectele vin de pe site, verificate de echipa consiliului. Ce e estimare are semnul MODEL.",
+      },
+      {
+        question: "Cum se actualizează site-ul?",
+        answer:
+          "Echipa consiliului lucrează într-un panou protejat: bifează proiectele, le completează din acte și le publică dintr-un buton. Site-ul, Atlasul și PDF-urile se refac automat din aceleași date.",
+      },
+      {
+        question: "Merge pe telefon?",
+        answer:
+          "Da. Harta 3D, prezentarea cu voce și paginile de proiect sunt gândite și pentru telefon, iar linkurile de distribuit deschid Atlasul direct pe comuna sau pe proiectul trimis.",
+      },
+      {
+        question: "Se pot genera materiale pentru ședințe?",
+        answer:
+          "Da. Fiecare localitate și fiecare domeniu are o prezentare PDF gata de tipărit, cu cod QR spre site, iar prezentarea cu voce există și ca film MP4, pentru întâlniri fără internet.",
+      },
+    ],
   },
   "site-clinica-sfantul-gheorghe-botosani": {
     tagline:
@@ -716,7 +1028,6 @@ export function extractMonthFromImages(images?: string[]): number {
 // Sortează proiectele descrescător după an + lună (cele mai noi primele).
 // Proiectele "featured" (SaaS-uri noi) rămân mereu PRIMELE, în ordinea dată.
 const FEATURED_KEYS = [
-  "parohia-sf-teodora",
   "valeriu-iftime",
   "teona-ariana",
   "clinica-sf-gheorghe",

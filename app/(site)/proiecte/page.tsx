@@ -5,6 +5,7 @@ import { ExpoHero } from "@/components/proiecte/ExpoHero";
 import { ParohiaSpotlight } from "@/components/proiecte/ParohiaSpotlight";
 import { FeaturedExpo } from "@/components/proiecte/FeaturedExpo";
 import { ProjectsGallery } from "@/components/proiecte/ProjectsGallery";
+import { PortfolioSeo } from "@/components/proiecte/PortfolioSeo";
 import { portfolioStats } from "@/lib/portfolio-stats";
 import { FEATURED_ORDER, getExpoProjects } from "@/lib/portfolio-view";
 import { siteConfig } from "@/lib/site";
@@ -38,6 +39,7 @@ export default function ProiectePage() {
       {parohia && <ParohiaSpotlight slug={parohia.slug} />}
       <FeaturedExpo projects={featured} />
       <ProjectsGallery projects={all} filters={filters} />
+      <PortfolioSeo />
 
       {/* final */}
       <section className="relative overflow-hidden border-t border-white/[0.06] py-28 sm:py-36">

@@ -120,7 +120,7 @@ export function ParohiaSpotlight({ slug }: { slug: string }) {
               Vezi studiul de caz <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/creare-site/biserica-parohie"
+              href="/creare-site-biserica"
               className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/20 px-7 text-[15px] font-medium text-white transition hover:border-white/50"
             >
               Creare site pentru biserici
