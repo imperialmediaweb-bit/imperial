@@ -31,7 +31,7 @@ const Src = ({ href, children }: { href: string; children: React.ReactNode }) =>
 export default function PropunereJitaru() {
   return (
     <div style={{ background: "#f6f8fb", color: "#0f1f3a" }}>
-      <DemoBanner forName="Ovidiu Jitaru" />
+      <DemoBanner forName="Ovidiu Jitaru" subtle />
 
       {/* hero */}
       <header style={{ background: `linear-gradient(135deg, ${BLUE} 0%, #123d80 100%)` }} className="text-white">
