@@ -37,11 +37,17 @@ export function MonthToolbar({ luna, prev, next, bankConnected, isAdmin, firma }
     e.target.value = "";
     if (!f) return;
     setBusy(true);
-    setMsg(`Citesc extrasul „${f.name}” și caut facturile… poate dura un minut.`);
+    const isPdf = /\.pdf$/i.test(f.name);
+    const base = isPdf
+      ? `Citesc extrasul PDF „${f.name}” cu AI și caut facturile. Durează 2–4 minute, nu închide pagina. (Mai rapid: urcă Excel sau CSV din BT24.)`
+      : `Citesc extrasul „${f.name}” și caut facturile… nu închide pagina.`;
+    setMsg(base);
+    const t0 = Date.now();
+    const tick = setInterval(() => setMsg(`${base} · ${Math.round((Date.now() - t0) / 1000)} s`), 1000);
     const fd = new FormData();
     fd.append("file", f);
     fd.append("firma", String(firma));
-    const r = await fetch("/api/finante/extras", { method: "POST", body: fd });
+    const r = await fetch("/api/finante/extras", { method: "POST", body: fd }).finally(() => clearInterval(tick));
     const j = await r.json().catch(() => ({}));
     setBusy(false);
     if (!r.ok) return setMsg(`⚠️ ${j.error ?? `Importul a eșuat (cod ${r.status}).`}`);
