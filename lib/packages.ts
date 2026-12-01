@@ -56,7 +56,7 @@ export const packages: Package[] = [
   {
     key: "shop",
     name: "Magazin Online",
-    price: "3.000 lei",
+    price: "4.000 lei",
     priceNote: "de la — Magazin Start",
     features: [
       "Design unic, creat de la zero",

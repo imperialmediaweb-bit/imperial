@@ -31,7 +31,7 @@ export const DOMENII: Domeniu[] = [
       "Cu un site propriu primești și comenzi sau rezervări direct, fără comisioanele platformelor de livrare.",
     ],
     faqs: [
-      { q: "Cât costă un site pentru restaurant?", a: "Un site de prezentare pentru restaurant pornește de la 1.500 lei, cu meniu, galerie, program și hartă. Rezervările sau comenzile online se adaugă la cerere, iar un magazin complet cu comenzi pornește de la 3.000 lei." },
+      { q: "Cât costă un site pentru restaurant?", a: "Un site de prezentare pentru restaurant pornește de la 1.500 lei, cu meniu, galerie, program și hartă. Rezervările sau comenzile online se adaugă la cerere, iar un magazin complet cu comenzi pornește de la 4.000 lei." },
       { q: "Pot modifica singur meniul pe site?", a: "Da. Meniul se actualizează dintr-un panou simplu: adaugi, scoți sau schimbi prețuri fără cunoștințe tehnice." },
       { q: "Pot primi comenzi online fără platformele de livrare?", a: "Da. Putem adăuga comenzi online direct pe site, ca să nu mai plătești comision la fiecare comandă." },
     ],
@@ -113,7 +113,7 @@ export const DOMENII: Domeniu[] = [
     name: "service auto și piese auto",
     chip: "🔧 Site pentru service auto",
     keyword: "creare site service auto",
-    intro: "Imperial Media face site-uri pentru service-uri auto, vulcanizări, ITP, spălătorii și magazine de piese auto, de la 1.500 lei: servicii și prețuri orientative, programări online, galerie și contact rapid. Pentru piese auto facem magazin online de la 3.000 lei.",
+    intro: "Imperial Media face site-uri pentru service-uri auto, vulcanizări, ITP, spălătorii și magazine de piese auto, de la 1.500 lei: servicii și prețuri orientative, programări online, galerie și contact rapid. Pentru piese auto facem magazin online de la 4.000 lei.",
     needs: [
       "Lista de servicii: mecanică, electrică, tinichigerie, vopsitorie, ITP, vulcanizare",
       "Programări online pentru reparații sau ITP",
@@ -127,9 +127,9 @@ export const DOMENII: Domeniu[] = [
       "Pentru magazinele de piese, un magazin online cu căutare bună aduce comenzi din tot județul, nu doar de la cei care trec pe la tejghea.",
     ],
     faqs: [
-      { q: "Cât costă un site pentru service auto?", a: "Un site de prezentare pentru service auto pornește de la 1.500 lei. Programările online se adaugă la cerere. Un magazin online de piese auto pornește de la 3.000 lei." },
+      { q: "Cât costă un site pentru service auto?", a: "Un site de prezentare pentru service auto pornește de la 1.500 lei. Programările online se adaugă la cerere. Un magazin online de piese auto pornește de la 4.000 lei." },
       { q: "Pot primi programări pentru ITP sau reparații prin site?", a: "Da. Clientul alege serviciul, ziua și ora, iar tu primești programarea imediat." },
-      { q: "Faceți magazine online de piese auto?", a: "Da, de la 3.000 lei, cu categorii, căutare și comenzi online. Prețul exact depinde de numărul de produse și de funcții." },
+      { q: "Faceți magazine online de piese auto?", a: "Da, de la 4.000 lei, cu categorii, căutare și comenzi online. Prețul exact depinde de numărul de produse și de funcții." },
     ],
   },
   {

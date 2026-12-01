@@ -95,7 +95,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Puteți face pagini separate pe fiecare sector din București?", a: "Da. Pentru firmele care lucrează la domiciliul clientului (renovări, instalații, curățenie) facem pagini pe sectoarele sau cartierele deservite, ca să apari la căutările locale." },
-      { q: "Faceți și magazine online pentru firme din București?", a: "Da. Magazinul online pornește de la 3.000 lei, cu plăți cu cardul, curier și facturare." },
+      { q: "Faceți și magazine online pentru firme din București?", a: "Da. Magazinul online pornește de la 4.000 lei, cu plăți cu cardul, curier și facturare." },
       { q: "Lucrați și cu firme din Ilfov?", a: "Da, cu firme din Voluntari, Otopeni, Bragadiru, Popești-Leordeni și tot județul Ilfov." },
     ],
   },
@@ -276,7 +276,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faqs: [
       { q: "Lucrați cu firme din Băilești, Calafat sau Filiași?", a: "Da, cu firme din tot județul Dolj." },
       { q: "Cât costă un site de prezentare în Craiova?", a: "Pornește de la 1.500 lei, cu opțiuni la preț fix, de exemplu programări online 399 lei sau logo 199 lei." },
-      { q: "Faceți și magazine online?", a: "Da, de la 3.000 lei, cu plăți cu cardul și curier." },
+      { q: "Faceți și magazine online?", a: "Da, de la 4.000 lei, cu plăți cu cardul și curier." },
     ],
   },
   braila: {
@@ -293,7 +293,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faqs: [
       { q: "Lucrați cu firme din Ianca, Însurăței sau Făurei?", a: "Da, cu firme din tot județul Brăila." },
       { q: "Faceți site-uri pentru cazări de la Lacul Sărat?", a: "Da, cu galerie, prețuri și formular de rezervare directă." },
-      { q: "Cât costă un site de prezentare în Brăila?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare în Brăila?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   arad: {
@@ -360,7 +360,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Lucrați cu firme din Râmnicu Sărat sau Nehoiu?", a: "Da, cu firme din tot județul Buzău." },
-      { q: "Faceți magazin online pentru o cramă?", a: "Da, magazinul online pornește de la 3.000 lei." },
+      { q: "Faceți magazin online pentru o cramă?", a: "Da, magazinul online pornește de la 4.000 lei." },
       { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei, cu opțiuni la preț fix." },
     ],
   },
@@ -378,7 +378,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faqs: [
       { q: "Faceți site-uri pentru cazări din Călimănești sau Băile Olănești?", a: "Da, cu rezervare directă și galerie mare." },
       { q: "Lucrați cu firme din Drăgășani, Horezu sau Brezoi?", a: "Da, cu firme din tot județul Vâlcea." },
-      { q: "Faceți magazine online pentru meșteri?", a: "Da, de la 3.000 lei." },
+      { q: "Faceți magazine online pentru meșteri?", a: "Da, de la 4.000 lei." },
     ],
   },
   "satu-mare": {
@@ -444,7 +444,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       { name: "Clinici și firme de servicii", need: "programare online, servicii" },
     ],
     faqs: [
-      { q: "Faceți magazin online pentru o cramă din Vrancea?", a: "Da, magazinul online pornește de la 3.000 lei." },
+      { q: "Faceți magazin online pentru o cramă din Vrancea?", a: "Da, magazinul online pornește de la 4.000 lei." },
       { q: "Lucrați cu firme din Adjud, Panciu sau Odobești?", a: "Da, cu firme din tot județul Vrancea." },
       { q: "Cât durează un site?", a: "Un site de prezentare e gata în aproximativ două săptămâni." },
     ],
@@ -479,7 +479,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Lucrați cu firme din Pucioasa, Moreni sau Găești?", a: "Da, cu firme din tot județul Dâmbovița." },
-      { q: "Faceți magazin online pentru producători?", a: "Da, de la 3.000 lei." },
+      { q: "Faceți magazin online pentru producători?", a: "Da, de la 4.000 lei." },
       { q: "Pot primi comenzi pe WhatsApp de pe site?", a: "Da, butonul de WhatsApp e inclus." },
     ],
   },
@@ -547,7 +547,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Neamț?", a: "Da. Lucrăm online cu firme din tot județul Neamț, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   barlad: {
@@ -563,7 +563,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Vaslui?", a: "Da. Lucrăm online cu firme din tot județul Vaslui, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   dorohoi: {
@@ -579,7 +579,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Botoșani?", a: "Da. Lucrăm online cu firme din tot județul Botoșani, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   radauti: {
@@ -595,7 +595,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Suceava?", a: "Da. Lucrăm online cu firme din tot județul Suceava, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   "campulung-moldovenesc": {
@@ -611,7 +611,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Suceava?", a: "Da. Lucrăm online cu firme din tot județul Suceava, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   slobozia: {
@@ -627,7 +627,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Ialomița?", a: "Da. Lucrăm online cu firme din tot județul Ialomița, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   calarasi: {
@@ -643,7 +643,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Călărași?", a: "Da. Lucrăm online cu firme din tot județul Călărași, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   giurgiu: {
@@ -659,7 +659,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Giurgiu?", a: "Da. Lucrăm online cu firme din tot județul Giurgiu, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   alexandria: {
@@ -675,7 +675,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Teleorman?", a: "Da. Lucrăm online cu firme din tot județul Teleorman, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   slatina: {
@@ -691,7 +691,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Olt?", a: "Da. Lucrăm online cu firme din tot județul Olt, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   campina: {
@@ -707,7 +707,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Prahova?", a: "Da. Lucrăm online cu firme din tot județul Prahova, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   "alba-iulia": {
@@ -723,7 +723,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Alba?", a: "Da. Lucrăm online cu firme din tot județul Alba, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   deva: {
@@ -739,7 +739,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Hunedoara?", a: "Da. Lucrăm online cu firme din tot județul Hunedoara, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   hunedoara: {
@@ -755,7 +755,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Hunedoara?", a: "Da. Lucrăm online cu firme din tot județul Hunedoara, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   sighisoara: {
@@ -771,7 +771,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Mureș?", a: "Da. Lucrăm online cu firme din tot județul Mureș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   medias: {
@@ -787,7 +787,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Sibiu?", a: "Da. Lucrăm online cu firme din tot județul Sibiu, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   dej: {
@@ -803,7 +803,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Cluj?", a: "Da. Lucrăm online cu firme din tot județul Cluj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   turda: {
@@ -819,7 +819,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Cluj?", a: "Da. Lucrăm online cu firme din tot județul Cluj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   fagaras: {
@@ -835,7 +835,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Brașov?", a: "Da. Lucrăm online cu firme din tot județul Brașov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   resita: {
@@ -851,7 +851,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Caraș-Severin?", a: "Da. Lucrăm online cu firme din tot județul Caraș-Severin, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   lugoj: {
@@ -867,7 +867,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Timiș?", a: "Da. Lucrăm online cu firme din tot județul Timiș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   zalau: {
@@ -883,7 +883,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Sălaj?", a: "Da. Lucrăm online cu firme din tot județul Sălaj, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   "sighetul-marmatiei": {
@@ -899,7 +899,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Maramureș?", a: "Da. Lucrăm online cu firme din tot județul Maramureș, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   mangalia: {
@@ -915,7 +915,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Constanța?", a: "Da. Lucrăm online cu firme din tot județul Constanța, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   medgidia: {
@@ -931,7 +931,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Constanța?", a: "Da. Lucrăm online cu firme din tot județul Constanța, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   voluntari: {
@@ -947,7 +947,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   "popesti-leordeni": {
@@ -963,7 +963,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
   bragadiru: {
@@ -979,7 +979,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     ],
     faqs: [
       { q: "Faceți site-uri pentru firme din tot județul Ilfov?", a: "Da. Lucrăm online cu firme din tot județul Ilfov, iar pagina se optimizează pe orașul în care vrei să te găsească clienții." },
-      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 3.000 lei." },
+      { q: "Cât costă un site de prezentare?", a: "Pornește de la 1.500 lei; magazinul online pornește de la 4.000 lei." },
     ],
   },
 };

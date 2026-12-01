@@ -222,7 +222,7 @@ export function computeLiveEstimate(b: BriefState): LiveEstimate | null {
       lines.push({ label: "Website Prezentare (bază)", priceMin: 3500, priceMax: 3500 });
     }
   } else if (pkg === "shop") {
-    lines.push({ label: "Magazin Online (bază)", priceMin: 3000, priceMax: 3000 });
+    lines.push({ label: "Magazin Online (bază)", priceMin: 4000, priceMax: 4000 });
   } else if (pkg === "promo") {
     lines.push({ label: "Campanie Promovare", priceMin: 1500, priceMax: 1500 });
   } else if (pkg === "admin") {
@@ -310,7 +310,7 @@ export const briefToolsJsonSchema = {
           type: "string",
           enum: ["website", "shop", "promo", "admin", "personalizat"],
           description:
-            "Pachetul potrivit: website=site prezentare (de la 3.500 lei; Site Start 1.500 lei), shop=magazin online (de la 3.000 lei), promo=promovare (1.500 lei), admin=administrare (de la 100 lei/lună), personalizat=altceva",
+            "Pachetul potrivit: website=site prezentare (de la 3.500 lei; Site Start 1.500 lei), shop=magazin online (de la 4.000 lei), promo=promovare (1.500 lei), admin=administrare (de la 100 lei/lună), personalizat=altceva",
         },
         industry: { type: "string", description: "Domeniul de activitate" },
         currentSite: { type: "string", description: "URL-ul site-ului actual (dacă există)" },
@@ -359,7 +359,7 @@ export const briefToolsJsonSchema = {
   set_estimate: {
     name: "set_estimate",
     description:
-      "Afișează o estimare ORIENTATIVĂ de buget (nu prețul final). Apelează doar la sfârșit, după ce ai aflat: pachet, număr pagini aproximativ, features, logo. Dă un range rezonabil (min-max). Calculul: website 3.500 lei bază (Site Start 1.500 lei pentru proiecte mici) + 500 lei/feature complex + 300 lei dacă nu are logo. Shop: 3.000 lei bază + 400–800 lei/feature + 300 lei logo.",
+      "Afișează o estimare ORIENTATIVĂ de buget (nu prețul final). Apelează doar la sfârșit, după ce ai aflat: pachet, număr pagini aproximativ, features, logo. Dă un range rezonabil (min-max). Calculul: website 3.500 lei bază (Site Start 1.500 lei pentru proiecte mici) + 500 lei/feature complex + 300 lei dacă nu are logo. Shop: 4.000 lei bază + 400–800 lei/feature + 300 lei logo.",
     input_schema: {
       type: "object" as const,
       properties: {

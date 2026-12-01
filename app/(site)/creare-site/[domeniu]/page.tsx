@@ -46,7 +46,7 @@ export default async function DomeniuPage(props: { params: Promise<{ domeniu: st
           title: "Preț și termen",
           body: (
             <p>
-              Site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Funcțiile în plus se adaugă la cerere. Vezi toate prețurile pe pagina{" "}
+              Site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Funcțiile în plus se adaugă la cerere. Vezi toate prețurile pe pagina{" "}
               <Link href="/pret-creare-site" className="text-brand-orange underline underline-offset-2">cât costă un site</Link>.
             </p>
           ),

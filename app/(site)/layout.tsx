@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description:
-    "Imperial Media este o firmă de web design din Botoșani: creare site web de la 1.500 lei, magazine online de la 3.000 lei, aplicații web și mobile la comandă, pentru firme din toată România. Estimare gratuită în 2 minute.",
+    "Imperial Media este o firmă de web design din Botoșani: creare site web de la 1.500 lei, magazine online de la 4.000 lei, aplicații web și mobile la comandă, pentru firme din toată România. Estimare gratuită în 2 minute.",
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     title: `${siteConfig.name} · Creare site web profesional`,

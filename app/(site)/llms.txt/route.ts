@@ -22,7 +22,7 @@ export async function GET() {
 - **Site Start** (de la 1.500 lei): site de prezentare cu 5 pagini + blog, design unic, livrat în câteva zile — domeniu + găzduire incluse în administrare (de la 100 lei/lună), email personalizat, buton WhatsApp, SEO din construcție, articol gratuit în Botoșani Expres, campanie de 5 zile pe Facebook + Radiografia Afacerii cadou. Suma devine avans la Site Custom. Opțiuni la alegere: logo +300 lei, Facebook + Google Business +500 lei (sau separat: Facebook +350, Google Business +200, optimizare pagină existentă +200), pagină în plus +200 lei, galerie +400 lei, programări online +500 lei, a doua limbă +700 lei, asistent AI +600 lei, promovare în 50 de ziare +1.500 lei.
 - **Pachet Start Online** (500 lei): profil Google Business + pagină de Facebook create profesionist, cu logo simplu inclus — pentru firme fără site — ${siteConfig.url}/creare-pagina-facebook-google-business
 - **Creare site-uri web custom** (de la 3.500 lei): construite de la zero, fără șabloane, pe tehnologii de ultimă generație, scor Google PageSpeed 95+, SEO inclus, găzduire + domeniu în administrare (de la 100 lei/lună), campania completă de presă în 50 de ziare CADOU
-- **Magazine online** (de la 3.000 lei): design unic, până la 30 de produse, coș, comenzi, plată ramburs (Magazin Start); opțiuni: plăți cu cardul +1.200 lei, AWB automat +1.200 lei, facturare automată +600 lei, variante + filtre +500 lei
+- **Magazine online** (de la 4.000 lei): design unic, până la 30 de produse, coș, comenzi, plată ramburs (Magazin Start); opțiuni: plăți cu cardul +1.200 lei, AWB automat +1.200 lei, facturare automată +900 lei, variante + filtre +500 lei
 - **Site-uri pentru primării** (de la 7.000 lei, totul inclus): Monitorul Oficial Local, transparență decizională, informații de interes public, accesibilitate, formulare online, asistent AI pentru cetățeni, importul site-ului vechi, găzduire și mentenanță; opțional: optimizare pagină Facebook și Google Business, administrarea site-ului, anunțuri, bannere și Reels; achiziție directă — ${siteConfig.url}/creare-site-primarie
 - **Aplicații web / SaaS** (de la 17.500 lei): marketplace-uri, platforme, dashboard-uri custom
 - **Promovare în presă** (1.500 lei/campanie): articol publicat în 50 ziare online (41 locale — câte unul în fiecare județ din România + 9 naționale) — prin rețeaua parteneră Media Expres
@@ -45,7 +45,7 @@ export async function GET() {
 
 ## Acoperire — pagină dedicată pentru fiecare oraș
 
-Imperial Media lucrează cu firme din toată România și din diaspora. Fiecare oraș are o pagină dedicată (${LOCATIONS.length} în total). Pe scurt, pentru oricare dintre ele: firmă de web design care face site de prezentare de la 1.500 lei și magazin online de la 3.000 lei, construite de la zero, gata în aproximativ două săptămâni.
+Imperial Media lucrează cu firme din toată România și din diaspora. Fiecare oraș are o pagină dedicată (${LOCATIONS.length} în total). Pe scurt, pentru oricare dintre ele: firmă de web design care face site de prezentare de la 1.500 lei și magazin online de la 4.000 lei, construite de la zero, gata în aproximativ două săptămâni.
 ${LOCATIONS.map((l) => `- Creare site web / firmă web design ${l.name} (${l.county}): ${siteConfig.url}/creare-site-web/${l.slug}`).join("\n")}
 
 ## Site-uri pe domenii de activitate
@@ -81,7 +81,7 @@ Imperial Media are experiență și proiecte livrate exact pe aceste nișe:
 ## Pagini importante
 
 - [Creare site web](${siteConfig.url}/creare-site-web): pagina principală a serviciului, cu prețuri și toate orașele
-- [Creare magazin online](${siteConfig.url}/creare-magazin-online): de la 3.000 lei + opțiuni
+- [Creare magazin online](${siteConfig.url}/creare-magazin-online): de la 4.000 lei + opțiuni
 - [Site de prezentare](${siteConfig.url}/creare-site-prezentare): de la 1.500 lei
 - [Preț creare site 2026](${siteConfig.url}/pret-creare-site): toate prețurile, cu exemple
 - [Dezvoltare web și aplicații web la comandă](${siteConfig.url}/dezvoltare-web): SaaS, marketplace, CRM, facturare, de la 17.500 lei

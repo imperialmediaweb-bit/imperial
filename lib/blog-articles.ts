@@ -156,7 +156,7 @@ function localStats(loc: Location) {
 
 export function generateCostContent(loc: Location): string {
   const { popK } = localStats(loc);
-  return `Un site web profesional în ${loc.name} pornește de la **1.500 lei** pentru un site de prezentare cu 5 pagini și de la **3.000 lei** pentru un magazin online.
+  return `Un site web profesional în ${loc.name} pornește de la **1.500 lei** pentru un site de prezentare cu 5 pagini și de la **4.000 lei** pentru un magazin online.
 
 ## Piața din ${loc.name}, în cifre
 
@@ -168,7 +168,7 @@ Prețul unui site web depinde de mai mulți factori:
 
 **1. Tipul de site**
 - **Site prezentare** (5 pagini): de la 1.500 lei — ideal pentru firme mici, cabinete, saloane din ${loc.name}
-- **Magazin online** (20+ produse): de la 3.000 lei — pentru comerț online din ${loc.county}
+- **Magazin online** (20+ produse): de la 4.000 lei — pentru comerț online din ${loc.county}
 - **Site complex / custom**: preț la cerere — aplicații web, platforme, integrări speciale
 
 **2. Funcționalități extra**
@@ -302,7 +302,7 @@ Vrei Facebook Ads? Ai nevoie de landing page. Vrei Google Ads? Ai nevoie de site
 ## Cât costă?
 
 - Site prezentare: de la **1.500 lei**
-- Magazin online: de la **3.000 lei**
+- Magazin online: de la **4.000 lei**
 - BONUS: campanie promovare în 50 ziare **gratuit** la orice site nou
 
 [Primește estimare gratuită →](/brief)`,
@@ -335,7 +335,7 @@ Pentru că „magazin online" înseamnă orice, de la un șablon de 1.500 lei in
 
 ## Cât costă la Imperial Media
 
-Magazinele noastre pornesc de la **3.000 lei** — design 100% custom (nu șablon), plăți integrate, curieri cu AWB automat, SEO din structură, domeniu + hosting primul an, iar **campania de promovare în 50 de ziare online e inclusă**. Vezi și [cât costă un site de prezentare](/blog/de-ce-ai-nevoie-de-site-web) dacă nu vinzi încă produse fizice.
+Magazinele noastre pornesc de la **4.000 lei** — design 100% custom (nu șablon), plăți integrate, curieri cu AWB automat, SEO din structură, domeniu + hosting primul an, iar **campania de promovare în 50 de ziare online e inclusă**. Vezi și [cât costă un site de prezentare](/blog/de-ce-ai-nevoie-de-site-web) dacă nu vinzi încă produse fizice.
 
 Vrei cifra exactă pentru cazul tău? [Estimarea cu consultantul AI durează 2 minute](/consultanta) — spui ce vinzi, primești bugetul defalcat, fără obligații.`,
 

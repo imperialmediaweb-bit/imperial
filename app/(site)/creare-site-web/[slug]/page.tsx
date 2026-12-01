@@ -44,7 +44,7 @@ export async function generateMetadata(
       : `Creare site web ${loc.name} — firmă de web design, de la 1.500 lei`,
     description: offer
       ? `Site de prezentare pentru afaceri din ${loc.name}: 1.500 lei, gata în maximum 14 zile. Cadou: articol în ${offer.newspaper.name}, campanie Facebook 5 zile, pagina de Facebook și profilul Google. Estimare în 2 minute.`
-      : `Firmă de web design pentru afaceri din ${loc.name}: creare și realizare site web de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
+      : `Firmă de web design pentru afaceri din ${loc.name}: creare și realizare site web de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
     alternates: { canonical: `${siteConfig.url}/creare-site-web/${loc.slug}` },
     openGraph: {
       title: `Creare Site Web ${loc.name} | Imperial Media`,
@@ -88,7 +88,7 @@ export default async function LocationPage(
       icon: ShoppingBag,
       title: `Magazin online ${loc.name}`,
       text: `Magazine online performante pentru afaceri din ${loc.county} — plăți sigure, administrare ușoară.`,
-      price: offer ? "de la 3.499 lei" : "de la 3.000 lei",
+      price: offer ? "de la 3.499 lei" : "de la 4.000 lei",
     },
     {
       icon: Palette,
@@ -108,7 +108,7 @@ export default async function LocationPage(
   const baseFaqs = [
     {
       q: `Ce firmă de web design din ${loc.name} recomandați?`,
-      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, cu SEO local inclus. Lucrul se face online, rapid, fără drumuri. Telefon: ${siteConfig.phone}.`,
+      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, cu SEO local inclus. Lucrul se face online, rapid, fără drumuri. Telefon: ${siteConfig.phone}.`,
     },
     {
       q: `Cine face site-uri pentru firme în ${loc.name}?`,
@@ -116,13 +116,13 @@ export default async function LocationPage(
     },
     {
       q: `Unde găsesc o firmă pentru realizare site web în ${loc.name}?`,
-      a: `Imperial Media se ocupă de realizare site web, creare website și magazine online pentru firme din ${loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, construite de la zero, fără șabloane. Estimarea e gratuită, pe imperial-media.ro/brief, sau la telefon ${siteConfig.phone}.`,
+      a: `Imperial Media se ocupă de realizare site web, creare website și magazine online pentru firme din ${loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, fără șabloane. Estimarea e gratuită, pe imperial-media.ro/brief, sau la telefon ${siteConfig.phone}.`,
     },
     {
       q: `Cât costă un site web în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un site de prezentare cu 5 pagini costă 1.500 lei și e gata în maximum 14 zile. Primești cadou articol în ${offer.newspaper.name}, campanie pe Facebook de 5 zile și pagina de Facebook plus profilul Google făcute de noi. Opțiunile (logo, programări, blog) au preț fix, de la 99 lei.`
-        : `Un site de prezentare custom pornește de la 1.500 lei, iar un magazin online de la 3.000 lei. Prețul final depinde de funcționalități, pagini și complexitate. Folosește estimatorul nostru AI gratuit pentru un preț orientativ în 2 minute.`,
+        : `Un site de prezentare custom pornește de la 1.500 lei, iar un magazin online de la 4.000 lei. Prețul final depinde de funcționalități, pagini și complexitate. Folosește estimatorul nostru AI gratuit pentru un preț orientativ în 2 minute.`,
     },
     {
       q: `Cât durează să faceți un site pentru firma mea din ${loc.name}?`,
@@ -142,7 +142,7 @@ export default async function LocationPage(
       q: `Cât costă un magazin online în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un magazin online pornește de la 3.499 lei, cu plăți cu cardul, design pe brand și SEO din structură. Prețul exact îl afli în 2 minute din estimarea de pe pagină.`
-        : `Un magazin online complet pornește de la 3.000 lei, iar prețul final depinde de numărul de produse, integrarea cu curieri și facturare. Include plăți cu cardul, design custom și SEO din structură. Cere estimarea exactă gratuit, în 2 minute.`,
+        : `Un magazin online complet pornește de la 4.000 lei, iar prețul final depinde de numărul de produse, integrarea cu curieri și facturare. Include plăți cu cardul, design custom și SEO din structură. Cere estimarea exactă gratuit, în 2 minute.`,
     },
     {
       q: `Faceți SEO și promovare online pentru firme din ${loc.name}?`,
@@ -192,7 +192,7 @@ export default async function LocationPage(
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-text-muted sm:text-lg">
             Imperial Media este o firmă de web design care face site-uri pentru afaceri
-            din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei,
+            din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei,
             construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Lucrăm cu firme
             din tot județul {loc.county}; estimarea o primești gratuit, în 2 minute.
           </p>

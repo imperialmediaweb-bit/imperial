@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Preț creare site 2026 — cât costă un site web în România",
   description:
-    "Cât costă crearea unui site în 2026: site de prezentare de la 1.500 lei, magazin online de la 3.000 lei, opționale la preț fix de la 99 lei, administrare de la 100 lei/lună. Prețuri clare, fără costuri ascunse.",
+    "Cât costă crearea unui site în 2026: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, opționale la preț fix de la 99 lei, administrare de la 100 lei/lună. Prețuri clare, fără costuri ascunse.",
   alternates: { canonical: `${siteConfig.url}/pret-creare-site` },
 };
 
@@ -20,11 +20,11 @@ export default function PretCreareSitePage() {
       chip="💰 Prețuri"
       h1={<>Cât costă un site în 2026: <span className="text-gradient">prețuri clare</span></>}
       h1Plain="Preț creare site"
-      intro="La Imperial Media, un site de prezentare costă de la 1.500 lei și e gata în aproximativ două săptămâni; un magazin online pornește de la 3.000 lei. Opționalele au preț fix, de la 99 lei, iar administrarea (găzduire, domeniu, backup, modificări mici) pornește de la 100 lei pe lună. Mai jos găsești ce intră în fiecare preț."
+      intro="La Imperial Media, un site de prezentare costă de la 1.500 lei și e gata în aproximativ două săptămâni; un magazin online pornește de la 4.000 lei. Opționalele au preț fix, de la 99 lei, iar administrarea (găzduire, domeniu, backup, modificări mici) pornește de la 100 lei pe lună. Mai jos găsești ce intră în fiecare preț."
       priceText="de la 1.500 lei"
       bullets={[
         "Site de prezentare (Site Start): de la 1.500 lei",
-        "Magazin online: de la 3.000 lei",
+        "Magazin online: de la 4.000 lei",
         "Pagină în plus: 99 lei · Blog: 199 lei · Logo: 199 lei",
         "Programări online: 399 lei · A doua limbă: 499 lei",
         "Administrare: de la 100 lei/lună",
@@ -51,7 +51,7 @@ export default function PretCreareSitePage() {
       ]}
       faqs={[
         { q: "Cât costă un site de prezentare?", a: "De la 1.500 lei, cu opționale la preț fix de la 99 lei." },
-        { q: "Cât costă un magazin online?", a: "De la 3.000 lei. Plățile cu cardul, AWB-ul automat și facturarea automată se adaugă ca opțiuni." },
+        { q: "Cât costă un magazin online?", a: "De la 4.000 lei. Plățile cu cardul, AWB-ul automat și facturarea automată se adaugă ca opțiuni." },
         { q: "Există costuri lunare?", a: "Da, administrarea pornește de la 100 lei pe lună și include găzduirea, domeniul, backup-ul și modificări mici." },
         { q: "Pot plăti în rate?", a: "Da, site-ul se poate plăti în 2 rate." },
       ]}
