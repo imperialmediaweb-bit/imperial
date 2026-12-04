@@ -153,17 +153,21 @@ export const projectOverrides: Record<string, ProjectOverride> = {
   },
   "site-parohie-biserica-botosani": {
     tagline:
-      "Site de parohie cu donații online, biserica 3D care se ridică la donații reale și aplicație instalabilă pe telefon.",
+      "Site de parohie cu donații online, biserica 3D după schița părintelui care se ridică la donații reale, contracte de sponsorizare pentru firme completate automat de la ANAF și aplicație pe telefon.",
     challenge:
       "O parohie nou înființată trebuia să strângă fonduri pentru prima biserică, de la oameni care donează mai ales de pe telefon.",
     solution:
-      "Am construit un site unde donezi în câteva secunde (card sau transfer), vezi progresul real al zidirii și primești notificări — plus panou de administrare pentru părinte.",
+      "Am construit un site unde donezi în câteva secunde (card sau transfer) și scrii prenumele pentru pomenire, vezi biserica 3D crescând la donații reale, iar firmele devin ctitori din impozitul pe profit cu un contract completat automat de la ANAF — plus panou de administrare pentru părinte.",
     highlights: [
       "Donații online: card + transfer",
       "De la 10 cărămizi (2,90 lei)",
-      "Biserica 3D care se ridică la donații",
+      "Biserica 3D după schița părintelui",
       "Costuri transparente",
-      "Pomelnice și acatiste",
+      "Pomenire vii și adormiți la donație",
+      "Acatist și pomelnic gata de printat",
+      "Contract de sponsorizare din CUI (ANAF)",
+      "Contract în PDF și Word, cu chenar tradițional",
+      "Facebook → site → notificări automat",
       "Aplicație PWA + notificări",
       "Panou de administrare",
       "SEO + vizibilitate în AI",
@@ -181,6 +185,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       { label: "Machetă 3D", count: "1" },
       { label: "Aplicație PWA", count: "Da" },
       { label: "Panou admin", count: "Da" },
+      { label: "Contract firme PDF + Word", count: "Automat" },
     ],
     video: "/proiecte/parohia-sf-teodora/prezentare.mp4",
     videoPoster: "/proiecte/parohia-sf-teodora/prezentare-poster.jpg",
@@ -188,12 +193,16 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     client: "Parohia Sf. Cuv. Teodora de la Sihla",
     industry: "Biserică / Parohie",
     year: "2026",
-    services: ["Dezvoltare web", "Donații online", "Machetă 3D", "Aplicație PWA", "Panou admin", "SEO & AI"],
+    services: ["Dezvoltare web", "Donații online", "Machetă 3D", "Contracte automate (ANAF)", "Aplicație PWA", "Panou admin", "SEO & AI"],
     technologies: ["Next.js", "React", "TypeScript", "Stripe", "Three.js", "PostgreSQL", "PWA"],
     faq: [
       {
         question: "Faceți site-uri pentru parohii și biserici?",
         answer: "Da. Acesta e un site de parohie cu donații online, campanie de construire, pomelnice, program liturgic și aplicație instalabilă.",
+      },
+      {
+        question: "Pot firmele să sponsorizeze din impozitul pe profit?",
+        answer: "Da. Pe pagina pentru firme, firma scrie CUI-ul, datele vin automat de la ANAF, pune suma și descarcă contractul de sponsorizare completat (PDF sau Word). Îl semnează și îl trimite înapoi online; părintele vede totul în panoul de administrare.",
       },
       {
         question: "Cum donează oamenii?",

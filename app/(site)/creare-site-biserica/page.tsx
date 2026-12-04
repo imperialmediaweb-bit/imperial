@@ -48,6 +48,7 @@ export default function CreareSiteBisericaPage() {
         "Program liturgic, slujbe și evenimente, ușor de actualizat",
         "Aplicație instalabilă (PWA) cu notificări la anunțuri noi",
         "Redirecționarea a 3,5% din impozit, campanii și voluntariat",
+        "Pagină pentru firme: contract de sponsorizare completat automat din CUI (ANAF), PDF și Word",
         "SEO + vizibilitate în ChatGPT, Gemini, Claude (date structurate, llms.txt)",
         "Blog alimentat automat din pagina de Facebook a parohiei",
       ]}
