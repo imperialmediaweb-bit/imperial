@@ -364,7 +364,7 @@ function Services() {
                     e.currentTarget.style.transform = `perspective(1000px) rotateX(${((0.5 - y / r.height) * 7).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 9).toFixed(2)}deg) translateY(-4px)`;
                 }}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-                className="group relative flex h-full min-h-[300px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                className="group relative flex h-full min-h-[320px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
                 style={{ background: `linear-gradient(140deg, ${s.c[0]}cc, rgba(255,255,255,0.08) 45%, ${s.c[1]}cc)` }}
               >
                 <span className="relative flex w-full flex-col overflow-hidden rounded-[25px] bg-[linear-gradient(160deg,#1a1422,#0c0a11_55%,#08070c)] p-7 sm:p-8">
@@ -373,20 +373,24 @@ function Services() {
                   <span aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
                   <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(320px circle at var(--mx) var(--my), ${s.c[0]}38, transparent 70%)` }} />
 
-                  <Image
-                    src={s.img}
-                    alt=""
+                  <span
                     aria-hidden
-                    width={640}
-                    height={640}
-                    sizes={s.big ? "(max-width: 1024px) 50vw, 300px" : "(max-width: 1024px) 40vw, 200px"}
-                    className={`pointer-events-none absolute animate-[float_7s_ease-in-out_infinite] drop-shadow-[0_20px_40px_rgba(255,46,154,0.35)] transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:animate-none ${
-                      s.big ? "-right-4 top-1/2 w-[min(48%,300px)] -translate-y-1/2 sm:right-2" : "-right-3 -top-3 w-[44%] max-w-[200px]"
+                    className={`pointer-events-none absolute transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-4deg] group-hover:scale-[1.04] ${
+                      s.big ? "right-6 top-1/2 w-[min(38%,260px)] -translate-y-1/2" : "right-6 top-6 w-[34%] max-w-[150px]"
                     }`}
-                    style={{ animationDelay: `${i * -1.4}s` }}
-                  />
+                  >
+                    <Image
+                      src={s.img}
+                      alt=""
+                      width={640}
+                      height={640}
+                      sizes={s.big ? "(max-width: 1024px) 40vw, 260px" : "(max-width: 1024px) 34vw, 150px"}
+                      className="h-auto w-full animate-[float_7s_ease-in-out_infinite] drop-shadow-[0_20px_40px_rgba(255,46,154,0.35)] motion-reduce:animate-none"
+                      style={{ animationDelay: `${i * -1.4}s` }}
+                    />
+                  </span>
 
-                  <span className={`relative flex h-full flex-col ${s.big ? "max-w-[58%] sm:max-w-[54%]" : "pt-28"}`}>
+                  <span className={`relative flex h-full flex-col ${s.big ? "max-w-[56%]" : "pt-36"}`}>
                     <span className="w-fit rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-medium text-white/90 backdrop-blur">
                       {s.price}
                     </span>
