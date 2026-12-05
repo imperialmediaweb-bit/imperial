@@ -142,7 +142,7 @@ function Hero() {
   }, [reduced]);
 
   return (
-    <section ref={sec} className="relative isolate overflow-hidden pb-16 pt-6 [--p:0] sm:pb-24">
+    <section ref={sec} className="relative isolate overflow-hidden pb-6 pt-6 [--p:0] sm:pb-20">
       <div aria-hidden className="absolute inset-0 -z-10 animate-[drift_22s_ease-in-out_infinite_alternate] motion-reduce:animate-none">
         <Image src="/nou/valuri.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-70 mix-blend-screen" />
       </div>
@@ -249,7 +249,7 @@ function Process() {
   useScrollVar(sec, reduced);
   return (
     <section ref={sec} className="relative py-14 [--p:0.5] sm:py-20">
-      <div className="container-app grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="container-app grid items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div>
           <Reveal>
             <h2 className="font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white [text-wrap:balance]">Uite cum se construiește site-ul tău.</h2>
@@ -272,7 +272,7 @@ function Process() {
             ))}
           </ol>
         </div>
-        <Reveal delay={150}>
+        <Reveal delay={150} className="order-first lg:order-none">
           <div className="[perspective:1400px]">
           <div style={{ transform: "rotateX(calc((0.5 - min(var(--p), 0.5)) * 50deg)) scale(calc(0.82 + min(var(--p), 0.5) * 0.36))" }} className="origin-bottom">
           <div className="relative animate-[float_9s_ease-in-out_infinite] motion-reduce:animate-none">
