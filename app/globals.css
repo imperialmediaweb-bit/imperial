@@ -709,3 +709,15 @@ html {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
 }
+@keyframes crownIn {
+  from { transform: translateY(-36px) scale(0.9); filter: blur(8px); }
+  to { transform: none; filter: none; }
+}
+@keyframes drift {
+  from { transform: scale(1.04) translate3d(-1.5%, 0, 0); }
+  to { transform: scale(1.12) translate3d(1.5%, -2%, 0); }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.025); }
+}

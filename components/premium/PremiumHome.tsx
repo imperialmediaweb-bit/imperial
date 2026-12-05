@@ -5,7 +5,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { PricingCards } from "@/components/PricingCards";
+import { FAQ } from "@/components/FAQ";
+import { Estimator } from "@/components/experience/Estimator";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -43,6 +46,29 @@ function useReducedMotion() {
     return () => m.removeEventListener("change", on);
   }, []);
   return r;
+}
+
+
+/** Scrie în --p cât a trecut elementul prin ecran (0 → 1), fără re-randări React. */
+function useScrollVar(ref: RefObject<HTMLElement | null>, reduced: boolean, exit = false) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      // exit: 0 cât timp secțiunea e sus, 1 când a ieșit complet din ecran
+      const raw = exit ? -r.top / r.height : (innerHeight - r.top) / (innerHeight + r.height);
+      const p = Math.min(1, Math.max(0, raw));
+      el.style.setProperty("--p", p.toFixed(4));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, [ref, reduced, exit]);
 }
 
 /** Apare o singură dată, când intră în ecran (din stare deja vizibilă dacă JS lipsește). */
@@ -85,6 +111,8 @@ const gradientBorder = (from: string, to: string): CSSProperties => ({
 function Hero() {
   const reduced = useReducedMotion();
   const crown = useRef<HTMLDivElement>(null);
+  const sec = useRef<HTMLElement>(null);
+  useScrollVar(sec, reduced, true);
 
   // coroana se înclină după mouse (calculator) sau după cum ții telefonul
   useEffect(() => {
@@ -110,15 +138,19 @@ function Hero() {
   }, [reduced]);
 
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-6 sm:pb-24">
-      <Image src="/nou/valuri.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70 mix-blend-screen" />
+    <section ref={sec} className="relative isolate overflow-hidden pb-16 pt-6 [--p:0] sm:pb-24">
+      <div aria-hidden className="absolute inset-0 -z-10 animate-[drift_22s_ease-in-out_infinite_alternate] motion-reduce:animate-none">
+        <Image src="/nou/valuri.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-70 mix-blend-screen" />
+      </div>
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#050507] to-transparent" />
 
       <div className="container-app flex flex-col items-center text-center">
+        <div style={{ transform: "translateY(calc(var(--p) * -140px)) scale(calc(1 - var(--p) * 0.18))", opacity: "calc(1 - var(--p) * 1.3)" }}>
+        <div className="animate-[crownIn_1.6s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none">
         <div ref={crown} className="relative w-[min(78vw,440px)] transition-transform duration-500 ease-out will-change-transform">
           <Image
-            src="/nou/coroana.webp"
-            alt="Coroana Imperial Media"
+            src="/nou/sigla-3d.webp"
+            alt="Sigla Imperial Media"
             width={1024}
             height={1024}
             priority
@@ -127,6 +159,8 @@ function Hero() {
           />
           {/* raza de lumină care trece peste coroană */}
           {!reduced && <span aria-hidden className="pointer-events-none absolute inset-0 animate-[sweep_5.5s_ease-in-out_infinite] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.22)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
+        </div>
+        </div>
         </div>
 
         <h1 className="-mt-6 font-serifd text-[clamp(2.6rem,7.4vw,5.6rem)] leading-[0.98] tracking-[-0.01em] text-white [text-wrap:balance] sm:-mt-10">
@@ -182,8 +216,11 @@ const STEPS = [
 ];
 
 function Process() {
+  const reduced = useReducedMotion();
+  const sec = useRef<HTMLElement>(null);
+  useScrollVar(sec, reduced);
   return (
-    <section className="relative py-20 sm:py-28">
+    <section ref={sec} className="relative py-20 [--p:0.5] sm:py-28">
       <div className="container-app grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <Reveal>
@@ -208,6 +245,8 @@ function Process() {
           </ol>
         </div>
         <Reveal delay={150}>
+          <div className="[perspective:1400px]">
+          <div style={{ transform: "rotateX(calc((0.5 - min(var(--p), 0.5)) * 50deg)) scale(calc(0.82 + min(var(--p), 0.5) * 0.36))" }} className="origin-bottom">
           <div className="relative animate-[float_9s_ease-in-out_infinite] motion-reduce:animate-none">
             <Image
               src="/nou/laptop.webp"
@@ -217,6 +256,8 @@ function Process() {
               sizes="(max-width: 1024px) 92vw, 640px"
               className="h-auto w-full mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_88%)]"
             />
+          </div>
+          </div>
           </div>
         </Reveal>
       </div>
@@ -252,9 +293,13 @@ function Services() {
                 href={s.href}
                 onPointerMove={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                  const x = e.clientX - r.left, y = e.clientY - r.top;
+                  e.currentTarget.style.setProperty("--mx", `${x}px`);
+                  e.currentTarget.style.setProperty("--my", `${y}px`);
+                  if (e.pointerType === "mouse" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+                    e.currentTarget.style.transform = `perspective(800px) rotateX(${((0.5 - y / r.height) * 10).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 12).toFixed(2)}deg) translateY(-4px)`;
                 }}
+                onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
                 className="group relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[22px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] transition duration-500 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
                 style={gradientBorder(s.c[0], s.c[1])}
               >
@@ -292,6 +337,16 @@ function Portfolio() {
   const n = PROJECTS.length;
   const go = (d: number) => setI((v) => (v + d + n) % n);
   const drag = useRef<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = !!e?.isIntersecting));
+    if (box.current) io.observe(box.current);
+    const t = setInterval(() => visible && !document.hidden && setI((v) => (v + 1) % n), 3800);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [paused, n]);
 
   return (
     <section id="portofoliu" className="relative scroll-mt-28 overflow-hidden py-20 sm:py-24">
@@ -302,6 +357,11 @@ function Portfolio() {
       </div>
 
       <div
+        ref={box}
+        onPointerEnter={() => setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
         role="region"
         aria-roledescription="carusel"
         aria-label="Proiecte Imperial Media"
@@ -317,14 +377,14 @@ function Portfolio() {
           drag.current = null;
           if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
         }}
-        className="relative mx-auto mt-12 h-[clamp(240px,42vw,460px)] max-w-[1400px] touch-pan-y select-none [perspective:1600px] focus-visible:outline-none"
+        className="relative mx-auto mt-12 h-[clamp(230px,52vw,500px)] max-w-[1600px] touch-pan-y select-none [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [perspective:1800px] focus-visible:outline-none"
       >
         {PROJECTS.map((p, k) => {
           let off = k - i;
           if (off > n / 2) off -= n;
           if (off < -n / 2) off += n;
           const a = Math.abs(off);
-          const hidden = a > 2;
+          const hidden = a > 1;
           return (
             <Link
               key={p.title}
@@ -337,17 +397,24 @@ function Portfolio() {
                   go(off);
                 }
               }}
-              className="absolute left-1/2 top-1/2 w-[clamp(250px,46vw,620px)] overflow-hidden rounded-[18px] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              className="absolute left-1/2 top-1/2 w-[min(86vw,760px)] overflow-hidden rounded-[16px] bg-[#0d0b12] transition-[transform,opacity,filter] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{
-                transform: `translate(-50%,-50%) translateX(${off * 58}%) translateZ(${-a * 220}px) rotateY(${off * -24}deg)`,
-                opacity: hidden ? 0 : a === 0 ? 1 : 0.55,
-                filter: a === 0 ? "none" : "brightness(0.55)",
+                transform: `translate(-50%,-50%) translateX(${off * 72}%) translateZ(${-a * 260}px) rotateY(${off * -20}deg) scale(${a ? 0.8 : 1})`,
+                opacity: hidden ? 0 : a === 0 ? 1 : 0.35,
+                filter: a === 0 ? "none" : "brightness(0.5) blur(1px)",
                 zIndex: 10 - a,
                 pointerEvents: hidden ? "none" : "auto",
-                boxShadow: a === 0 ? `0 0 0 1.5px ${GOLD}, 0 30px 90px -20px rgba(255,107,26,0.55)` : "0 0 0 1px rgba(232,185,106,0.35)",
+                boxShadow: a === 0 ? `0 0 0 1px ${GOLD}aa, 0 40px 100px -30px rgba(255,107,26,0.6)` : "none",
               }}
             >
-              <Image src={p.img} alt={`Site realizat: ${p.title}`} width={1200} height={750} sizes="(max-width: 640px) 46vw, 620px" className="aspect-[16/10] h-auto w-full object-cover object-top" draggable={false} />
+              {/* bara de browser */}
+              <span aria-hidden className="flex h-7 items-center gap-1.5 border-b border-white/10 bg-[#17141f] px-3">
+                <i className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+                <i className="h-2 w-2 rounded-full bg-[#febc2e]" />
+                <i className="h-2 w-2 rounded-full bg-[#28c840]" />
+                <span className="ml-3 truncate text-[11px] text-white/45">{p.title}</span>
+              </span>
+              <Image src={p.img} alt={`Site realizat: ${p.title}`} width={1200} height={750} sizes="(max-width: 640px) 86vw, 760px" className="aspect-[16/9] h-auto w-full object-cover object-top" draggable={false} />
             </Link>
           );
         })}
@@ -500,7 +567,7 @@ function FinalCTA() {
 
   return (
     <section className="relative isolate overflow-hidden pb-24 pt-40 sm:pt-56">
-      <Image src="/nou/arc.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-top opacity-90" />
+      <Image src="/nou/arc.webp" alt="" fill sizes="100vw" className="-z-10 animate-[glow_6s_ease-in-out_infinite] object-cover object-top opacity-90 motion-reduce:animate-none" />
       <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#050507] to-transparent" />
       <div className="container-app max-w-3xl text-center">
         <Reveal>
@@ -557,7 +624,23 @@ export function PremiumHome() {
       <Services />
       <Portfolio />
       <Stats />
+      <div className="[&_section]:bg-transparent">
+        <PricingCards />
+      </div>
+      <section className="py-20">
+        <div className="container-app">
+          <Reveal>
+            <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Cât ar costa site-ul tău?</h2>
+          </Reveal>
+          <div className="mt-10">
+            <Estimator compact variant="home" />
+          </div>
+        </div>
+      </section>
       <WhyUs />
+      <div className="[&_section]:bg-transparent">
+        <FAQ />
+      </div>
       <FinalCTA />
     </div>
   );
