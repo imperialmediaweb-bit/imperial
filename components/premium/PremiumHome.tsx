@@ -364,7 +364,7 @@ function Services() {
                     e.currentTarget.style.transform = `perspective(1000px) rotateX(${((0.5 - y / r.height) * 7).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 9).toFixed(2)}deg) translateY(-4px)`;
                 }}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-                className="group relative flex h-full min-h-[280px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                className="group relative flex h-full overflow-hidden rounded-[26px] sm:min-h-[280px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
                 style={{ background: `linear-gradient(140deg, ${s.c[0]}cc, rgba(255,255,255,0.08) 45%, ${s.c[1]}cc)` }}
               >
                 <span className="relative flex w-full flex-col overflow-hidden rounded-[25px] bg-[linear-gradient(160deg,#1a1422,#0c0a11_55%,#08070c)] p-7 sm:p-8">
@@ -375,8 +375,8 @@ function Services() {
 
                   <span
                     aria-hidden
-                    className={`pointer-events-none absolute transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-4deg] group-hover:scale-[1.04] ${
-                      s.big ? "right-6 top-1/2 w-[min(38%,260px)] -translate-y-1/2" : "right-6 top-6 w-[34%] max-w-[150px]"
+                    className={`pointer-events-none relative mb-3 block w-[120px] transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[-4deg] group-hover:scale-[1.04] sm:absolute sm:mb-0 ${
+                      s.big ? "sm:right-6 sm:top-1/2 sm:w-[min(38%,260px)] sm:-translate-y-1/2" : "sm:right-6 sm:top-6 sm:w-[34%] sm:max-w-[150px]"
                     }`}
                   >
                     <Image
@@ -390,7 +390,7 @@ function Services() {
                     />
                   </span>
 
-                  <span className={`relative flex h-full flex-col ${s.big ? "max-w-[56%]" : "pt-36"}`}>
+                  <span className={`relative flex h-full flex-col ${s.big ? "sm:max-w-[56%]" : "sm:pt-36"}`}>
                     <span className="w-fit rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-medium text-white/90 backdrop-blur">
                       {s.price}
                     </span>
