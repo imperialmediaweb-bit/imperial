@@ -1,0 +1,177 @@
+[data-imperial-assemble] {
+  color: inherit;
+}
+[data-assemble-stage] {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 4rem);
+}
+[data-assemble-copy] {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 60%;
+}
+[data-assemble-step] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+[data-assemble-step][data-active] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+[data-assemble-eyebrow] {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--assemble-accent);
+}
+[data-assemble-title] {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display, serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1;
+}
+[data-assemble-text] {
+  margin: 1rem 0 0;
+  max-width: 34ch;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+[data-assemble-nav] {
+  grid-area: 2 / 1;
+  margin-top: 2.5rem;
+}
+[data-assemble-track] {
+  height: 2px;
+  background: currentColor;
+  opacity: 0.9;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(127 127 127 / 0.25);
+}
+[data-assemble-bar] {
+  height: 100%;
+  background: var(--assemble-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+[data-assemble-nav] ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-assemble-nav] button {
+  appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.5;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+[data-assemble-nav] button:hover,
+[data-assemble-nav] button[data-active] {
+  opacity: 1;
+}
+[data-assemble-nav] button:focus-visible {
+  outline: 2px solid var(--assemble-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[data-assemble-index] {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.68rem;
+  color: var(--assemble-accent);
+}
+[data-assemble-viewport] {
+  perspective: 1600px;
+  perspective-origin: 50% 30%;
+}
+[data-assemble-frame] {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 40px 120px -40px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(0 0 0 / 0.2);
+  transform-style: preserve-3d;
+  transform-origin: 50% 60%;
+  will-change: transform;
+  /* Pieces can size their type with cqw so the product UI scales with the frame. */
+  container-type: inline-size;
+}
+[data-assemble-piece] {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+[data-imperial-assemble][data-reduced] [data-assemble-piece] {
+  transition: opacity 0.4s;
+}
+@media (max-width: 900px) {
+  [data-assemble-stage] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    padding-top: clamp(4.5rem, 12vh, 6rem);
+    gap: 1.5rem;
+  }
+  [data-assemble-copy] {
+    min-height: 0;
+  }
+  [data-assemble-title] {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+  [data-assemble-text] {
+    font-size: 0.9rem;
+  }
+  [data-assemble-nav] {
+    margin-top: 1rem;
+  }
+  [data-assemble-nav] ol {
+    display: none;
+  }
+}
+
+/* Imperial: fontul site-ului și fereastra mai mare pe telefon */
+[data-assemble-title] {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 900px) {
+  [data-assemble-stage] {
+    grid-template-rows: auto auto;
+    align-content: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  [data-assemble-frame] {
+    aspect-ratio: 1 / 1 !important;
+  }
+}

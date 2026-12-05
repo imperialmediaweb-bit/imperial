@@ -66,10 +66,10 @@ export function HeroCrystal() {
       <div className="container-app relative z-10 flex h-full flex-col items-center justify-center lg:items-start">
         {/* LOGO-ul ca vedetă: sigla + wordmark ca în identitate, slogan mic */}
         <LineReveal className="flex flex-col items-center lg:items-start">
-          <span data-line className="text-chrome mt-6 block font-brand text-[clamp(1.7rem,3.4vw,3rem)] tracking-[0.14em]">
+          <span data-line className="mt-6 block font-brand text-[clamp(2.4rem,9vw,3.4rem)] tracking-[0.14em] text-white drop-shadow-[0_0_24px_rgba(255,46,154,0.35)] lg:text-[clamp(1.7rem,3.4vw,3rem)]">
             IMPERIAL
           </span>
-          <span data-line className="mt-2 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.55em] text-white/60">
+          <span data-line className="mt-2 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.55em] text-white/80">
             <span className="h-px w-10 bg-gradient-to-r from-transparent via-brand-orange to-brand-magenta" />
             MEDIA
             <span className="h-px w-10 bg-gradient-to-r from-brand-magenta via-brand-purple to-transparent" />

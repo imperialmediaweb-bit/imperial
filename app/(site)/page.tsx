@@ -1,6 +1,7 @@
 import { HomeSwitch } from "@/components/experience/HomeSwitch";
 import { Estimator } from "@/components/experience/Estimator";
 import { HeroCrystal } from "@/components/HeroCrystal";
+import { BuildScroll } from "@/components/home/BuildScroll";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -15,6 +16,7 @@ export default function HomePage() {
         fallback={
           <>
             <HeroCrystal />
+            <BuildScroll />
             <Services />
             <Projects />
             <HowItWorks />
