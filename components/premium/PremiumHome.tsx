@@ -1,0 +1,565 @@
+"use client";
+
+// Prima pagină premium (după macheta aprobată de Ionuț): coroana de sticlă, construcția
+// site-ului, servicii, portofoliu pe carusel 3D, cifre, de ce noi, finalul cu arcul de lumină.
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Gem,
+  Infinity as InfinityIcon,
+  Layers,
+  Laptop,
+  Mail,
+  Phone,
+  Rocket,
+  ShieldCheck,
+  ShoppingCart,
+  TrendingUp,
+  User,
+  Zap,
+} from "lucide-react";
+
+const ORANGE = "#FF6B1A";
+const PINK = "#FF2E9A";
+const VIOLET = "#8B2FF7";
+const GOLD = "#E8B96A";
+
+/* ───────────────── utilitare ───────────────── */
+
+function useReducedMotion() {
+  const [r, setR] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const on = () => setR(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return r;
+}
+
+/** Apare o singură dată, când intră în ecran (din stare deja vizibilă dacă JS lipsește). */
+function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io: IntersectionObserver = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={`transition-[opacity,transform,filter] duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${shown ? "translate-y-0 opacity-100 blur-0" : "translate-y-6 opacity-0 blur-[6px] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-0"} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const gradientBorder = (from: string, to: string): CSSProperties => ({
+  background: `linear-gradient(#0b0910, #0b0910) padding-box, linear-gradient(140deg, ${from}, ${to}) border-box`,
+  border: "1px solid transparent",
+});
+
+/* ───────────────── 1. Hero ───────────────── */
+
+function Hero() {
+  const reduced = useReducedMotion();
+  const crown = useRef<HTMLDivElement>(null);
+
+  // coroana se înclină după mouse (calculator) sau după cum ții telefonul
+  useEffect(() => {
+    if (reduced) return;
+    const el = crown.current;
+    if (!el) return;
+    let raf = 0;
+    const set = (x: number, y: number) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg)`;
+      });
+    };
+    const onMove = (e: PointerEvent) => set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
+    const onTilt = (e: DeviceOrientationEvent) => set(Math.max(-1, Math.min(1, (e.gamma ?? 0) / 30)) * 0.5, Math.max(-1, Math.min(1, ((e.beta ?? 45) - 45) / 30)) * 0.5);
+    addEventListener("pointermove", onMove);
+    addEventListener("deviceorientation", onTilt);
+    return () => {
+      removeEventListener("pointermove", onMove);
+      removeEventListener("deviceorientation", onTilt);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
+
+  return (
+    <section className="relative isolate overflow-hidden pb-16 pt-6 sm:pb-24">
+      <Image src="/nou/valuri.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-70 mix-blend-screen" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#050507] to-transparent" />
+
+      <div className="container-app flex flex-col items-center text-center">
+        <div ref={crown} className="relative w-[min(78vw,440px)] transition-transform duration-500 ease-out will-change-transform">
+          <Image
+            src="/nou/coroana.webp"
+            alt="Coroana Imperial Media"
+            width={1024}
+            height={1024}
+            priority
+            sizes="(max-width: 640px) 78vw, 440px"
+            className="h-auto w-full mix-blend-screen [mask-image:radial-gradient(closest-side,#000_72%,transparent)]"
+          />
+          {/* raza de lumină care trece peste coroană */}
+          {!reduced && <span aria-hidden className="pointer-events-none absolute inset-0 animate-[sweep_5.5s_ease-in-out_infinite] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.22)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
+        </div>
+
+        <h1 className="-mt-6 font-serifd text-[clamp(2.6rem,7.4vw,5.6rem)] leading-[0.98] tracking-[-0.01em] text-white [text-wrap:balance] sm:-mt-10">
+          Tu ai ideea.
+          <br />
+          <span className="bg-gradient-to-r from-[#FF6B1A] via-[#FF2E9A] to-[#8B2FF7] bg-clip-text italic text-transparent">Noi o aducem la viață.</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/75 sm:text-[18px]">
+          Site-uri și magazine online scrise de la zero, cu AI integrat.
+        </p>
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+          <Link
+            href="/brief"
+            className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] px-7 font-semibold text-white shadow-[0_12px_40px_-8px_rgba(255,46,154,0.55)] transition hover:shadow-[0_16px_50px_-6px_rgba(255,46,154,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+          >
+            Primește estimare gratuită <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href="#portofoliu"
+            className="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-white/25 px-7 font-medium text-white/90 transition hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Vezi proiectele <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+        <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-3 text-[13px] text-white/70 sm:flex sm:gap-10">
+          {[
+            [Zap, "Design unic"],
+            [Layers, "Performanță maximă"],
+            [Cpu, "AI integrat"],
+            [ShieldCheck, "Lansare rapidă"],
+          ].map(([Icon, t]) => {
+            const I = Icon as typeof Zap;
+            return (
+              <li key={t as string} className="flex items-center gap-2">
+                <I className="h-4 w-4 text-[#FF8A3D]" strokeWidth={1.6} /> {t as string}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────── 2. Cum se construiește ───────────────── */
+
+const STEPS = [
+  ["Discutăm ideea ta", "Înțelegem obiectivele și nevoile afacerii tale."],
+  ["Conturăm structura", "Planificăm designul și drumul vizitatorului prin site."],
+  ["Construim și integrăm", "Scriem site-ul de la zero, cu funcțiile de care ai nevoie."],
+  ["Testăm și optimizăm", "Verificăm viteza, securitatea și afișarea pe telefon."],
+  ["Lansăm și te susținem", "Site-ul tău merge live, iar noi rămânem alături de tine."],
+];
+
+function Process() {
+  return (
+    <section className="relative py-20 sm:py-28">
+      <div className="container-app grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <Reveal>
+            <h2 className="font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white [text-wrap:balance]">Uite cum se construiește site-ul tău.</h2>
+          </Reveal>
+          <ol className="relative mt-10 space-y-6 pl-8">
+            <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-[#FF6B1A] via-[#FF2E9A] to-[#8B2FF7]" />
+            {STEPS.map(([t, d], i) => (
+              <Reveal key={t} delay={i * 90}>
+                <li className="relative">
+                  <span aria-hidden className="absolute -left-8 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-[#050507] bg-[#FF2E9A] shadow-[0_0_14px_rgba(255,46,154,0.8)]" />
+                  <p className="flex items-baseline gap-3">
+                    <span className="font-serifd text-2xl tabular-nums" style={{ color: [ORANGE, "#FF4D6D", PINK, "#C13CF2", VIOLET][i] }}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[17px] font-semibold text-white">{t}</span>
+                  </p>
+                  <p className="ml-[2.6rem] mt-1 max-w-[46ch] text-[15px] leading-relaxed text-white/65">{d}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+        <Reveal delay={150}>
+          <div className="relative animate-[float_9s_ease-in-out_infinite] motion-reduce:animate-none">
+            <Image
+              src="/nou/laptop.webp"
+              alt="Un site care se construiește: meniu, poze, asistent AI și text se așază pe ecranul unui laptop"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 1024px) 92vw, 640px"
+              className="h-auto w-full mix-blend-screen [mask-image:radial-gradient(ellipse_at_center,#000_62%,transparent_88%)]"
+            />
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────── 3. Servicii ───────────────── */
+
+const SERVICES = [
+  { icon: Laptop, title: "Site-uri noi", text: "Site-uri moderne, rapide și optimizate pentru rezultate.", href: "/creare-site-web", c: [ORANGE, PINK] },
+  { icon: ShoppingCart, title: "Magazine online", text: "Magazine care vând și cresc afacerea ta.", href: "/creare-magazin-online", c: [PINK, PINK] },
+  { icon: Layers, title: "Redesign și mutare pe platformă rapidă", text: "Un site nou, mai rapid și mai eficient, fără bătăi de cap.", href: "/servicii", c: [PINK, VIOLET] },
+  { icon: Cpu, title: "AI și automatizări", text: "Asistent AI, formulare inteligente și procese automate care îți economisesc timp.", href: "/servicii", c: [VIOLET, VIOLET] },
+] as const;
+
+function Services() {
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-app">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <h2 className="max-w-2xl font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white [text-wrap:balance]">
+              Tot ce ai nevoie pentru prezența ta online.
+            </h2>
+            <p className="max-w-sm text-[15px] leading-relaxed text-white/65">De la idee și design până la lansare și promovare, ca afacerea ta să crească online.</p>
+          </div>
+        </Reveal>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s, i) => (
+            <Reveal key={s.title} delay={i * 80}>
+              <Link
+                href={s.href}
+                onPointerMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                }}
+                className="group relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[22px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] transition duration-500 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                style={gradientBorder(s.c[0], s.c[1])}
+              >
+                <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(260px circle at var(--mx) var(--my), ${s.c[0]}33, transparent 70%)` }} />
+                <s.icon className="h-9 w-9" strokeWidth={1.4} style={{ color: s.c[0] }} />
+                <h3 className="mt-8 text-[19px] font-semibold leading-snug text-white">{s.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/65">{s.text}</p>
+                <span className="mt-auto grid h-9 w-9 place-items-center self-end rounded-full border border-white/25 text-white/80 transition group-hover:border-white/70 group-hover:text-white">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────── 4. Portofoliu: carusel 3D ───────────────── */
+
+const PROJECTS = [
+  { title: "Clinica Sf. Gheorghe", img: "/proiecte/clinica-sf-gheorghe/cover.jpg", href: "/proiecte/site-clinica-sfantul-gheorghe-botosani" },
+  { title: "Asociația Teona Ariana", img: "/proiecte/teona-ariana/cover.jpg", href: "/proiecte/site-asociatia-teona-ariana-suceava" },
+  { title: "Parohia Sf. Teodora", img: "/proiecte/parohia-sf-teodora/cover.jpg", href: "/proiecte" },
+  { title: "valeriuiftime.ro", img: "/proiecte/valeriu-iftime/cover.jpg", href: "/proiecte/site-prezentare-valeriuiftime-ro" },
+  { title: "Botoșani Expres", img: "/proiecte/botosani-expres/cover.jpg", href: "/proiecte" },
+  { title: "Nexit Marketplace", img: "/proiecte/nexit-marketplace/cover.jpg", href: "/proiecte" },
+  { title: "Invofyx", img: "/proiecte/invofyx-facturare/cover.jpg", href: "/proiecte" },
+  { title: "Cardova", img: "/proiecte/cardova-carti-vizita/cover.jpg", href: "/proiecte" },
+];
+
+function Portfolio() {
+  const [i, setI] = useState(0);
+  const n = PROJECTS.length;
+  const go = (d: number) => setI((v) => (v + d + n) % n);
+  const drag = useRef<number | null>(null);
+
+  return (
+    <section id="portofoliu" className="relative scroll-mt-28 overflow-hidden py-20 sm:py-24">
+      <div className="container-app">
+        <Reveal>
+          <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Proiecte reale. Rezultate reale.</h2>
+        </Reveal>
+      </div>
+
+      <div
+        role="region"
+        aria-roledescription="carusel"
+        aria-label="Proiecte Imperial Media"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1);
+          if (e.key === "ArrowLeft") go(-1);
+        }}
+        onPointerDown={(e) => (drag.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (drag.current === null) return;
+          const dx = e.clientX - drag.current;
+          drag.current = null;
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+        }}
+        className="relative mx-auto mt-12 h-[clamp(240px,42vw,460px)] max-w-[1400px] touch-pan-y select-none [perspective:1600px] focus-visible:outline-none"
+      >
+        {PROJECTS.map((p, k) => {
+          let off = k - i;
+          if (off > n / 2) off -= n;
+          if (off < -n / 2) off += n;
+          const a = Math.abs(off);
+          const hidden = a > 2;
+          return (
+            <Link
+              key={p.title}
+              href={p.href}
+              tabIndex={off === 0 ? 0 : -1}
+              aria-hidden={off !== 0}
+              onClick={(e) => {
+                if (off !== 0) {
+                  e.preventDefault();
+                  go(off);
+                }
+              }}
+              className="absolute left-1/2 top-1/2 w-[clamp(250px,46vw,620px)] overflow-hidden rounded-[18px] transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                transform: `translate(-50%,-50%) translateX(${off * 58}%) translateZ(${-a * 220}px) rotateY(${off * -24}deg)`,
+                opacity: hidden ? 0 : a === 0 ? 1 : 0.55,
+                filter: a === 0 ? "none" : "brightness(0.55)",
+                zIndex: 10 - a,
+                pointerEvents: hidden ? "none" : "auto",
+                boxShadow: a === 0 ? `0 0 0 1.5px ${GOLD}, 0 30px 90px -20px rgba(255,107,26,0.55)` : "0 0 0 1px rgba(232,185,106,0.35)",
+              }}
+            >
+              <Image src={p.img} alt={`Site realizat: ${p.title}`} width={1200} height={750} sizes="(max-width: 640px) 46vw, 620px" className="aspect-[16/10] h-auto w-full object-cover object-top" draggable={false} />
+            </Link>
+          );
+        })}
+        {/* lumina caldă de sub carusel */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-[8%] bottom-[-6%] h-16 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,138,61,0.45),transparent)] blur-md" />
+      </div>
+
+      <div className="mt-10 flex items-center justify-center gap-5">
+        <button type="button" onClick={() => go(-1)} aria-label="Proiectul anterior" className="grid h-11 w-11 place-items-center rounded-full border border-[#E8B96A]/50 text-[#E8B96A] transition hover:bg-[#E8B96A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8B96A]">
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <p className="min-w-[14ch] text-center text-[15px] text-white/85" aria-live="polite">
+          {PROJECTS[i]!.title}
+        </p>
+        <button type="button" onClick={() => go(1)} aria-label="Proiectul următor" className="grid h-11 w-11 place-items-center rounded-full border border-[#E8B96A]/50 text-[#E8B96A] transition hover:bg-[#E8B96A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8B96A]">
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+      <p className="mt-4 text-center">
+        <Link href="/proiecte" className="text-[14px] text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white">
+          Toate proiectele
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/* ───────────────── 5. Cifre ───────────────── */
+
+function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [v, setV] = useState(to);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / 1600);
+        setV(Math.round(to * (1 - Math.pow(1 - k, 4))));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      setV(0);
+      raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
+    return () => (io.disconnect(), cancelAnimationFrame(raf));
+  }, [to]);
+  return (
+    <span ref={ref} className="tabular-nums">
+      {v}
+      {suffix}
+    </span>
+  );
+}
+
+function Stats() {
+  const items = [
+    { n: 384, s: "+", l: "proiecte finalizate" },
+    { n: 200, s: "+", l: "clienți" },
+    { n: 50, s: "", l: "de ziare în rețea" },
+  ];
+  return (
+    <section className="py-14">
+      <div className="container-app grid grid-cols-3 divide-x divide-white/15 text-center">
+        {items.map((it) => (
+          <div key={it.l} className="px-2">
+            <p className="font-serifd text-[clamp(2.4rem,6vw,4.4rem)] leading-none" style={{ color: GOLD }}>
+              <Count to={it.n} suffix={it.s} />
+            </p>
+            <p className="mt-2 text-[13px] text-white/70 sm:text-[15px]">{it.l}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────── 6. De ce noi ───────────────── */
+
+function WhyUs() {
+  const items = [
+    { i: Gem, t: "Design premium, 100% personalizat", d: "Un site care te diferențiază cu adevărat, scris de la zero." },
+    { i: Rocket, t: "Tehnologie modernă și AI integrat", d: "Aceeași tehnologie ca marile platforme, plus automatizări care îți economisesc timp." },
+    { i: TrendingUp, t: "Performanță și rezultate", d: "Viteză, securitate și site pregătit să fie găsit pe Google." },
+    { i: InfinityIcon, t: "Suport pe termen lung", d: "Găzduire la noi și administrare lunară. Rămânem alături de tine după lansare." },
+  ];
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-app grid gap-12 lg:grid-cols-2 lg:items-center">
+        <Reveal>
+          <h2 className="font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.04] text-white [text-wrap:balance]">
+            Mai mult decât un site. Un partener pentru creșterea ta.
+          </h2>
+        </Reveal>
+        <ul className="space-y-6">
+          {items.map((it, k) => (
+            <Reveal key={it.t} delay={k * 80}>
+              <li className="flex gap-4">
+                <it.i className="mt-0.5 h-6 w-6 shrink-0 text-[#FF8A3D]" strokeWidth={1.5} />
+                <div>
+                  <p className="text-[16px] font-semibold text-white">{it.t}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-white/65">{it.d}</p>
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────────── 7. Finalul cu formular ───────────────── */
+
+function FinalCTA() {
+  const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [err, setErr] = useState("");
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    setState("sending");
+    setErr("");
+    try {
+      const r = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(f.get("name") ?? ""),
+          email: String(f.get("email") ?? ""),
+          phone: String(f.get("phone") ?? ""),
+          selectedPackage: "personalizat",
+          message: "Cerere din prima pagină: „Hai să-ți construim site-ul”.",
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error ?? "Nu am putut trimite. Încearcă din nou.");
+      setState("ok");
+    } catch (x) {
+      setErr(x instanceof Error ? x.message : "Nu am putut trimite. Încearcă din nou.");
+      setState("error");
+    }
+  }
+
+  const field = "min-h-[52px] w-full rounded-full border border-white/20 bg-black/40 pl-11 pr-4 text-[16px] text-white placeholder:text-white/50 outline-none transition focus:border-[#FF2E9A] focus:ring-2 focus:ring-[#FF2E9A]/30";
+
+  return (
+    <section className="relative isolate overflow-hidden pb-24 pt-40 sm:pt-56">
+      <Image src="/nou/arc.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-top opacity-90" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#050507] to-transparent" />
+      <div className="container-app max-w-3xl text-center">
+        <Reveal>
+          <h2 className="font-serifd text-[clamp(2.4rem,5.4vw,4.4rem)] leading-[1.02] text-white">Hai să-ți construim site-ul.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-[17px]">
+            Spune-ne pe scurt cine ești și te sunăm cu o estimare personalizată, rapid și fără obligații.
+          </p>
+        </Reveal>
+        {state === "ok" ? (
+          <p role="status" className="mx-auto mt-10 max-w-md rounded-2xl border border-white/15 bg-black/50 px-6 py-5 text-[16px] text-white">
+            Mulțumim! Am primit cererea și te contactăm în cel mai scurt timp.
+          </p>
+        ) : (
+          <form onSubmit={submit} className="mx-auto mt-10 grid max-w-2xl gap-3 sm:grid-cols-2">
+            <label className="relative">
+              <span className="sr-only">Numele tău</span>
+              <User aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+              <input name="name" required minLength={2} autoComplete="name" placeholder="Numele tău" className={field} />
+            </label>
+            <label className="relative">
+              <span className="sr-only">Telefon</span>
+              <Phone aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+              <input name="phone" type="tel" autoComplete="tel" placeholder="Numărul de telefon" className={field} />
+            </label>
+            <label className="relative">
+              <span className="sr-only">Email</span>
+              <Mail aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/55" />
+              <input name="email" type="email" required autoComplete="email" placeholder="Emailul tău" className={field} />
+            </label>
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] px-7 font-semibold text-white shadow-[0_12px_40px_-8px_rgba(255,46,154,0.55)] transition hover:shadow-[0_16px_50px_-6px_rgba(255,46,154,0.75)] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+            >
+              {state === "sending" ? "Se trimite…" : "Trimite"} <ArrowUpRight className="h-4 w-4" />
+            </button>
+            {state === "error" && (
+              <p role="alert" className="text-[14px] text-[#ffb4c8] sm:col-span-2">
+                {err}
+              </p>
+            )}
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function PremiumHome() {
+  return (
+    <div className="overflow-x-clip bg-[#050507] text-white selection:bg-[#FF2E9A]/40 selection:text-white">
+      <Hero />
+      <Process />
+      <Services />
+      <Portfolio />
+      <Stats />
+      <WhyUs />
+      <FinalCTA />
+    </div>
+  );
+}
+

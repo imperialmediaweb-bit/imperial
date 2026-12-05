@@ -699,3 +699,13 @@ html {
 .expo-card:hover .expo-scroll-img,
 .expo-card:focus-visible .expo-scroll-img { transform: translate3d(0, calc(-100% + 100cqh), 0); }
 .expo-frame { container-type: size; }
+
+/* Pagina premium (/nou): raza de lumină peste coroană și plutirea laptopului */
+@keyframes sweep {
+  0%, 15% { background-position: 150% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
