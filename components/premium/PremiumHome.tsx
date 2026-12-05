@@ -248,7 +248,7 @@ function Process() {
   const sec = useRef<HTMLElement>(null);
   useScrollVar(sec, reduced);
   return (
-    <section ref={sec} className="relative py-20 [--p:0.5] sm:py-28">
+    <section ref={sec} className="relative py-14 [--p:0.5] sm:py-20">
       <div className="container-app grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <Reveal>
@@ -340,7 +340,7 @@ const SERVICES = [
 
 function Services() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-16">
       <div className="container-app">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
@@ -364,7 +364,7 @@ function Services() {
                     e.currentTarget.style.transform = `perspective(1000px) rotateX(${((0.5 - y / r.height) * 7).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 9).toFixed(2)}deg) translateY(-4px)`;
                 }}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-                className="group relative flex h-full min-h-[320px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                className="group relative flex h-full min-h-[280px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
                 style={{ background: `linear-gradient(140deg, ${s.c[0]}cc, rgba(255,255,255,0.08) 45%, ${s.c[1]}cc)` }}
               >
                 <span className="relative flex w-full flex-col overflow-hidden rounded-[25px] bg-[linear-gradient(160deg,#1a1422,#0c0a11_55%,#08070c)] p-7 sm:p-8">
@@ -404,6 +404,15 @@ function Services() {
                         </span>
                       ))}
                     </span>
+                    {s.big ? (
+                      <span className="mt-5 flex flex-wrap gap-2">
+                        {(s.title === "Site-uri noi" ? ["Next.js", "SEO", "Google Analytics", "WhatsApp", "Email pe domeniu"] : ["ChatGPT", "Gemini", "Programări", "Comenzi", "24/7"]).map((t) => (
+                          <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[12px] text-white/70">
+                            {t}
+                          </span>
+                        ))}
+                      </span>
+                    ) : null}
                     <span className="mt-auto flex items-center gap-2 pt-6 text-[14px] font-medium text-white/85 transition group-hover:text-white">
                       Află mai mult <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </span>
@@ -448,7 +457,7 @@ function Portfolio() {
   }, [paused, n]);
 
   return (
-    <section id="portofoliu" className="relative scroll-mt-28 overflow-hidden py-20 sm:py-24">
+    <section id="portofoliu" className="relative scroll-mt-28 overflow-hidden py-14 sm:py-20">
       <div className="container-app">
         <Reveal>
           <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Proiecte reale. Rezultate reale.</h2>
@@ -603,7 +612,7 @@ function Packages() {
   const lei = (n: number) => n.toLocaleString("ro-RO");
 
   return (
-    <section className="relative py-20 sm:py-28">
+    <section className="relative py-14 sm:py-20">
       <div className="container-app">
         <Reveal>
           <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Alege pachetul potrivit.</h2>
@@ -736,7 +745,7 @@ function Stats() {
     { n: 50, s: "", l: "de ziare în rețea" },
   ];
   return (
-    <section className="py-14">
+    <section className="py-10">
       <div className="container-app grid grid-cols-3 divide-x divide-white/15 text-center">
         {items.map((it) => (
           <div key={it.l} className="px-2">
@@ -761,21 +770,27 @@ function WhyUs() {
     { i: InfinityIcon, t: "Suport pe termen lung", d: "Găzduire la noi și administrare lunară. Rămânem alături de tine după lansare." },
   ];
   return (
-    <section className="py-20 sm:py-24">
-      <div className="container-app grid gap-12 lg:grid-cols-2 lg:items-center">
+    <section className="py-14 sm:py-20">
+      <div className="container-app grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Reveal>
           <h2 className="font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.04] text-white [text-wrap:balance]">
             Mai mult decât un site. Un partener pentru creșterea ta.
           </h2>
         </Reveal>
-        <ul className="space-y-6">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {items.map((it, k) => (
-            <Reveal key={it.t} delay={k * 80}>
-              <li className="flex gap-4">
-                <it.i className="mt-0.5 h-6 w-6 shrink-0 text-[#FF8A3D]" strokeWidth={1.5} />
-                <div>
-                  <p className="text-[16px] font-semibold text-white">{it.t}</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-white/65">{it.d}</p>
+            <Reveal key={it.t} delay={k * 80} className="h-full">
+              <li
+                className="group relative h-full overflow-hidden rounded-[22px] p-px transition duration-500 hover:-translate-y-1"
+                style={{ background: `linear-gradient(140deg, ${[ORANGE, PINK, "#C13CF2", VIOLET][k]}aa, rgba(255,255,255,0.06) 50%, transparent)` }}
+              >
+                <div className="relative h-full rounded-[21px] bg-[linear-gradient(160deg,#1a1422,#0c0a11_60%)] p-6">
+                  <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-50 transition duration-500 group-hover:opacity-90" style={{ background: `radial-gradient(closest-side, ${[ORANGE, PINK, "#C13CF2", VIOLET][k]}66, transparent)` }} />
+                  <span className="relative grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.05]" style={{ boxShadow: `0 0 24px -4px ${[ORANGE, PINK, "#C13CF2", VIOLET][k]}99` }}>
+                    <it.i className="h-5 w-5" strokeWidth={1.6} style={{ color: [ORANGE, PINK, "#C13CF2", VIOLET][k] }} />
+                  </span>
+                  <p className="relative mt-5 text-[16px] font-semibold leading-snug text-white">{it.t}</p>
+                  <p className="relative mt-2 text-[14px] leading-relaxed text-white/65">{it.d}</p>
                 </div>
               </li>
             </Reveal>
@@ -880,7 +895,7 @@ export function PremiumHome() {
       <Portfolio />
       <Stats />
       <Packages />
-      <section className="py-20">
+      <section className="py-14">
         <div className="container-app">
           <Reveal>
             <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Cât ar costa site-ul tău?</h2>
@@ -891,7 +906,11 @@ export function PremiumHome() {
         </div>
       </section>
       <WhyUs />
-      <div className="[&_section]:bg-transparent">
+      {/* întrebările frecvente: titlu în stilul paginii, restul din componenta existentă */}
+      <div className="[&_.chip]:hidden [&_.section-title]:hidden [&_section]:bg-transparent [&_section]:!pt-0 [&_section]:!pb-14">
+        <Reveal>
+          <h2 className="pt-14 text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Întrebări frecvente.</h2>
+        </Reveal>
         <FAQ />
       </div>
       <FinalCTA />
