@@ -18,12 +18,10 @@ import {
   Gem,
   Infinity as InfinityIcon,
   Layers,
-  Laptop,
   Mail,
   Phone,
   Rocket,
   ShieldCheck,
-  ShoppingCart,
   TrendingUp,
   User,
   Zap,
@@ -298,10 +296,46 @@ function Process() {
 /* ───────────────── 3. Servicii ───────────────── */
 
 const SERVICES = [
-  { icon: Laptop, title: "Site-uri noi", text: "Site-uri moderne, rapide și optimizate pentru rezultate.", href: "/creare-site-web", c: [ORANGE, PINK] },
-  { icon: ShoppingCart, title: "Magazine online", text: "Magazine care vând și cresc afacerea ta.", href: "/creare-magazin-online", c: [PINK, PINK] },
-  { icon: Layers, title: "Redesign și mutare pe platformă rapidă", text: "Un site nou, mai rapid și mai eficient, fără bătăi de cap.", href: "/servicii", c: [PINK, VIOLET] },
-  { icon: Cpu, title: "AI și automatizări", text: "Asistent AI, formulare inteligente și procese automate care îți economisesc timp.", href: "/servicii", c: [VIOLET, VIOLET] },
+  {
+    img: "/nou/icon/laptop.webp",
+    title: "Site-uri noi",
+    text: "Site-uri moderne, scrise de la zero pentru firma ta.",
+    points: ["Design unic, nu șablon", "Rapid pe telefon, gata pentru Google", "Găzduire inclusă în administrare"],
+    price: "de la 1.500 lei",
+    href: "/creare-site-web",
+    c: [ORANGE, PINK],
+    big: true,
+  },
+  {
+    img: "/nou/icon/cart.webp",
+    title: "Magazine online",
+    text: "Magazine care vând și cresc afacerea ta.",
+    points: ["Coș, comenzi, plată ramburs", "Card și AWB automat, la cerere"],
+    price: "de la 4.000 lei",
+    href: "/creare-magazin-online",
+    c: [PINK, PINK],
+    big: false,
+  },
+  {
+    img: "/nou/icon/layers.webp",
+    title: "Redesign și mutare pe platformă rapidă",
+    text: "Site-ul vechi, refăcut și mutat pe tehnologia noastră.",
+    points: ["Mutăm tot conținutul", "Păstrăm pozițiile din Google"],
+    price: "de la 1.500 lei",
+    href: "/servicii",
+    c: [PINK, VIOLET],
+    big: false,
+  },
+  {
+    img: "/nou/icon/ai.webp",
+    title: "AI și automatizări",
+    text: "Asistent AI care răspunde clienților, programări și comenzi automate.",
+    points: ["Răspunde 24/7, și noaptea", "Optimizare ca să fii recomandat de ChatGPT"],
+    price: "prețul în ofertă",
+    href: "/servicii",
+    c: [VIOLET, VIOLET],
+    big: true,
+  },
 ] as const;
 
 function Services() {
@@ -316,9 +350,9 @@ function Services() {
             <p className="max-w-sm text-[15px] leading-relaxed text-white/65">De la idee și design până la lansare și promovare, ca afacerea ta să crească online.</p>
           </div>
         </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 80}>
+            <Reveal key={s.title} delay={i * 90} className={`h-full ${s.big ? "lg:col-span-2" : ""}`}>
               <Link
                 href={s.href}
                 onPointerMove={(e) => {
@@ -327,18 +361,49 @@ function Services() {
                   e.currentTarget.style.setProperty("--mx", `${x}px`);
                   e.currentTarget.style.setProperty("--my", `${y}px`);
                   if (e.pointerType === "mouse" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-                    e.currentTarget.style.transform = `perspective(800px) rotateX(${((0.5 - y / r.height) * 10).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 12).toFixed(2)}deg) translateY(-4px)`;
+                    e.currentTarget.style.transform = `perspective(1000px) rotateX(${((0.5 - y / r.height) * 7).toFixed(2)}deg) rotateY(${((x / r.width - 0.5) * 9).toFixed(2)}deg) translateY(-4px)`;
                 }}
                 onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-                className="group relative flex h-full min-h-[230px] flex-col overflow-hidden rounded-[22px] p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] transition duration-500 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
-                style={gradientBorder(s.c[0], s.c[1])}
+                className="group relative flex h-full min-h-[300px] overflow-hidden rounded-[26px] p-px transition-transform duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                style={{ background: `linear-gradient(140deg, ${s.c[0]}cc, rgba(255,255,255,0.08) 45%, ${s.c[1]}cc)` }}
               >
-                <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(260px circle at var(--mx) var(--my), ${s.c[0]}33, transparent 70%)` }} />
-                <s.icon className="h-9 w-9" strokeWidth={1.4} style={{ color: s.c[0] }} />
-                <h3 className="mt-8 text-[19px] font-semibold leading-snug text-white">{s.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-white/65">{s.text}</p>
-                <span className="mt-auto grid h-9 w-9 place-items-center self-end rounded-full border border-white/25 text-white/80 transition group-hover:border-white/70 group-hover:text-white">
-                  <ArrowRight className="h-4 w-4" />
+                <span className="relative flex w-full flex-col overflow-hidden rounded-[25px] bg-[linear-gradient(160deg,#1a1422,#0c0a11_55%,#08070c)] p-7 sm:p-8">
+                  <span aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-60" style={{ background: `radial-gradient(closest-side, ${s.c[1]}55, transparent)` }} />
+                  {/* luciul sticlei: o margine de lumină sus și lumina care urmărește mouse-ul */}
+                  <span aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+                  <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" style={{ background: `radial-gradient(320px circle at var(--mx) var(--my), ${s.c[0]}38, transparent 70%)` }} />
+
+                  <Image
+                    src={s.img}
+                    alt=""
+                    aria-hidden
+                    width={640}
+                    height={640}
+                    sizes={s.big ? "(max-width: 1024px) 50vw, 300px" : "(max-width: 1024px) 40vw, 200px"}
+                    className={`pointer-events-none absolute animate-[float_7s_ease-in-out_infinite] drop-shadow-[0_20px_40px_rgba(255,46,154,0.35)] transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:animate-none ${
+                      s.big ? "-right-4 top-1/2 w-[min(48%,300px)] -translate-y-1/2 sm:right-2" : "-right-3 -top-3 w-[44%] max-w-[200px]"
+                    }`}
+                    style={{ animationDelay: `${i * -1.4}s` }}
+                  />
+
+                  <span className={`relative flex h-full flex-col ${s.big ? "max-w-[58%] sm:max-w-[54%]" : "pt-28"}`}>
+                    <span className="w-fit rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12.5px] font-medium text-white/90 backdrop-blur">
+                      {s.price}
+                    </span>
+                    <span className={`mt-2 font-semibold leading-snug text-white ${s.big ? "text-[clamp(1.4rem,2.4vw,1.9rem)]" : "text-[19px]"}`}>{s.title}</span>
+                    <span className="mt-2 text-[14px] leading-relaxed text-white/65">{s.text}</span>
+                    <span className="mt-4 space-y-1.5">
+                      {s.points.map((pt) => (
+                        <span key={pt} className="flex items-center gap-2 text-[13.5px] text-white/80">
+                          <span aria-hidden className="h-1 w-1 rounded-full" style={{ background: s.c[1], boxShadow: `0 0 8px ${s.c[1]}` }} />
+                          {pt}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="mt-auto flex items-center gap-2 pt-6 text-[14px] font-medium text-white/85 transition group-hover:text-white">
+                      Află mai mult <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                    </span>
+                  </span>
                 </span>
               </Link>
             </Reveal>
