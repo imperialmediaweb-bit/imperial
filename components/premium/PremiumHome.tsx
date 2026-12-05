@@ -449,61 +449,123 @@ function Packages() {
   const list = packages.filter((p) => p.key !== "personalizat");
   const [k, setK] = useState(list[0]!.key);
   const cur = list.find((p) => p.key === k) ?? list[0]!;
+  const tabs = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState({ left: 0, width: 0 });
+  const panel = useRef<HTMLDivElement>(null);
+  const priceNum = Number(cur.price.replace(/[^\d]/g, "")) || 0;
+  const [shown, setShown] = useState(priceNum);
+
+  // fila activă: pastila alunecă sub ea
+  useEffect(() => {
+    const el = tabs.current?.querySelector<HTMLButtonElement>(`[data-k="${k}"]`);
+    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [k]);
+
+  // prețul crește animat la schimbarea filei
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setShown(priceNum);
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const q = Math.min(1, (t - t0) / 900);
+      setShown(Math.round(priceNum * (1 - Math.pow(1 - q, 4))));
+      if (q < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [priceNum]);
+
+  const lei = (n: number) => n.toLocaleString("ro-RO");
+
   return (
-    <section className="py-20 sm:py-24">
+    <section className="relative py-20 sm:py-28">
       <div className="container-app">
         <Reveal>
           <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Alege pachetul potrivit.</h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-[15px] leading-relaxed text-white/65">Prețuri estimative. Prețul exact îl primești în ofertă, după ce ne spui ce vrei.</p>
         </Reveal>
 
-        <div role="tablist" aria-label="Pachete" className="mx-auto mt-10 flex max-w-3xl snap-x gap-2 overflow-x-auto rounded-full border border-white/10 bg-white/[0.03] p-1.5 [scrollbar-width:none] sm:justify-center">
-          {list.map((p) => (
-            <button
-              key={p.key}
-              role="tab"
-              aria-selected={p.key === k}
-              onClick={() => setK(p.key)}
-              className={`min-h-[44px] shrink-0 snap-start rounded-full px-5 text-[14px] font-medium transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2E9A] ${
-                p.key === k ? "bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] text-white shadow-[0_8px_30px_-10px_rgba(255,46,154,0.7)]" : "text-white/70 hover:text-white"
-              }`}
-            >
-              {p.name}
-            </button>
-          ))}
+        <div className="mx-auto mt-10 max-w-3xl">
+          <div ref={tabs} role="tablist" aria-label="Pachete" className="relative flex gap-1 overflow-x-auto rounded-full border border-white/10 bg-white/[0.03] p-1.5 [scrollbar-width:none] sm:justify-center">
+            <span
+              aria-hidden
+              className="absolute top-1.5 h-[calc(100%-12px)] rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] shadow-[0_8px_30px_-8px_rgba(255,46,154,0.8)] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+              style={{ left: pill.left, width: pill.width }}
+            />
+            {list.map((p) => (
+              <button
+                key={p.key}
+                data-k={p.key}
+                role="tab"
+                aria-selected={p.key === k}
+                onClick={() => setK(p.key)}
+                className={`relative z-10 min-h-[44px] shrink-0 rounded-full px-5 text-[14px] font-medium transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2E9A] ${p.key === k ? "text-white" : "text-white/65 hover:text-white"}`}
+              >
+                {p.name}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div
-          key={cur.key}
-          role="tabpanel"
-          className="relative mx-auto mt-8 max-w-5xl animate-[panelIn_0.7s_cubic-bezier(0.16,1,0.3,1)] overflow-hidden rounded-[28px] p-7 shadow-[0_40px_120px_-40px_rgba(139,47,247,0.55)] motion-reduce:animate-none sm:p-12"
-          style={gradientBorder(ORANGE, VIOLET)}
-        >
-          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(255,46,154,0.28),transparent)]" />
-          <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
-            <div>
-              <p className="text-[15px] font-semibold text-white/85">{cur.name}</p>
-              {cur.highlight ? <p className="mt-1 text-[14px] text-[#FF8A3D]">{cur.highlight}</p> : null}
-              <p className="mt-6 font-serifd text-[clamp(3.4rem,8vw,5.6rem)] leading-none text-white">
-                {cur.price}
-                {cur.priceUnit ? <span className="ml-1 font-sans text-[18px] text-white/60">{cur.priceUnit}</span> : null}
-              </p>
-              <p className="mt-2 text-[14px] text-white/55">{cur.priceNote}</p>
-              <Link
-                href={`/brief?pachet=${cur.key}`}
-                className="group mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] px-7 font-semibold text-white shadow-[0_12px_40px_-8px_rgba(255,46,154,0.55)] transition hover:shadow-[0_16px_50px_-6px_rgba(255,46,154,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
-              >
-                Primește estimare <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+        {/* placa: chenar de lumină care se rotește, luciu holografic, înclinare după mouse */}
+        <div className="mx-auto mt-10 max-w-5xl [perspective:1600px]">
+          <div
+            ref={panel}
+            onPointerMove={(e) => {
+              const el = panel.current;
+              if (!el || e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+              const r = el.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+              el.style.setProperty("--hx", `${(x * 100).toFixed(1)}%`);
+              el.style.setProperty("--hy", `${(y * 100).toFixed(1)}%`);
+              el.style.transform = `rotateX(${((0.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - 0.5) * 8).toFixed(2)}deg)`;
+            }}
+            onPointerLeave={() => panel.current && (panel.current.style.transform = "")}
+            className="group relative rounded-[30px] p-px transition-transform duration-500 ease-out [--hx:70%] [--hy:20%]"
+          >
+            <span aria-hidden className="absolute inset-0 overflow-hidden rounded-[30px]">
+              <span className="absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_0deg,#FF6B1A,#FF2E9A,#8B2FF7,transparent_55%,#FF6B1A)] motion-reduce:animate-none" />
+            </span>
+            <div
+              key={cur.key}
+              role="tabpanel"
+              className="relative overflow-hidden rounded-[29px] bg-[#0b0910] p-7 shadow-[0_50px_140px_-40px_rgba(139,47,247,0.6)] sm:p-12"
+            >
+              <span aria-hidden className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(500px circle at var(--hx) var(--hy), rgba(255,46,154,0.18), rgba(139,47,247,0.08) 40%, transparent 65%)" }} />
+              <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 mix-blend-color-dodge transition-opacity duration-500 group-hover:opacity-40" style={{ background: "linear-gradient(115deg, transparent 30%, rgba(255,107,26,0.35) 42%, rgba(255,46,154,0.35) 50%, rgba(139,47,247,0.35) 58%, transparent 70%)", backgroundSize: "200% 200%", backgroundPosition: "var(--hx) var(--hy)" }} />
+              <Image src="/nou/sigla-3d.webp" alt="" width={1024} height={1024} sizes="420px" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 w-[420px] opacity-[0.07] mix-blend-screen" />
+
+              <div className="relative grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
+                <div className="animate-[panelIn_0.7s_cubic-bezier(0.16,1,0.3,1)] motion-reduce:animate-none">
+                  <p className="text-[15px] font-semibold text-white/85">{cur.name}</p>
+                  {cur.highlight ? <p className="mt-1 text-[14px] text-[#FF8A3D]">{cur.highlight}</p> : null}
+                  <p className="mt-6 font-serifd text-[clamp(3.6rem,8.5vw,6rem)] leading-none tabular-nums text-white [text-shadow:0_0_40px_rgba(255,46,154,0.35)]">
+                    {priceNum ? `${lei(shown)} lei` : cur.price}
+                    {cur.priceUnit ? <span className="ml-1 font-sans text-[18px] text-white/60 [text-shadow:none]">{cur.priceUnit}</span> : null}
+                  </p>
+                  <p className="mt-2 text-[14px] text-white/55">{cur.priceNote}</p>
+                  <Link
+                    href={`/brief?pachet=${cur.key}`}
+                    className="group/b mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] px-7 font-semibold text-white shadow-[0_12px_40px_-8px_rgba(255,46,154,0.55)] transition hover:shadow-[0_16px_50px_-6px_rgba(255,46,154,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+                  >
+                    Primește estimare <ArrowUpRight className="h-4 w-4 transition group-hover/b:-translate-y-0.5 group-hover/b:translate-x-0.5" />
+                  </Link>
+                </div>
+                <ul className="grid content-start gap-x-8 gap-y-3.5 sm:grid-cols-2">
+                  {cur.features.map((f, j) => (
+                    <li
+                      key={f}
+                      className="flex animate-[panelIn_0.6s_cubic-bezier(0.16,1,0.3,1)_both] gap-3 text-[15px] leading-snug text-white/80 motion-reduce:animate-none"
+                      style={{ animationDelay: `${120 + j * 55}ms` }}
+                    >
+                      <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E9A] shadow-[0_0_10px_rgba(255,46,154,0.9)]" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <ul className="grid content-start gap-x-8 gap-y-3.5 sm:grid-cols-2">
-              {cur.features.map((f) => (
-                <li key={f} className="flex gap-3 text-[15px] leading-snug text-white/80">
-                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E9A] shadow-[0_0_10px_rgba(255,46,154,0.9)]" />
-                  {f}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
