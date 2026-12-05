@@ -113,6 +113,12 @@ function Hero() {
   const crown = useRef<HTMLDivElement>(null);
   const sec = useRef<HTMLElement>(null);
   useScrollVar(sec, reduced, true);
+  // animația siglei pornește abia după ce s-a încărcat imaginea (cu plasă de siguranță)
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   // coroana se înclină după mouse (calculator) sau după cum ții telefonul
   useEffect(() => {
@@ -146,19 +152,43 @@ function Hero() {
 
       <div className="container-app flex flex-col items-center text-center">
         <div style={{ transform: "translateY(calc(var(--p) * -140px)) scale(calc(1 - var(--p) * 0.18))", opacity: "calc(1 - var(--p) * 1.3)" }}>
-        <div className="animate-[crownIn_1.6s_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none">
+        <div>
         <div ref={crown} className="relative w-[min(78vw,440px)] transition-transform duration-500 ease-out will-change-transform">
+          {/* sigla întreagă: apare exact când piesele s-au îmbinat, ca să nu rămână linii la tăieturi */}
           <Image
-            src="/nou/sigla-3d.webp"
+            src="/nou/sigla-3d-t.webp"
             alt="Sigla Imperial Media"
             width={1024}
             height={1024}
             priority
             sizes="(max-width: 640px) 78vw, 440px"
-            className="h-auto w-full mix-blend-screen [mask-image:radial-gradient(closest-side,#000_72%,transparent)]"
+            className="relative h-auto w-full"
+            onLoad={() => setReady(true)}
+            style={reduced ? undefined : ready ? { animation: "fullIn 0.3s 1.35s ease-out both" } : { opacity: 0 }}
           />
-          {/* raza de lumină care trece peste coroană */}
-          {!reduced && <span aria-hidden className="pointer-events-none absolute inset-0 animate-[sweep_5.5s_ease-in-out_infinite] bg-[linear-gradient(105deg,transparent_40%,rgba(255,255,255,0.22)_50%,transparent_60%)] bg-[length:250%_100%] mix-blend-overlay" />}
+          {!reduced && ready &&
+            (
+              [
+                ["polygon(34% 0, 66% 0, 50% 100%)", "assembleC"],
+                ["polygon(0 0, 34% 0, 50% 100%, 0 100%)", "assembleL"],
+                ["polygon(66% 0, 100% 0, 100% 100%, 50% 100%)", "assembleR"],
+              ] as const
+            ).map(([clip, anim]) => (
+              <Image
+                key={anim}
+                src="/nou/sigla-3d-t.webp"
+                alt=""
+                aria-hidden
+                width={1024}
+                height={1024}
+                priority
+                sizes="(max-width: 640px) 78vw, 440px"
+                className="pointer-events-none absolute inset-0 h-auto w-full"
+                style={{ clipPath: clip, animation: `${anim} 1.5s cubic-bezier(0.16,1,0.3,1) both, pieceOut 0.3s 1.35s ease-out forwards` }}
+              />
+            ))}
+          {/* fulgerul de lumină când piesele se îmbină */}
+          {ready && <span aria-hidden className="pointer-events-none absolute inset-[18%] animate-[lockFlash_1.9s_ease-out_both] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.55),rgba(255,46,154,0.25)_45%,transparent)] mix-blend-screen motion-reduce:hidden" />}
         </div>
         </div>
         </div>
@@ -321,11 +351,11 @@ function Services() {
 
 /* ───────────────── 4. Portofoliu: carusel 3D ───────────────── */
 
-const PROJECTS = [
+const PROJECTS: { title: string; img: string; href: string; video?: string }[] = [
   { title: "Clinica Sf. Gheorghe", img: "/proiecte/clinica-sf-gheorghe/cover.jpg", href: "/proiecte/site-clinica-sfantul-gheorghe-botosani" },
-  { title: "Asociația Teona Ariana", img: "/proiecte/teona-ariana/cover.jpg", href: "/proiecte/site-asociatia-teona-ariana-suceava" },
-  { title: "Parohia Sf. Teodora", img: "/proiecte/parohia-sf-teodora/cover.jpg", href: "/proiecte" },
-  { title: "valeriuiftime.ro", img: "/proiecte/valeriu-iftime/cover.jpg", href: "/proiecte/site-prezentare-valeriuiftime-ro" },
+  { title: "Asociația Teona Ariana", video: "/nou/video/teona.mp4", img: "/proiecte/teona-ariana/cover.jpg", href: "/proiecte/site-asociatia-teona-ariana-suceava" },
+  { title: "Parohia Sf. Teodora", video: "/nou/video/parohia.mp4", img: "/proiecte/parohia-sf-teodora/cover.jpg", href: "/proiecte" },
+  { title: "valeriuiftime.ro", video: "/nou/video/valeriu.mp4", img: "/proiecte/valeriu-iftime/cover.jpg", href: "/proiecte/site-prezentare-valeriuiftime-ro" },
   { title: "Botoșani Expres", img: "/proiecte/botosani-expres/cover.jpg", href: "/proiecte" },
   { title: "Nexit Marketplace", img: "/proiecte/nexit-marketplace/cover.jpg", href: "/proiecte" },
   { title: "Invofyx", img: "/proiecte/invofyx-facturare/cover.jpg", href: "/proiecte" },
@@ -414,7 +444,29 @@ function Portfolio() {
                 <i className="h-2 w-2 rounded-full bg-[#28c840]" />
                 <span className="ml-3 truncate text-[11px] text-white/45">{p.title}</span>
               </span>
-              <Image src={p.img} alt={`Site realizat: ${p.title}`} width={1200} height={750} sizes="(max-width: 640px) 86vw, 760px" className="aspect-[16/9] h-auto w-full object-cover object-top" draggable={false} />
+              {p.video && off === 0 ? (
+                <video
+                  key={p.video}
+                  src={p.video}
+                  poster={p.img}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  aria-label={`Site realizat: ${p.title}`}
+                  className="aspect-[16/9] h-auto w-full object-cover object-top motion-reduce:hidden"
+                />
+              ) : null}
+              <Image
+                src={p.img}
+                alt={`Site realizat: ${p.title}`}
+                width={1200}
+                height={750}
+                sizes="(max-width: 640px) 86vw, 760px"
+                className={`aspect-[16/9] h-auto w-full object-cover object-top ${p.video && off === 0 ? "hidden motion-reduce:block" : ""}`}
+                draggable={false}
+              />
             </Link>
           );
         })}
@@ -458,8 +510,11 @@ function Packages() {
   // fila activă: pastila alunecă sub ea
   useEffect(() => {
     const el = tabs.current?.querySelector<HTMLButtonElement>(`[data-k="${k}"]`);
-    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
-    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const bar = tabs.current;
+    if (!el || !bar) return;
+    setPill({ left: el.offsetLeft, width: el.offsetWidth });
+    // derulează doar bara de file (pe telefon), niciodată pagina
+    bar.scrollTo({ left: el.offsetLeft - (bar.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
   }, [k]);
 
   // prețul crește animat la schimbarea filei
@@ -534,7 +589,7 @@ function Packages() {
             >
               <span aria-hidden className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(500px circle at var(--hx) var(--hy), rgba(255,46,154,0.18), rgba(139,47,247,0.08) 40%, transparent 65%)" }} />
               <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 mix-blend-color-dodge transition-opacity duration-500 group-hover:opacity-40" style={{ background: "linear-gradient(115deg, transparent 30%, rgba(255,107,26,0.35) 42%, rgba(255,46,154,0.35) 50%, rgba(139,47,247,0.35) 58%, transparent 70%)", backgroundSize: "200% 200%", backgroundPosition: "var(--hx) var(--hy)" }} />
-              <Image src="/nou/sigla-3d.webp" alt="" width={1024} height={1024} sizes="420px" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 w-[420px] opacity-[0.07] mix-blend-screen" />
+              <Image src="/nou/sigla-3d-t.webp" alt="" width={1024} height={1024} sizes="420px" aria-hidden className="pointer-events-none absolute -bottom-16 -right-16 w-[420px] opacity-[0.07] mix-blend-screen" />
 
               <div className="relative grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
                 <div className="animate-[panelIn_0.7s_cubic-bezier(0.16,1,0.3,1)] motion-reduce:animate-none">

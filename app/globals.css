@@ -725,3 +725,10 @@ html {
   from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+/* sigla se construiește: aripile vin din lateral, rombul de sus */
+@keyframes assembleL { from { transform: translate(-46%, 22%) rotate(-14deg); opacity: 0.15; } to { transform: none; opacity: 1; } }
+@keyframes assembleR { from { transform: translate(46%, 22%) rotate(14deg); opacity: 0.15; } to { transform: none; opacity: 1; } }
+@keyframes assembleC { from { transform: translateY(-38%) scale(0.85); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@keyframes fullIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pieceOut { to { opacity: 0; } }
+@keyframes lockFlash { 0%, 62% { opacity: 0; transform: scale(0.6); } 75% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.5); } }
