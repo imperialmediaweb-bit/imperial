@@ -6,7 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
-import { PricingCards } from "@/components/PricingCards";
+import { packages } from "@/lib/packages";
 import { FAQ } from "@/components/FAQ";
 import { Estimator } from "@/components/experience/Estimator";
 import {
@@ -442,6 +442,75 @@ function Portfolio() {
   );
 }
 
+
+/* ───────────────── Pachete: panou de sticlă cu file ───────────────── */
+
+function Packages() {
+  const list = packages.filter((p) => p.key !== "personalizat");
+  const [k, setK] = useState(list[0]!.key);
+  const cur = list.find((p) => p.key === k) ?? list[0]!;
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-app">
+        <Reveal>
+          <h2 className="text-center font-serifd text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02] text-white">Alege pachetul potrivit.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-[15px] leading-relaxed text-white/65">Prețuri estimative. Prețul exact îl primești în ofertă, după ce ne spui ce vrei.</p>
+        </Reveal>
+
+        <div role="tablist" aria-label="Pachete" className="mx-auto mt-10 flex max-w-3xl snap-x gap-2 overflow-x-auto rounded-full border border-white/10 bg-white/[0.03] p-1.5 [scrollbar-width:none] sm:justify-center">
+          {list.map((p) => (
+            <button
+              key={p.key}
+              role="tab"
+              aria-selected={p.key === k}
+              onClick={() => setK(p.key)}
+              className={`min-h-[44px] shrink-0 snap-start rounded-full px-5 text-[14px] font-medium transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2E9A] ${
+                p.key === k ? "bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] text-white shadow-[0_8px_30px_-10px_rgba(255,46,154,0.7)]" : "text-white/70 hover:text-white"
+              }`}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
+
+        <div
+          key={cur.key}
+          role="tabpanel"
+          className="relative mx-auto mt-8 max-w-5xl animate-[panelIn_0.7s_cubic-bezier(0.16,1,0.3,1)] overflow-hidden rounded-[28px] p-7 shadow-[0_40px_120px_-40px_rgba(139,47,247,0.55)] motion-reduce:animate-none sm:p-12"
+          style={gradientBorder(ORANGE, VIOLET)}
+        >
+          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(255,46,154,0.28),transparent)]" />
+          <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
+            <div>
+              <p className="text-[15px] font-semibold text-white/85">{cur.name}</p>
+              {cur.highlight ? <p className="mt-1 text-[14px] text-[#FF8A3D]">{cur.highlight}</p> : null}
+              <p className="mt-6 font-serifd text-[clamp(3.4rem,8vw,5.6rem)] leading-none text-white">
+                {cur.price}
+                {cur.priceUnit ? <span className="ml-1 font-sans text-[18px] text-white/60">{cur.priceUnit}</span> : null}
+              </p>
+              <p className="mt-2 text-[14px] text-white/55">{cur.priceNote}</p>
+              <Link
+                href={`/brief?pachet=${cur.key}`}
+                className="group mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[linear-gradient(90deg,#FF6B1A,#FF2E9A_55%,#8B2FF7)] px-7 font-semibold text-white shadow-[0_12px_40px_-8px_rgba(255,46,154,0.55)] transition hover:shadow-[0_16px_50px_-6px_rgba(255,46,154,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2E9A]"
+              >
+                Primește estimare <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+            <ul className="grid content-start gap-x-8 gap-y-3.5 sm:grid-cols-2">
+              {cur.features.map((f) => (
+                <li key={f} className="flex gap-3 text-[15px] leading-snug text-white/80">
+                  <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2E9A] shadow-[0_0_10px_rgba(255,46,154,0.9)]" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ───────────────── 5. Cifre ───────────────── */
 
 function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
@@ -624,9 +693,7 @@ export function PremiumHome() {
       <Services />
       <Portfolio />
       <Stats />
-      <div className="[&_section]:bg-transparent">
-        <PricingCards />
-      </div>
+      <Packages />
       <section className="py-20">
         <div className="container-app">
           <Reveal>
