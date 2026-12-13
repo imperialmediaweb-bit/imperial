@@ -526,11 +526,6 @@ export default async function LocationPage(
                   { "@type": "AdministrativeArea", name: loc.county },
                 ],
                 priceRange: "1500 - 15000 RON",
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: siteConfig.reviews.ratingValue,
-                  reviewCount: siteConfig.reviews.reviewCount,
-                },
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
                   name: `Servicii web design ${loc.name}`,

@@ -140,13 +140,6 @@ export default function RootLayout({
                     addressCountry: "RO",
                   },
                   areaServed: { "@type": "Country", name: "România" },
-                  aggregateRating: {
-                    "@type": "AggregateRating",
-                    ratingValue: siteConfig.reviews.ratingValue,
-                    reviewCount: siteConfig.reviews.reviewCount,
-                    bestRating: 5,
-                    worstRating: 1,
-                  },
                   knowsAbout: [
                     "creare site web",
                     "web design",
