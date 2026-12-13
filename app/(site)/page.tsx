@@ -8,6 +8,12 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { PricingCards } from "@/components/PricingCards";
 import { ContactSection } from "@/components/ContactSection";
 import { FAQ } from "@/components/FAQ";
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.url },
+};
 
 export default function HomePage() {
   return (

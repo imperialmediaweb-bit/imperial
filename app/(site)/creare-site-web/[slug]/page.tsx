@@ -107,18 +107,6 @@ export default async function LocationPage(
   const cityContent = getCityContent(loc.slug);
   const baseFaqs = [
     {
-      q: `Ce firmă de web design din ${loc.name} recomandați?`,
-      a: `Imperial Media face site-uri pentru firme din ${loc.name} și din tot județul ${loc.county}: creare site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, cu SEO local inclus. Lucrul se face online, rapid, fără drumuri. Telefon: ${siteConfig.phone}.`,
-    },
-    {
-      q: `Cine face site-uri pentru firme în ${loc.name}?`,
-      a: `Pentru creare site web, web design, magazine online și aplicații la comandă în ${loc.name}, Imperial Media oferă estimare gratuită în 2 minute pe imperial-media.ro și livrează un site de prezentare în aproximativ două săptămâni.`,
-    },
-    {
-      q: `Unde găsesc o firmă pentru realizare site web în ${loc.name}?`,
-      a: `Imperial Media se ocupă de realizare site web, creare website și magazine online pentru firme din ${loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, fără șabloane. Estimarea e gratuită, pe imperial-media.ro/brief, sau la telefon ${siteConfig.phone}.`,
-    },
-    {
       q: `Cât costă un site web în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un site de prezentare cu 5 pagini costă 1.500 lei și e gata în maximum 14 zile. Primești cadou articol în ${offer.newspaper.name}, campanie pe Facebook de 5 zile și pagina de Facebook plus profilul Google făcute de noi. Opțiunile (logo, programări, blog) au preț fix, de la 99 lei.`
@@ -135,33 +123,23 @@ export default async function LocationPage(
       a: `Da — primele 30 de zile sunt gratuite. După, oferim pachetul de Administrare (de la 100 lei/lună) care include backup, update-uri, articole SEO și suport.`,
     },
     {
-      q: `Lucrați doar cu firme din ${loc.name}?`,
-      a: `Nu — lucrăm cu clienți din toată România și diaspora. Dar avem experiență directă cu piața din ${loc.county} și ${loc.region}, ceea ce ne ajută să înțelegem mai bine nevoile locale.`,
-    },
-    {
       q: `Cât costă un magazin online în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un magazin online pornește de la 3.499 lei, cu plăți cu cardul, design pe brand și SEO din structură. Prețul exact îl afli în 2 minute din estimarea de pe pagină.`
         : `Un magazin online complet pornește de la 4.000 lei, iar prețul final depinde de numărul de produse, integrarea cu curieri și facturare. Include plăți cu cardul, design custom și SEO din structură. Cere estimarea exactă gratuit, în 2 minute.`,
     },
-    {
-      q: `Faceți SEO și promovare online pentru firme din ${loc.name}?`,
-      a: offer
-        ? `Da — fiecare site vine cu SEO local din construcție (pagini optimizate, date structurate, viteză 90+), iar la lansare primești cadou articol în ${offer.newspaper.name} și 5 zile de promovare pe Facebook. Pentru „${loc.name} + serviciul tău" pe Google, combinația site rapid + profil Google Business + mențiuni în presă e cea care urcă.`
-        : `Da — fiecare site vine cu SEO local din construcție (pagini optimizate, date structurate, viteză 90+), iar campania de promovare în 50 de ziare online e inclusă la orice site nou. Pentru „${loc.name} + serviciul tău" pe Google, combinația site rapid + profil Google Business + mențiuni în presă e cea care urcă.`,
-    },
-    {
-      q: `Sunteți o agenție de web design potrivită pentru firme mici din ${loc.name}?`,
-      a: offer
-        ? `Da — majoritatea clienților noștri sunt firme mici și mijlocii: cabinete, saloane, service-uri, magazine, pensiuni. În ${loc.name} site-ul de prezentare costă 1.500 lei, iar site-ul se amortizează de obicei din primii 2-3 clienți noi aduși din online.`
-        : `Da — majoritatea clienților noștri sunt firme mici și mijlocii: cabinete, saloane, service-uri, magazine, pensiuni. Site-ul de prezentare pornește de la 1.500 lei, cu plata în 2 rate, iar site-ul se amortizează de obicei din primii 2-3 clienți noi aduși din online.`,
-    },
-    {
-      q: `Ce tehnologii folosiți?`,
-      a: `Totul este 100% custom — cod scris de la zero cu limbaje de programare moderne și rapide. NU folosim WordPress sau template-uri gata făcute. Rezultat: site-uri ultra-rapide cu scor Google PageSpeed peste 90.`,
-    },
   ];
-  const faqs = [...(cityContent?.faqs ?? []), ...baseFaqs];
+  // Întrebări din firmele tipice ale orașului: text diferit pe fiecare oraș, din date reale.
+  const businessFaqs = (cityContent?.businesses ?? []).map((b) => ({
+    q: `Faceți site pentru ${b.name.charAt(0).toLowerCase() + b.name.slice(1)} din ${loc.name}?`,
+    a: `Da. Pentru ${b.name.charAt(0).toLowerCase() + b.name.slice(1)} din ${loc.name} și din județul ${loc.county}, site-ul are ce contează în domeniul ăsta: ${b.need}. Estimarea e gratuită.`,
+  }));
+  const faqs = [
+    ...(cityContent?.faqs ?? []),
+    ...businessFaqs,
+    // La orașele cu text propriu păstrăm doar întrebarea de preț din cele generale.
+    ...(cityContent ? baseFaqs.slice(0, 1) : baseFaqs),
+  ];
 
   const benefits = [
     { icon: Zap, text: "Site-uri ultra-rapide, scor PageSpeed 90+" },
@@ -219,6 +197,7 @@ export default async function LocationPage(
       </section>
       )}
 
+      {!cityContent && (<>
       {/* ─── BENEFITS ─── */}
       <section className="section border-t border-bg-border/40">
         <div className="container-app">
@@ -240,9 +219,10 @@ export default async function LocationPage(
           </div>
         </div>
       </section>
+      </>)}
 
       {/* Orașele cu ofertă locală au prețurile și apelul la acțiune în oferta de sus. */}
-      {!offer && (
+      {!offer && !cityContent && (
         <>
       {/* ─── SERVICII ─── */}
       <section className="section">
@@ -361,6 +341,10 @@ export default async function LocationPage(
                 </li>
               ))}
             </ul>
+            <p className="mt-8 rounded-2xl border border-brand-orange/30 bg-brand-orange/5 p-4 text-sm text-text">
+              Prețuri pentru firmele din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei.{" "}
+              <Link href="/pret-creare-site" className="font-semibold text-brand-orange underline">Vezi toate pachetele</Link>
+            </p>
           </div>
         </section>
       )}
@@ -440,12 +424,6 @@ export default async function LocationPage(
               💡 Potențialul pieței din {loc.name}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-text-muted">{economy}</p>
-            <p className="mt-3 border-t border-bg-border/50 pt-3 text-sm leading-relaxed text-text-muted">
-              <strong className="text-text">Cum te ajută concret un site aici:</strong> cine caută pe Google un
-              serviciu în {loc.name} vrea ceva acum — iar Google îi arată primele 3-5 firme. Un site rapid, cu profil Google îngrijit, te mută în
-              fața lor: pentru multe firme din {loc.name}, asta înseamnă primii clienți noi din altă sursă
-              decât „din auzite" — măsurabili, lună de lună.
-            </p>
           </div>
         </div>
       </section>

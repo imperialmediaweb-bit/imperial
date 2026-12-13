@@ -88,9 +88,6 @@ export const metadata: Metadata = {
     apple: "/brand/apple-icon-180.png",
   },
   robots: { index: true, follow: true },
-  alternates: {
-    canonical: siteConfig.url,
-  },
 };
 
 export const viewport: Viewport = {
