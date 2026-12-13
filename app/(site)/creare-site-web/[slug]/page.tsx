@@ -23,6 +23,7 @@ import { packages } from "@/lib/packages";
 import { getLocalOffer } from "@/lib/local-offer";
 import { LocalOfferSection } from "@/components/LocalOfferSection";
 import { getCityContent } from "@/lib/city-content";
+import { getCityExtra } from "@/lib/city-extra";
 
 // Pre-render toate locațiile la build
 export function generateStaticParams() {
@@ -105,6 +106,7 @@ export default async function LocationPage(
   ];
 
   const cityContent = getCityContent(loc.slug);
+  const cityExtra = getCityExtra(loc.slug);
   const baseFaqs = [
     {
       q: `Cât costă un site web în ${loc.name}?`,
@@ -136,6 +138,7 @@ export default async function LocationPage(
   }));
   const faqs = [
     ...(cityContent?.faqs ?? []),
+    ...(cityExtra?.faqs ?? []),
     ...businessFaqs,
     // La orașele cu text propriu păstrăm doar întrebarea de preț din cele generale.
     ...(cityContent ? baseFaqs.slice(0, 1) : baseFaqs),
@@ -326,7 +329,7 @@ export default async function LocationPage(
               Site-uri pentru afaceri din <span className="text-gradient">{loc.name}</span>
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-text-muted">
-              {cityContent.intro.map((p, i) => (
+              {[...cityContent.intro, ...(cityExtra?.more ?? [])].map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
