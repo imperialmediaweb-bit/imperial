@@ -732,3 +732,12 @@ html {
 @keyframes fullIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pieceOut { to { opacity: 0; } }
 @keyframes lockFlash { 0%, 62% { opacity: 0; transform: scale(0.6); } 75% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* Blog automat: tabele, poze, caseta „Pe scurt” */
+.auto-post table { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
+.auto-post th, .auto-post td { border: 1px solid rgb(255 255 255 / 0.1); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.auto-post th { font-weight: 700; }
+.auto-post figure img { width: 100%; border-radius: 1rem; aspect-ratio: 16 / 9; object-fit: cover; }
+.auto-post .pe-scurt { border: 1px solid rgb(249 115 22 / 0.3); background: rgb(249 115 22 / 0.06); border-radius: 1rem; padding: 1rem 1.25rem; }
+.auto-post .pe-scurt h2 { margin-top: 0; }
+.auto-post blockquote { border-left: 3px solid rgb(249 115 22 / 0.6); padding-left: 1rem; }

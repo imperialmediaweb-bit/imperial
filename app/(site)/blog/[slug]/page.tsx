@@ -11,6 +11,11 @@ import {
 } from "@/lib/blog-articles";
 import { siteConfig } from "@/lib/site";
 import { getStockPhoto } from "@/lib/stock-photo";
+import { getPublishedPost } from "@/lib/auto-blog";
+import { AutoPost } from "@/components/blog/AutoPost";
+
+// Articolele automate (din baza de date) se randează la cerere și se reîmprospătează orar.
+export const revalidate = 3600;
 
 // Interogarea de poză per tip de articol — generic business, mereu relevant
 function photoQueryFor(article: { template: string; slug: string }): string {
@@ -29,7 +34,17 @@ export function generateStaticParams() {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const article = getArticleBySlug(params.slug);
-  if (!article) return {};
+  if (!article) {
+    const post = await getPublishedPost(params.slug);
+    if (!post) return {};
+    const url = `${siteConfig.url}/blog/${post.slug}`;
+    return {
+      title: post.title,
+      description: post.description,
+      alternates: { canonical: url },
+      openGraph: { title: post.title, description: post.description, type: "article", publishedTime: post.published_at ?? undefined, url, locale: "ro_RO", images: post.photos?.[0] ? [post.photos[0].url] : undefined },
+    };
+  }
   return {
     title: article.title,
     description: article.description,
@@ -121,7 +136,11 @@ function relatedLinks(article: { slug: string; template: string; location?: { sl
 export default async function BlogArticlePage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const article = getArticleBySlug(params.slug);
-  if (!article) notFound();
+  if (!article) {
+    const post = await getPublishedPost(params.slug);
+    if (!post) notFound();
+    return <AutoPost post={post} />;
+  }
 
   // Poza hero: Pexels (dacă e configurată cheia) sau coperta generată automat
   const heroAlt = `${article.title} — ghid Imperial Media`;

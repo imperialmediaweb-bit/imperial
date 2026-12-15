@@ -12,6 +12,7 @@ import { createSign } from "node:crypto";
 const SCOPES = [
   "https://www.googleapis.com/auth/analytics.readonly",
   "https://www.googleapis.com/auth/webmasters.readonly",
+  "https://www.googleapis.com/auth/indexing",
 ];
 
 function fail(msg: string): never {
@@ -266,3 +267,6 @@ export async function buildReport(): Promise<string> {
 
   return `# Raport trafic ${process.env.SITE_DOMAIN || "imperial-media.ro"} — ${iso(new Date())}\nSearch Console: ${site}\n` + out.join("\n");
 }
+
+// Refolosite de blogul automat (lib/auto-blog.ts)
+export const googleTools = { readCredentials, getAccessToken, api, resolveSite, period };

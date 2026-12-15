@@ -4,6 +4,7 @@ import { JUDETE_PRIMARII } from "@/lib/primarii-judete";
 import { DOMENII } from "@/lib/domenii-content";
 import { MAGAZIN_ORASE } from "@/lib/magazin-orase";
 import { getAllArticles } from "@/lib/blog-articles";
+import { getPublishedPosts } from "@/lib/auto-blog";
 import { importedProjects } from "@/lib/projects-data";
 import { siteConfig } from "@/lib/site";
 
@@ -68,13 +69,20 @@ export async function GET() {
     lastmod: a.date,
   }));
 
+  const autoBlogPages = (await getPublishedPosts()).map((p) => ({
+    url: `${base}/blog/${p.slug}`,
+    priority: "0.6",
+    freq: "monthly",
+    lastmod: new Date(p.published_at ?? p.created_at).toISOString().slice(0, 10),
+  }));
+
   const projectPages = importedProjects.map((p) => ({
     url: `${base}/proiecte/${p.slug}`,
     priority: "0.5",
     freq: "monthly",
   }));
 
-  const allPages = [...staticPages, ...locationPages, ...primariiPages, ...domeniiPages, ...magazinPages, ...blogPages, ...projectPages];
+  const allPages = [...staticPages, ...locationPages, ...primariiPages, ...domeniiPages, ...magazinPages, ...autoBlogPages, ...blogPages, ...projectPages];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
