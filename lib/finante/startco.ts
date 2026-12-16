@@ -48,10 +48,18 @@ async function listInvoices(from: string, to: string): Promise<{ path: string; l
 }
 
 // Pentru verificare (doar admin): cum arată o factură în răspunsul StartCo
-export async function startcoSample(from: string, to: string): Promise<any> {
+export async function startcoSample(from: string, to: string, client?: string | null): Promise<any> {
   if (!startcoConfigured()) return { configured: false };
   const r = await listInvoices(from, to);
   if (!r) return { configured: true, list: null };
+  // client=… (doar citire): toate facturile unui client, compact, pentru reconciliere
+  if (client) {
+    const q = client.toLowerCase();
+    const toate = r.list
+      .filter((x: any) => String(x?.client?.name ?? "").toLowerCase().includes(q))
+      .map((x: any) => ({ numar: x.number, data: x.dateEmitted, total: x.total, status: x.status, note: x.notes ?? "" }));
+    return { configured: true, count: toate.length, total: toate.reduce((s: number, x: any) => s + (Number(x.total) || 0), 0), facturi: toate };
+  }
   return { configured: true, path: r.path, count: r.list.length, sample: r.list.slice(0, 2) };
 }
 
