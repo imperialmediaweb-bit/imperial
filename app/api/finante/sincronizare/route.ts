@@ -7,6 +7,7 @@ import { syncAllMailboxes } from "@/lib/finante/mail";
 import { syncStartco } from "@/lib/finante/startco";
 import { autoMatch } from "@/lib/finante/match";
 import { canSee } from "@/lib/finante/companies";
+import { syncStripe } from "@/lib/finante/stripe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,6 +38,12 @@ export async function POST(req: Request) {
     out.startco = { error: String(e?.message ?? e).slice(0, 300) };
   }
   out.potrivite = await autoMatch(r.from, r.to, firma);
+  // Stripe după bancă: virările trebuie să fie deja în extras ca să se lege de rândul lor
+  try {
+    out.stripe = await syncStripe(r.from, r.to);
+  } catch (e: any) {
+    out.stripe = { error: String(e?.message ?? e).slice(0, 300) };
+  }
   await audit(u.email, "sincronizare", r.luna);
   return NextResponse.json(out);
 }

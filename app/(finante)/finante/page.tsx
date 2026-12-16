@@ -9,6 +9,8 @@ import { MonthToolbar } from "@/components/finante/MonthToolbar";
 import { TxTable } from "@/components/finante/TxTable";
 import { UnmatchedList } from "@/components/finante/UnmatchedList";
 import { companiesFor } from "@/lib/finante/companies";
+import { StripeList } from "@/components/finante/StripeList";
+import { stripeLuna } from "@/lib/finante/stripe";
 import { cookies } from "next/headers";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +27,7 @@ export default async function FinantePage(props: { searchParams: Promise<{ luna?
   const firma = firme.find((f) => f.id === pref) ?? firme[0];
   const d = await monthData(sp.luna, firma.id);
   const conn = await activeConnection(firma.id).catch(() => null);
+  const stripe = await stripeLuna(d.from, d.to, firma.id).catch(() => []);
   const next = (() => {
     const [y, m] = d.luna.split("-").map(Number);
     const n = new Date(Date.UTC(y, m, 1));
@@ -59,6 +62,7 @@ export default async function FinantePage(props: { searchParams: Promise<{ luna?
       ) : null}
 
       <TxTable rows={d.tx} isAdmin={isAdmin} />
+      <StripeList rows={stripe} />
       <UnmatchedList rows={d.unmatched} isAdmin={isAdmin} txOptions={txOptions} firme={firme} firma={firma.id} />
     </main>
   );

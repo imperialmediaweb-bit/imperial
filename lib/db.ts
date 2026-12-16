@@ -223,6 +223,25 @@ export async function ensureSchema(): Promise<void> {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE bank_transactions ADD COLUMN IF NOT EXISTS company_id INTEGER;
+    CREATE TABLE IF NOT EXISTS fin_stripe (
+      id TEXT PRIMARY KEY,
+      payout_id TEXT NOT NULL,
+      payout_date DATE NOT NULL,
+      payout_amount NUMERIC(14,2),
+      bank_tx_id INTEGER REFERENCES bank_transactions(id) ON DELETE SET NULL,
+      type TEXT NOT NULL,
+      created DATE NOT NULL,
+      amount NUMERIC(14,2) NOT NULL,
+      fee NUMERIC(14,2) NOT NULL DEFAULT 0,
+      net NUMERIC(14,2) NOT NULL,
+      currency TEXT NOT NULL DEFAULT 'RON',
+      client TEXT,
+      email TEXT,
+      description TEXT,
+      company_id INTEGER,
+      invoice_id INTEGER REFERENCES fin_invoices(id) ON DELETE SET NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_fin_stripe_payout ON fin_stripe(payout_date);
     ALTER TABLE fin_invoices ADD COLUMN IF NOT EXISTS company_id INTEGER;
     ALTER TABLE fin_invoices ADD COLUMN IF NOT EXISTS buyer_name TEXT;
     ALTER TABLE fin_invoices ADD COLUMN IF NOT EXISTS buyer_cui TEXT;
