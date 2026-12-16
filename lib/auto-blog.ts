@@ -15,7 +15,7 @@ import { sendSimpleEmail, ownerEmail } from "@/lib/email";
 import { siteConfig } from "@/lib/site";
 
 export const MIN_HOURS_BETWEEN = 46; // „1 articol la 2 zile” (cu 2h toleranță pentru ora cron-ului)
-export const APPROVAL_FIRST_N = 3; // primele 3 articole vin pe email spre aprobare
+export const APPROVAL_FIRST_N = 0; // fără aprobare: articolele care trec verificările se publică direct
 const INDEXNOW_KEY = "imperialmedia-a7f3e9c2b1d48056";
 
 export type DbPost = {
