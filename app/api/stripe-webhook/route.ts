@@ -403,7 +403,7 @@ Clientul așteaptă factura pe email — trimite-o AZI.</p>`;
         <b>Raport:</b> <a href="${reportUrl}">${reportUrl}</a></p>
         ${billingBlock}${invoiceNote}
         <p style="background:#fff3e6;border:1px solid #ffc999;border-radius:8px;padding:12px;">
-          🗞️ <b>DE FĂCUT:</b> publică articolul de promovare în TOATE cele 50 de ziare din rețeaua Media Expres (campania completă, 300€) — e inclusă în ce a plătit.
+          🗞️ <b>DE FĂCUT:</b> publică articolul de promovare în TOATE cele 50 de ziare din rețeaua Media Expres (campania completă, 1.500 lei) — e inclusă în ce a plătit.
         </p>
       </div>`,
       replyTo: email,
@@ -421,7 +421,7 @@ Clientul așteaptă factura pe email — trimite-o AZI.</p>`;
           <h2 style="margin:0 0 12px;">Mulțumim! Raportul tău e deblocat 🎉</h2>
           <p>Îl găsești oricând aici:</p>
           <p><a href="${reportUrl}" style="display:inline-block;background:#FF6B1A;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;">Vezi raportul complet</a></p>
-          <p>În următoarele zile publicăm și <b>articolul de promovare despre afacerea ta în cele 50 de ziare online din rețeaua Media Expres</b> (pachetul de publicare de 300€ — inclus). Primești linkurile pe acest email.</p>
+          <p>În următoarele zile publicăm și <b>articolul de promovare despre afacerea ta în cele 50 de ziare online din rețeaua Media Expres</b> (pachetul de publicare de 1.500 lei — inclus). Primești linkurile pe acest email.</p>
           <p>📸 <b>Ca articolul să arate excelent:</b> urcă 1-3 poze cu afacerea ta (fațada, produsele, echipa) în contul tău, la secțiunea de poze — le folosim în articol. 2 minute, direct de pe telefon.</p>
           <p>Ai și un <b>cont</b> cu toate rapoartele și notificările tale de monitorizare: <a href="${siteConfig.url}/cont">${siteConfig.url}/cont</a> — intri cu emailul ăsta, fără parolă.</p>
           <p style="color:#666;font-size:13px;">Imperial Media · ${siteConfig.email} · imperial-media.ro</p>

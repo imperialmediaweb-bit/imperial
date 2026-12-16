@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useAfterInteraction } from "../ids/hooks";
+import { useRealInteraction as useAfterInteraction } from "../ids/hooks";
 
 const Experience = dynamic(() => import("./Experience").then((m) => m.Experience), { ssr: false });
 

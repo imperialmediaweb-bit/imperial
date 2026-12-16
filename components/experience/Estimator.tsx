@@ -20,7 +20,7 @@ type TypeKey = ConfigType;
 const NOTES: Record<TypeKey, string> = {
   start: "5 pagini + blog, design unic, buton WhatsApp, articol în Botoșani Expres, campanie 5 zile pe Facebook — de la 1.500 lei",
   prezentare: "design unic de la zero, până la 10 pagini, panou propriu, asistent AI inclus — de la 3.500 lei",
-  magazin: "Magazin Start: design unic, până la 30 de produse, coș, comenzi, plată ramburs — de la 3.000 lei",
+  magazin: "Magazin Start: design unic, până la 30 de produse, coș, comenzi, plată ramburs — de la 4.000 lei",
 };
 const TYPES = (Object.keys(CONFIG_TYPES) as TypeKey[]).map((key) => ({
   key,

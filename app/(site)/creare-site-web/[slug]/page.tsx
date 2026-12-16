@@ -22,6 +22,8 @@ import { siteConfig } from "@/lib/site";
 import { packages } from "@/lib/packages";
 import { getLocalOffer } from "@/lib/local-offer";
 import { LocalOfferSection } from "@/components/LocalOfferSection";
+import { getCityContent } from "@/lib/city-content";
+import { getCityExtra } from "@/lib/city-extra";
 
 // Pre-render toate locațiile la build
 export function generateStaticParams() {
@@ -39,11 +41,11 @@ export async function generateMetadata(
   const offer = getLocalOffer(loc.slug);
   return {
     title: offer
-      ? `Site pentru afacerea ta din ${loc.name} — 1.500 lei, gata în 14 zile | Imperial Media`
-      : `Creare Site Web ${loc.name} — Web Design, Magazine Online, Promovare | Imperial Media`,
+      ? `Site pentru afacerea ta din ${loc.name} — 1.500 lei, gata în 14 zile`
+      : `Creare site web ${loc.name} — firmă de web design, de la 1.500 lei`,
     description: offer
       ? `Site de prezentare pentru afaceri din ${loc.name}: 1.500 lei, gata în maximum 14 zile. Cadou: articol în ${offer.newspaper.name}, campanie Facebook 5 zile, pagina de Facebook și profilul Google. Estimare în 2 minute.`
-      : `Creare site web în ${loc.name} de la 699€, magazine online de la 1.200€, promovare în 50 de ziare. Web design custom pentru afaceri din ${loc.name}, ${loc.county} — estimare gratuită în 2 minute.`,
+      : `Firmă de web design pentru afaceri din ${loc.name}: creare și realizare site web de prezentare de la 1.500 lei, magazin online de la 4.000 lei, construite de la zero, gata în ~2 săptămâni. Estimare gratuită în 2 minute.`,
     alternates: { canonical: `${siteConfig.url}/creare-site-web/${loc.slug}` },
     openGraph: {
       title: `Creare Site Web ${loc.name} | Imperial Media`,
@@ -70,8 +72,6 @@ export default async function LocationPage(
 
   // Cifre locale derivate din populația reală — fiecare pagină de oraș devine unică
   const popK = Math.round(loc.population / 1000);
-  const firmsEst = Math.round(loc.population / 38);
-  const searchesEst = Math.round(loc.population * 0.6);
   // Profilul economic scris de mână + proiectele reale livrate în zonă — conținut de necopiat
   const economy = cityEconomyProfile(loc.slug, loc.region);
   const localProjects = importedProjects
@@ -83,13 +83,13 @@ export default async function LocationPage(
       icon: Code2,
       title: `Website prezentare ${loc.name}`,
       text: `Site-uri de prezentare custom pentru firme din ${loc.name} — design modern, responsive, optimizat SEO.`,
-      price: offer ? "1.500 lei" : "de la 699€",
+      price: offer ? "1.500 lei" : "de la 1.500 lei",
     },
     {
       icon: ShoppingBag,
       title: `Magazin online ${loc.name}`,
       text: `Magazine online performante pentru afaceri din ${loc.county} — plăți sigure, administrare ușoară.`,
-      price: offer ? "de la 3.499 lei" : "de la 1200€",
+      price: offer ? "de la 3.499 lei" : "de la 4.000 lei",
     },
     {
       icon: Palette,
@@ -101,16 +101,18 @@ export default async function LocationPage(
       icon: Megaphone,
       title: `Promovare online ${loc.name}`,
       text: `Campanii de promovare în 50+ ziare online — vizibilitate și SEO pentru afaceri locale din ${loc.county}.`,
-      price: "de la 200€",
+      price: "1.500 lei",
     },
   ];
 
-  const faqs = [
+  const cityContent = getCityContent(loc.slug);
+  const cityExtra = getCityExtra(loc.slug);
+  const baseFaqs = [
     {
       q: `Cât costă un site web în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un site de prezentare cu 5 pagini costă 1.500 lei și e gata în maximum 14 zile. Primești cadou articol în ${offer.newspaper.name}, campanie pe Facebook de 5 zile și pagina de Facebook plus profilul Google făcute de noi. Opțiunile (logo, programări, blog) au preț fix, de la 99 lei.`
-        : `Un site de prezentare custom pornește de la 699€, iar un magazin online de la 1200€. Prețul final depinde de funcționalități, pagini și complexitate. Folosește estimatorul nostru AI gratuit pentru un preț orientativ în 2 minute.`,
+        : `Un site de prezentare custom pornește de la 1.500 lei, iar un magazin online de la 4.000 lei. Prețul final depinde de funcționalități, pagini și complexitate. Folosește estimatorul nostru AI gratuit pentru un preț orientativ în 2 minute.`,
     },
     {
       q: `Cât durează să faceți un site pentru firma mea din ${loc.name}?`,
@@ -120,34 +122,26 @@ export default async function LocationPage(
     },
     {
       q: `Faceți și mentenanță după livrare?`,
-      a: `Da — primele 30 de zile sunt gratuite. După, oferim pachetul de Administrare (de la 50€/lună) care include backup, update-uri, articole SEO și suport.`,
-    },
-    {
-      q: `Lucrați doar cu firme din ${loc.name}?`,
-      a: `Nu — lucrăm cu clienți din toată România și diaspora. Dar avem experiență directă cu piața din ${loc.county} și ${loc.region}, ceea ce ne ajută să înțelegem mai bine nevoile locale.`,
+      a: `Da — primele 30 de zile sunt gratuite. După, oferim pachetul de Administrare (de la 100 lei/lună) care include backup, update-uri, articole SEO și suport.`,
     },
     {
       q: `Cât costă un magazin online în ${loc.name}?`,
       a: offer
         ? `Pentru afacerile din ${loc.name}, un magazin online pornește de la 3.499 lei, cu plăți cu cardul, design pe brand și SEO din structură. Prețul exact îl afli în 2 minute din estimarea de pe pagină.`
-        : `Un magazin online complet pornește de la 1.200€ și poate ajunge la 4.500€+ în funcție de numărul de produse, integrarea cu curieri și facturare. Include plăți cu cardul, design custom și SEO din structură. Cere estimarea exactă gratuit, în 2 minute.`,
+        : `Un magazin online complet pornește de la 4.000 lei, iar prețul final depinde de numărul de produse, integrarea cu curieri și facturare. Include plăți cu cardul, design custom și SEO din structură. Cere estimarea exactă gratuit, în 2 minute.`,
     },
-    {
-      q: `Faceți SEO și promovare online pentru firme din ${loc.name}?`,
-      a: offer
-        ? `Da — fiecare site vine cu SEO local din construcție (pagini optimizate, date structurate, viteză 90+), iar la lansare primești cadou articol în ${offer.newspaper.name} și 5 zile de promovare pe Facebook. Pentru „${loc.name} + serviciul tău" pe Google, combinația site rapid + profil Google Business + mențiuni în presă e cea care urcă.`
-        : `Da — fiecare site vine cu SEO local din construcție (pagini optimizate, date structurate, viteză 90+), iar campania de promovare în 50 de ziare online e inclusă la orice site nou. Pentru „${loc.name} + serviciul tău" pe Google, combinația site rapid + profil Google Business + mențiuni în presă e cea care urcă.`,
-    },
-    {
-      q: `Sunteți o agenție de web design potrivită pentru firme mici din ${loc.name}?`,
-      a: offer
-        ? `Da — majoritatea clienților noștri sunt firme mici și mijlocii: cabinete, saloane, service-uri, magazine, pensiuni. În ${loc.name} site-ul de prezentare costă 1.500 lei, iar site-ul se amortizează de obicei din primii 2-3 clienți noi aduși din online.`
-        : `Da — majoritatea clienților noștri sunt firme mici și mijlocii: cabinete, saloane, service-uri, magazine, pensiuni. Pachetele pornesc de la 699€ cu plata în 2 rate, iar site-ul se amortizează de obicei din primii 2-3 clienți noi aduși din online.`,
-    },
-    {
-      q: `Ce tehnologii folosiți?`,
-      a: `Totul este 100% custom — cod scris de la zero cu limbaje de programare moderne și rapide. NU folosim WordPress sau template-uri gata făcute. Rezultat: site-uri ultra-rapide cu scor Google PageSpeed peste 90.`,
-    },
+  ];
+  // Întrebări din firmele tipice ale orașului: text diferit pe fiecare oraș, din date reale.
+  const businessFaqs = (cityContent?.businesses ?? []).map((b) => ({
+    q: `Faceți site pentru ${b.name.charAt(0).toLowerCase() + b.name.slice(1)} din ${loc.name}?`,
+    a: `Da. Pentru ${b.name.charAt(0).toLowerCase() + b.name.slice(1)} din ${loc.name} și din județul ${loc.county}, site-ul are ce contează în domeniul ăsta: ${b.need}. Estimarea e gratuită.`,
+  }));
+  const faqs = [
+    ...(cityContent?.faqs ?? []),
+    ...(cityExtra?.faqs ?? []),
+    ...businessFaqs,
+    // La orașele cu text propriu păstrăm doar întrebarea de preț din cele generale.
+    ...(cityContent ? baseFaqs.slice(0, 1) : baseFaqs),
   ];
 
   const benefits = [
@@ -178,10 +172,10 @@ export default async function LocationPage(
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-text-muted sm:text-lg">
-            Echipă de web design cu 10+ ani experiență.
-            Creăm site-uri custom, magazine online și campanii de promovare
-            pentru afaceri din {loc.name} și {loc.county}.
-            Estimare gratuită în 2 minute cu AI-ul nostru.
+            Imperial Media este o firmă de web design care face site-uri pentru afaceri
+            din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei,
+            construite de la zero, fără șabloane, gata în aproximativ două săptămâni. Lucrăm cu firme
+            din tot județul {loc.county}; estimarea o primești gratuit, în 2 minute.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -206,6 +200,7 @@ export default async function LocationPage(
       </section>
       )}
 
+      {!cityContent && (<>
       {/* ─── BENEFITS ─── */}
       <section className="section border-t border-bg-border/40">
         <div className="container-app">
@@ -227,9 +222,10 @@ export default async function LocationPage(
           </div>
         </div>
       </section>
+      </>)}
 
       {/* Orașele cu ofertă locală au prețurile și apelul la acțiune în oferta de sus. */}
-      {!offer && (
+      {!offer && !cityContent && (
         <>
       {/* ─── SERVICII ─── */}
       <section className="section">
@@ -325,6 +321,37 @@ export default async function LocationPage(
         </>
       )}
 
+      {/* ─── TEXT SCRIS PENTRU ORAȘ (unde există) ─── */}
+      {cityContent && (
+        <section className="section border-t border-bg-border/40">
+          <div className="container-app max-w-3xl">
+            <h2 className="section-title">
+              Site-uri pentru afaceri din <span className="text-gradient">{loc.name}</span>
+            </h2>
+            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-text-muted">
+              {[...cityContent.intro, ...(cityExtra?.more ?? [])].map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <h3 className="mt-10 font-display text-lg font-extrabold text-text">
+              Ce site le trebuie afacerilor din {loc.name}
+            </h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {cityContent.businesses.map((b) => (
+                <li key={b.name} className="rounded-2xl border border-bg-border bg-white/5 p-4">
+                  <p className="font-semibold text-text">{b.name}</p>
+                  <p className="mt-1 text-sm text-text-muted">{b.need}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 rounded-2xl border border-brand-orange/30 bg-brand-orange/5 p-4 text-sm text-text">
+              Prețuri pentru firmele din {loc.name}: site de prezentare de la 1.500 lei, magazin online de la 4.000 lei.{" "}
+              <Link href="/pret-creare-site" className="font-semibold text-brand-orange underline">Vezi toate pachetele</Link>
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* ─── FAQ LOCAL ─── */}
       <section className="section border-t border-bg-border/40">
         <div className="container-app max-w-3xl">
@@ -388,18 +415,10 @@ export default async function LocationPage(
           <h2 className="text-center font-display text-xl font-extrabold text-text sm:text-2xl">
             Piața din {loc.name}, în cifre
           </h2>
-          <div className="mx-auto mt-6 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="mx-auto mt-6 grid max-w-xs grid-cols-1 gap-3">
             <div className="rounded-2xl border border-bg-border bg-white/5 p-5 text-center">
               <p className="font-display text-3xl font-extrabold text-brand-orange">~{popK}.000</p>
               <p className="mt-1 text-xs text-text-muted">locuitori în {loc.name}</p>
-            </div>
-            <div className="rounded-2xl border border-bg-border bg-white/5 p-5 text-center">
-              <p className="font-display text-3xl font-extrabold text-brand-orange">~{firmsEst.toLocaleString("ro-RO")}</p>
-              <p className="mt-1 text-xs text-text-muted">firme active estimate în zonă</p>
-            </div>
-            <div className="rounded-2xl border border-bg-border bg-white/5 p-5 text-center">
-              <p className="font-display text-3xl font-extrabold text-brand-orange">{searchesEst.toLocaleString("ro-RO")}+</p>
-              <p className="mt-1 text-xs text-text-muted">căutări locale estimate pe lună</p>
             </div>
           </div>
           {/* Potențialul orașului — profil economic scris de mână, unic per oraș */}
@@ -408,13 +427,6 @@ export default async function LocationPage(
               💡 Potențialul pieței din {loc.name}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-text-muted">{economy}</p>
-            <p className="mt-3 border-t border-bg-border/50 pt-3 text-sm leading-relaxed text-text-muted">
-              <strong className="text-text">Cum te ajută concret un site aici:</strong> cele{" "}
-              {searchesEst.toLocaleString("ro-RO")}+ căutări lunare din zonă sunt oameni care VOR ceva acum
-              — iar Google le arată primele 3-5 firme. Un site rapid, cu profil Google îngrijit, te mută în
-              fața lor: pentru multe firme din {loc.name}, asta înseamnă primii clienți noi din altă sursă
-              decât „din auzite" — măsurabili, lună de lună.
-            </p>
           </div>
         </div>
       </section>
@@ -508,24 +520,21 @@ export default async function LocationPage(
                 logo: `${siteConfig.url}/logo.png`,
                 telephone: siteConfig.phone,
                 email: siteConfig.email,
-                address: { "@type": "PostalAddress", addressCountry: "RO", addressRegion: loc.county },
+                address: { "@type": "PostalAddress", addressCountry: "RO", addressLocality: "Botoșani", addressRegion: "Botoșani" },
                 areaServed: [
                   { "@type": "City", name: loc.name },
                   { "@type": "AdministrativeArea", name: loc.county },
                 ],
-                priceRange: offer ? "1500 - 15000 RON" : "699€ - 5000€",
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: siteConfig.reviews.ratingValue,
-                  reviewCount: siteConfig.reviews.reviewCount,
-                },
+                priceRange: "1500 - 15000 RON",
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
                   name: `Servicii web design ${loc.name}`,
                   itemListElement: services.map((s) => ({
                     "@type": "Offer",
                     itemOffered: { "@type": "Service", name: s.title, description: s.text },
-                    priceSpecification: { "@type": "PriceSpecification", price: s.price, priceCurrency: offer ? "RON" : "EUR" },
+                    ...(Number(s.price.replace(/[^\d]/g, "")) > 0
+                      ? { priceSpecification: { "@type": "PriceSpecification", minPrice: Number(s.price.replace(/[^\d]/g, "")), priceCurrency: "RON" } }
+                      : {}),
                   })),
                 },
                 sameAs: [siteConfig.social.facebook, siteConfig.social.instagram],

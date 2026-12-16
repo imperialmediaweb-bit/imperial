@@ -1,12 +1,19 @@
 import { HomeSwitch } from "@/components/experience/HomeSwitch";
 import { Estimator } from "@/components/experience/Estimator";
 import { HeroCrystal } from "@/components/HeroCrystal";
+import { BuildScroll } from "@/components/home/BuildScroll";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PricingCards } from "@/components/PricingCards";
 import { ContactSection } from "@/components/ContactSection";
 import { FAQ } from "@/components/FAQ";
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.url },
+};
 
 export default function HomePage() {
   return (
@@ -15,6 +22,7 @@ export default function HomePage() {
         fallback={
           <>
             <HeroCrystal />
+            <BuildScroll />
             <Services />
             <Projects />
             <HowItWorks />

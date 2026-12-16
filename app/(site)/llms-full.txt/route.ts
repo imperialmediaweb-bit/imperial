@@ -17,10 +17,10 @@ export async function GET() {
 
 ### Cât costă un site web la Imperial Media?
 - Site Start (4 pagini, prezentare): 1.500 lei, totul inclus — livrat în câteva zile
-- Site de prezentare complet: de la 699€
-- Site cu funcționalități (programări, rezervări): 1.400-2.500€
-- Magazin online: de la 3.000 lei (bază) + opțiuni: plăți cu cardul +800, AWB automat +700, facturare automată +600, variante + filtre +500 lei
-- Aplicații web / SaaS / platforme: de la 3.500€, ofertă la cerere
+- Site de prezentare complet: de la 3.500 lei
+- Site cu funcționalități (programări, rezervări): 7.000–12.500 lei
+- Magazin online: de la 4.000 lei (bază) + opțiuni: plăți cu cardul +1.200, AWB automat +1.200, facturare automată +900, variante + filtre +500 lei
+- Aplicații web / SaaS / platforme: de la 17.500 lei, ofertă la cerere
 - Pachet Start Online (Google Business + Facebook, fără site): 500 lei
 
 ### Ce include prețul unui site?
@@ -59,6 +59,7 @@ Transfer bancar, pe baza facturii trimise de Imperial Media după semnarea contr
 50 de ziare online deținute de același grup: 41 locale (câte unul în fiecare județ al României — ex. Botoșani Expres, Bacău Expres, Argeș Expres) + 9 naționale. Folosită pentru campaniile de promovare ale clienților și pentru articolele lunare incluse în abonamente.
 
 ## Studii de caz (portofoliu: ${siteConfig.url}/proiecte)
+- Asociația Teona Ariana Suceava — creare site ONG de la zero: donații online (card, PayPal, transfer), 3,5%, calculator de sponsorizare cu ANAF, panou cu CRM pentru firme și e-mail integrat (${siteConfig.url}/proiecte/site-asociatia-teona-ariana-suceava)
 - Clinica Sfântul Gheorghe Botoșani — site medical cu programări
 - Nexit — marketplace românesc (SaaS)
 - Invofyx — platformă de facturare (SaaS)

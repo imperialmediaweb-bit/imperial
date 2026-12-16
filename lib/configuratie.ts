@@ -10,7 +10,7 @@ export type ConfigType = "start" | "prezentare" | "magazin";
 export const CONFIG_TYPES: Record<ConfigType, { name: string; base: number }> = {
   start: { name: "Site Start", base: 1500 },
   prezentare: { name: "Site Custom", base: 3500 },
-  magazin: { name: "Magazin online", base: 3000 },
+  magazin: { name: "Magazin online", base: 4000 },
 };
 
 export type ConfigOpt = { key: string; name: string; lei: number; monthly?: boolean };

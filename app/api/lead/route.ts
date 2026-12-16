@@ -66,7 +66,7 @@ export async function POST(req: Request) {
   const source = String(body?.source ?? "classic-form").trim();
   // Oferta locală pe județ: estimarea e în lei, nu în euro.
   const offer = String(body?.offer ?? "").trim().slice(0, 40);
-  const estimateCurrency = body?.estimateCurrency === "lei" ? "lei" : "€";
+  const estimateCurrency = "lei";
 
   const features = Array.isArray(body?.features)
     ? body.features.map(String).slice(0, 30)

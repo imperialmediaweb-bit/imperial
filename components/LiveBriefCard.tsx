@@ -9,6 +9,8 @@ import { getPackageByKey } from "@/lib/packages";
 import { LiveMockup } from "./LiveMockup";
 import { type LocalOffer, computeLocalEstimate, localGifts } from "@/lib/local-offer";
 
+const lei = (n: number | null) => (n ?? 0).toLocaleString("ro-RO");
+
 type Props = {
   brief: BriefState;
   onSubmit: () => void;
@@ -30,7 +32,7 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
     () => (offer ? computeLocalEstimate(brief) : computeLiveEstimate(brief)),
     [brief, offer]
   );
-  const cur = offer ? " lei" : "€";
+  const cur = " lei";
 
   const recommendedPkg = brief.recommendedPackage
     ? getPackageByKey(brief.recommendedPackage)
@@ -168,7 +170,7 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
                   </p>
                   <p className="mt-1 font-display text-2xl font-extrabold text-text sm:text-3xl">
                     <span className="text-gradient">
-                      {brief.estimate.min === brief.estimate.max ? brief.estimate.min : `${brief.estimate.min} – ${brief.estimate.max}`}{offer ? " lei" : " €"}
+                      {brief.estimate.min === brief.estimate.max ? lei(brief.estimate.min) : `${lei(brief.estimate.min)} – ${lei(brief.estimate.max)}`}{" lei"}
                     </span>
                   </p>
                   {brief.estimate.reasoning && (
@@ -235,8 +237,8 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
                         </span>
                         <span className="flex-shrink-0 whitespace-nowrap font-mono text-text">
                           {line.priceMin === line.priceMax
-                            ? `${line.priceMin}${cur}`
-                            : `${line.priceMin}–${line.priceMax}${cur}`}
+                            ? `${lei(line.priceMin)}${cur}`
+                            : `${lei(line.priceMin)}–${lei(line.priceMax)}${cur}`}
                         </span>
                       </motion.div>
                     ))}
@@ -256,8 +258,8 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
                   >
                     <span className="text-gradient">
                       {liveEstimate.totalMin === liveEstimate.totalMax
-                        ? `${liveEstimate.totalMin}${offer ? " lei" : " €"}`
-                        : `${liveEstimate.totalMin}–${liveEstimate.totalMax}${offer ? " lei" : " €"}`}
+                        ? `${lei(liveEstimate.totalMin)} lei`
+                        : `${lei(liveEstimate.totalMin)}–${lei(liveEstimate.totalMax)} lei`}
                     </span>
                   </motion.span>
                 </div>
@@ -276,7 +278,7 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
                     "✅ GA4 + Search Console",
                     "✅ Securitate maximă + SSL",
                     "✅ Domeniu + hosting 1 an",
-                    "🎁 Promovare 50 ziare (300€)",
+                    "🎁 Promovare 50 ziare (1.500 lei)",
                     "🛟 30 zile suport gratuit",
                   ]).map((item) => (
                     <span key={item} className="text-[10px] leading-snug text-text-muted">
@@ -294,7 +296,7 @@ export function LiveBriefCard({ brief, onSubmit, submitting, offer }: Props) {
                       Plată în 2 rate: 50% avans · 50% la livrare
                     </p>
                     <p className="mt-1.5 text-center text-[9px] leading-snug text-text-subtle">
-                      După anul 1: hosting+domeniu ~50-80€/an · Mentenanță opțională de la 50€/lună
+                      După anul 1: găzduire + domeniu incluse în administrare, de la 100 lei/lună
                     </p>
                   </>
                 )}

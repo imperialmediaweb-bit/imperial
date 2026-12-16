@@ -15,6 +15,7 @@ const nextConfig = {
       { protocol: "https", hostname: "s0.wp.com" },
       { protocol: "https", hostname: "image.thum.io" },
       { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
   async rewrites() {
@@ -41,7 +42,6 @@ const nextConfig = {
       ["/cere-oferta", "/brief"],
       ["/website-uri-de-prezentare", "/servicii"],
       ["/mentenanta-web", "/servicii"],
-      ["/dezvoltare-web", "/servicii"],
       ["/graphic-design", "/servicii"],
       ["/pr-marketing-digital", "/servicii"],
       ["/services-01", "/servicii"],

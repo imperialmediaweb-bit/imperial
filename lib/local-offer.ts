@@ -4,7 +4,7 @@
 //
 // Gândită pentru toate județele: o ofertă nouă = o intrare în LOCAL_OFFERS.
 // Pagina /creare-site-web/<slug> o afișează doar pentru orașele de aici, cu un
-// brief care estimează în lei; restul site-ului rămâne pe prețurile în euro.
+// brief care estimează în lei; restul site-ului folosește lista generală, tot în lei.
 
 import type { BriefState, LiveEstimate, EstimateLine } from "./brief-schema";
 
@@ -131,7 +131,7 @@ export function localOfferPrompt(o: LocalOffer): string {
   const extras = LOCAL_EXTRAS.map((e) => `- ${e.label}: ${e.price}`).join("\n");
   const gifts = localGifts(o).map((g) => `- ${g.title}`).join("\n");
   return `
-OFERTA LOCALĂ ${o.city.toUpperCase()} — ÎNLOCUIEȘTE COMPLET prețurile în euro de mai sus.
+OFERTA LOCALĂ ${o.city.toUpperCase()} — ÎNLOCUIEȘTE COMPLET prețurile generale de mai sus.
 Clientul a venit de pe pagina ofertei pentru ${o.city} (județul ${o.county}). Toate prețurile le dai ÎN LEI, după lista de mai jos. Nu pomeni euro, nivelurile 1a/1b/1c sau „50 de ziare".
 
 - Site de prezentare (5 pagini): ${LOCAL_SITE_PRICE} lei, gata în maximum ${LOCAL_DEADLINE_DAYS} zile de la primirea textelor și pozelor.

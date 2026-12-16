@@ -5,7 +5,8 @@
 export type Addon = { key: string; name: string; price: number; unit?: string; desc: string; onlyOnPage?: boolean };
 
 export const SITE_START_ADDONS: Addon[] = [
-  { key: "logo", name: "Logo", price: 300, desc: "dacă nu ai deja unul — creat pe brandul tău" },
+  { key: "logo", name: "Logo", price: 300, desc: "dacă nu ai deja unul — o propunere și 2 runde de modificări" },
+  { key: "identitate", name: "Identitate vizuală (logo, culori, fonturi)", price: 900, desc: "logo în 2–3 variante, culori, fonturi și fișiere pentru tipar și Facebook" },
   { key: "social", name: "Configurare Facebook + Google Business", price: 500, desc: "pagină de Facebook și profil Google Maps complete, cu poze optimizate" },
   { key: "fb-only", name: "Doar pagina de Facebook", price: 350, desc: "creare completă: copertă, descriere, buton de contact", onlyOnPage: true },
   { key: "gb-only", name: "Doar profilul Google Business", price: 200, desc: "firma pe Google Maps, cu program, poze și date de contact", onlyOnPage: true },

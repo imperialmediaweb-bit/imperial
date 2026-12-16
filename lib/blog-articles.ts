@@ -16,7 +16,7 @@ function generateCostArticles(): BlogArticle[] {
   return LOCATIONS.map((loc) => ({
     slug: `cat-costa-site-web-${loc.slug}`,
     title: `Cât costă un site web în ${loc.name} în 2026?`,
-    description: `Ghid complet de prețuri pentru creare site web în ${loc.name}, ${loc.county}. Pachete de la 699€, factori care influențează prețul, și cum să alegi.`,
+    description: `Ghid complet de prețuri pentru creare site web în ${loc.name}, ${loc.county}. Site de prezentare de la 1.500 lei, factori care influențează prețul, și cum să alegi.`,
     category: "Prețuri",
     date: "2026-04-15",
     readTime: "5 min",
@@ -51,7 +51,7 @@ const GENERAL_ARTICLES: BlogArticle[] = [
   {
     slug: "site-web-pentru-restaurant",
     title: "Site web pentru restaurant: meniu, rezervări, comenzi — prețuri 2026",
-    description: "Ghid complet: meniu digital, rezervări online, galerie, comenzi. Ce funcționalități are nevoie un restaurant, cât costă (de la 699€) și ce greșeli să eviți.",
+    description: "Ghid complet: meniu digital, rezervări online, galerie, comenzi. Ce funcționalități are nevoie un restaurant, cât costă (de la 1.500 lei) și ce greșeli să eviți.",
     category: "Industrii",
     date: "2026-08-16",
     readTime: "7 min",
@@ -60,7 +60,7 @@ const GENERAL_ARTICLES: BlogArticle[] = [
   {
     slug: "site-web-pentru-cabinet-medical",
     title: "Site web cabinet medical / stomatologic: preț, programări, GDPR — ghid 2026",
-    description: "Programări online, profil medici, secțiune servicii, GDPR. Cât costă un site medical profesional (699-1.500€) și ce trebuie să conțină obligatoriu.",
+    description: "Programări online, profil medici, secțiune servicii, GDPR. Cât costă un site medical profesional (de la 1.500 lei) și ce trebuie să conțină obligatoriu.",
     category: "Industrii",
     date: "2026-08-16",
     readTime: "7 min",
@@ -69,7 +69,7 @@ const GENERAL_ARTICLES: BlogArticle[] = [
   {
     slug: "site-web-pentru-salon-beauty",
     title: "Site web pentru salon de beauty / coafor / spa: ce trebuie și cât costă",
-    description: "Programări online, portofoliu, prețuri servicii, Instagram integrat. Ghid 2026 pentru saloane care vor clienți din online — de la 699€.",
+    description: "Programări online, portofoliu, prețuri servicii, Instagram integrat. Ghid 2026 pentru saloane care vor clienți din online — de la 1.500 lei.",
     category: "Industrii",
     date: "2026-08-16",
     readTime: "6 min",
@@ -122,7 +122,7 @@ const GENERAL_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "cat-costa-magazin-online-romania",
-    title: "Preț magazin online 2026: cât costă REAL în România (1.200-4.500€)",
+    title: "Preț magazin online 2026: cât costă REAL în România (6.000–22.500 lei)",
     description: "Prețuri reale pe fiecare tip de magazin online: platformă, plăți, livrare, mentenanță. Ce include fiecare buget și de unde vin costurile ascunse.",
     category: "E-commerce",
     date: "2026-08-16",
@@ -151,43 +151,39 @@ export function getArticleBySlug(slug: string): BlogArticle | undefined {
 // (Google devalorizează șabloanele identice; cifrele locale sunt diferențiatorul)
 function localStats(loc: Location) {
   const popK = Math.round(loc.population / 1000);
-  const firms = Math.round(loc.population / 38); // ~1 firmă activă la 38 de locuitori (media urbană RO)
-  const searches = Math.round(loc.population * 0.6); // căutări locale lunare estimate pe servicii
-  return { popK, firms, searches };
+  return { popK };
 }
 
 export function generateCostContent(loc: Location): string {
-  const { popK, firms } = localStats(loc);
-  return `Un site web profesional în ${loc.name} pornește de la **699€** pentru un site de prezentare cu 5 pagini și de la **1200€** pentru un magazin online.
+  const { popK } = localStats(loc);
+  return `Un site web profesional în ${loc.name} pornește de la **1.500 lei** pentru un site de prezentare cu 5 pagini și de la **4.000 lei** pentru un magazin online.
 
 ## Piața din ${loc.name}, în cifre
 
-${loc.name} are aproximativ **${popK}.000 de locuitori** și, la media urbană din România, în jur de **${firms.toLocaleString("ro-RO")} de firme active** în oraș și împrejurimi. Concret: indiferent de domeniu, ai zeci sau sute de concurenți locali — iar clientul care caută pe Google „${loc.name}" + serviciul tău alege aproape întotdeauna dintre primele rezultate. În ${loc.county}, firmele cu site profesional și profil Google îngrijit domină sistematic aceste căutări, indiferent de mărimea lor reală.
+${loc.name} are aproximativ **${popK}.000 de locuitori**. Concret: indiferent de domeniu, ai zeci sau sute de concurenți locali — iar clientul care caută pe Google „${loc.name}" + serviciul tău alege aproape întotdeauna dintre primele rezultate. În ${loc.county}, firmele cu site profesional și profil Google îngrijit domină sistematic aceste căutări, indiferent de mărimea lor reală.
 
 ## Ce influențează prețul unui site în ${loc.name}?
 
 Prețul unui site web depinde de mai mulți factori:
 
 **1. Tipul de site**
-- **Site prezentare** (5 pagini): de la 699€ — ideal pentru firme mici, cabinete, saloane din ${loc.name}
-- **Magazin online** (20+ produse): de la 1200€ — pentru comerț online din ${loc.county}
+- **Site prezentare** (5 pagini): de la 1.500 lei — ideal pentru firme mici, cabinete, saloane din ${loc.name}
+- **Magazin online** (20+ produse): de la 4.000 lei — pentru comerț online din ${loc.county}
 - **Site complex / custom**: preț la cerere — aplicații web, platforme, integrări speciale
 
 **2. Funcționalități extra**
-- Rezervări / programări online: +120-180€
-- Plăți cu cardul: +200€
-- Blog: +80-120€
-- Galerie / portofoliu: +80-120€
-- Multilimbă: +120-180€
-- Formular avansat: +120-180€
+- Programări automate în calendar + reamintire pe email: +399 lei
+- Comenzi online simple (restaurante, livrări): +599 lei
+- Blog / noutăți: +199 lei
+- Pagină în plus: +99 lei / pagină
+- A doua limbă: +499 lei
 
 **3. Logo și branding**
-- Dacă nu ai logo, îl facem noi: +150-250€
-- Identitate vizuală completă: preț la cerere
+- Logo nou: +199 lei
+- Identitate vizuală (logo, culori, fonturi): +399 lei
 
-**4. Urgență**
-- Termen standard (2-4 săptămâni): inclus în preț
-- Urgență "cât mai repede": +100€
+**4. Termen**
+- Site de prezentare: gata în maximum 14 zile de la primirea textelor și pozelor
 
 ## Ce include un site de la Imperial Media?
 
@@ -196,7 +192,7 @@ Toate site-urile noastre pentru clienți din ${loc.name} includ:
 - ✅ Responsive pe toate dispozitivele
 - ✅ Domeniu + hosting gratuit primul an
 - ✅ Optimizare SEO de bază
-- ✅ **BONUS: campanie de promovare în 50 ziare online** (valoare 200€)
+- ✅ **BONUS: campanie de promovare în 50 ziare online** 
 
 ## De ce Imperial Media pentru ${loc.name}?
 
@@ -204,7 +200,7 @@ Cu peste **10 ani de experiență** și **200+ clienți** din toată România, I
 - Cod modern, rapid — site-uri cu scor Google PageSpeed peste 90
 - Suport 30 zile gratuit post-lansare
 - Plată în 2 rate: 50% avans + 50% la livrare
-- Administrare opțională de la 50€/lună
+- Administrare opțională de la 100 lei/lună
 
 ## Primește estimare gratuită
 
@@ -212,10 +208,10 @@ Folosește [consultantul nostru digital AI](/consultanta) pentru a afla exact c�
 }
 
 export function generatePromoContent(loc: Location): string {
-  const { popK, searches } = localStats(loc);
+  const { popK } = localStats(loc);
   return `Vrei mai mulți clienți pentru afacerea ta din ${loc.name}? Iată strategiile concrete care funcționează în ${loc.county} în 2026.
 
-La o populație de circa **${popK}.000 de locuitori**, în ${loc.name} se fac lunar zeci de mii de căutări locale pe Google (estimativ **${searches.toLocaleString("ro-RO")}+** pe servicii și produse). Fiecare strategie de mai jos țintește exact aceste căutări — ale oamenilor din orașul tău, aflați deja în căutarea a ceea ce vinzi.
+La o populație de circa **${popK}.000 de locuitori**, în ${loc.name} oamenii caută zilnic pe Google servicii și produse din oraș. Fiecare strategie de mai jos țintește exact aceste căutări — ale oamenilor din orașul tău, aflați deja în căutarea a ceea ce vinzi.
 
 ## 1. Google Business Profile (GRATUIT)
 
@@ -228,7 +224,7 @@ Primul lucru pe care trebuie să-l faci — e **gratuit** și durează 15 minute
 ## 2. Site web profesional
 
 87% din consumatori caută online înainte să cumpere. Fără site, ești **invizibil** pentru ei.
-- Un site de prezentare pornește de la **699€**
+- Un site de prezentare pornește de la **1.500 lei**
 - Returnarea investiției: primii 2-3 clienți noi plătesc site-ul
 - Include: design custom, SEO, domeniu, hosting
 
@@ -239,7 +235,7 @@ Cea mai rapidă metodă de vizibilitate în ${loc.county}:
 - **50+ linkuri dofollow** → boost SEO masiv
 - Distribuire pe Facebook-ul fiecărei publicații
 - Raport complet în 24h
-- Preț: **200€** per campanie (sau **GRATUIT** la orice site nou)
+- Preț: **1.500 lei** per campanie (sau **GRATUIT** la orice site nou)
 - Includ și ziar local din ${loc.county}: ${loc.name} Expres
 
 ## 4. Social media activ
@@ -253,14 +249,14 @@ Nu trebuie să fii pe TOATE platformele — alege 1-2:
 
 Dacă vrei rezultate IMEDIATE:
 - Campanii locale targetate pe ${loc.name} și ${loc.county}
-- Buget recomandat: 200-500€/lună
-- ROI tipic: 3-5x (la fiecare 1€ investit, câștigi 3-5€)
+- Buget recomandat: 1.000–2.500 lei/lună
+- ROI tipic: 3-5x (la fiecare leu investit, câștigi 3–5 lei)
 
 ## Plan de acțiune pentru afaceri din ${loc.name}
 
-**Luna 1:** Google Business + Site profesional (699€ + gratuit)
-**Luna 2:** Campanie 50 ziare + Facebook activ (gratuit la site + 0€)
-**Luna 3+:** SEO + conținut lunar (50€/lună administrare)
+**Luna 1:** Google Business + Site profesional (de la 1.500 lei)
+**Luna 2:** Campanie 50 ziare + Facebook activ (gratuit la site)
+**Luna 3+:** SEO + conținut lunar (administrare de la 100 lei/lună)
 
 **Rezultat estimat:** +30-50% vizibilitate locală în 3 luni.
 
@@ -292,7 +288,7 @@ Cu Google Business Profile + un site optimizat, apari pe Maps ȘI în căutări.
 Știi exact câți vizitatori ai, de unde vin, ce fac pe site. Marketing-ul tradițional nu-ți dă asta.
 
 ## 7. Costul e mai mic ca niciodată
-Un site profesional pornește de la **699€**. Un angajat costă mai mult pe lună.
+Un site profesional pornește de la **1.500 lei**. Un angajat costă mai mult pe lună.
 
 ## 8. Mobile first — 70% din trafic vine de pe telefon
 Un site responsive captează toți acești vizitatori. Fără site, îi pierzi pe toți.
@@ -305,30 +301,30 @@ Vrei Facebook Ads? Ai nevoie de landing page. Vrei Google Ads? Ai nevoie de site
 
 ## Cât costă?
 
-- Site prezentare: de la **699€**
-- Magazin online: de la **1200€**
+- Site prezentare: de la **1.500 lei**
+- Magazin online: de la **4.000 lei**
 - BONUS: campanie promovare în 50 ziare **gratuit** la orice site nou
 
 [Primește estimare gratuită →](/brief)`,
 
-    "cat-costa-magazin-online-romania": `Răspunsul scurt: în România, în 2026, un magazin online profesional costă între **1.200€ și 4.500€** ca investiție inițială, plus **50-150€/lună** întreținere. Mai jos ai defalcarea exactă, ca să știi ce primești la fiecare buget — și unde se ascund costurile despre care nu-ți spune nimeni.
+    "cat-costa-magazin-online-romania": `Răspunsul scurt: în România, în 2026, un magazin online profesional costă între **6.000 lei și 22.500 lei** ca investiție inițială, plus **250–750 lei/lună** întreținere. Mai jos ai defalcarea exactă, ca să știi ce primești la fiecare buget — și unde se ascund costurile despre care nu-ți spune nimeni.
 
 ## Prețuri reale pe tipuri de magazin online
 
-- **1.200-1.800€** — magazin de pornire: până la ~50 de produse, plăți cu cardul, design adaptat pe brand, livrare prin curier integrată manual. Suficient pentru un business la început care vinde o gamă restrânsă.
-- **1.800-3.000€** — magazinul standard serios: sute de produse, integrare curieri (AWB automat), facturare automată, filtre și căutare, blog pentru SEO. Aici se află majoritatea magazinelor care chiar vând.
-- **3.000-4.500€+** — magazin avansat: mii de produse, import automat de la furnizori, abonamente, configuratoare, integrare cu gestiunea (SmartBill, Oblio), multi-limbă.
+- **6.000–9.000 lei** — magazin de pornire: până la ~50 de produse, plăți cu cardul, design adaptat pe brand, livrare prin curier integrată manual. Suficient pentru un business la început care vinde o gamă restrânsă.
+- **9.000–15.000 lei** — magazinul standard serios: sute de produse, integrare curieri (AWB automat), facturare automată, filtre și căutare, blog pentru SEO. Aici se află majoritatea magazinelor care chiar vând.
+- **15.000–22.500 lei+** — magazin avansat: mii de produse, import automat de la furnizori, abonamente, configuratoare, integrare cu gestiunea (SmartBill, Oblio), multi-limbă.
 
 ## Costurile pe care ți le spune abia factura
 
 - **Procesatorul de plăți**: 1-2% + 0,5-1 leu pe tranzacție (Stripe, Netopia, PayU). Nu e evitabil — e costul încasării.
-- **Hosting**: 5-30€/lună la volum normal. La noi, primul an e inclus.
-- **Mentenanța**: 50-150€/lună — actualizări, backup, mici modificări. Un magazin neîntreținut se strică în 6-12 luni, garantat.
-- **Marketing la lansare**: fără buget de promovare, un magazin nou nu are trafic. Calculează minim 200-500€/lună primele 3 luni sau folosește campania de presă în 50 de ziare (la noi e inclusă).
+- **Hosting**: 0–150 lei/lună la volum normal. La noi, primul an e inclus.
+- **Mentenanța**: 250–750 lei/lună — actualizări, backup, mici modificări. Un magazin neîntreținut se strică în 6-12 luni, garantat.
+- **Marketing la lansare**: fără buget de promovare, un magazin nou nu are trafic. Calculează minim 1.000–2.500 lei/lună primele 3 luni sau folosește campania de presă în 50 de ziare (la noi e inclusă).
 
 ## De ce diferă prețurile atât de mult între oferte?
 
-Pentru că „magazin online" înseamnă orice, de la un șablon de 300€ instalat în 2 ore până la o platformă construită pe nevoile tale. Diferențele reale: cine face designul (șablon vs custom), cine răspunde când crapă ceva, viteza (Google penalizează magazinele lente), și dacă SEO e făcut de la structură sau „adăugat" la final. Un magazin ieftin care nu vinde e cel mai scump magazin.
+Pentru că „magazin online" înseamnă orice, de la un șablon de 1.500 lei instalat în 2 ore până la o platformă construită pe nevoile tale. Diferențele reale: cine face designul (șablon vs custom), cine răspunde când crapă ceva, viteza (Google penalizează magazinele lente), și dacă SEO e făcut de la structură sau „adăugat" la final. Un magazin ieftin care nu vinde e cel mai scump magazin.
 
 ## Întrebări pe care să le pui ORICĂRUI furnizor
 
@@ -339,7 +335,7 @@ Pentru că „magazin online" înseamnă orice, de la un șablon de 300€ insta
 
 ## Cât costă la Imperial Media
 
-Magazinele noastre pornesc de la **1.800€** — design 100% custom (nu șablon), plăți integrate, curieri cu AWB automat, SEO din structură, domeniu + hosting primul an, iar **campania de promovare în 50 de ziare online e inclusă**. Vezi și [cât costă un site de prezentare](/blog/de-ce-ai-nevoie-de-site-web) dacă nu vinzi încă produse fizice.
+Magazinele noastre pornesc de la **4.000 lei** — design 100% custom (nu șablon), plăți integrate, curieri cu AWB automat, SEO din structură, domeniu + hosting primul an, iar **campania de promovare în 50 de ziare online e inclusă**. Vezi și [cât costă un site de prezentare](/blog/de-ce-ai-nevoie-de-site-web) dacă nu vinzi încă produse fizice.
 
 Vrei cifra exactă pentru cazul tău? [Estimarea cu consultantul AI durează 2 minute](/consultanta) — spui ce vinzi, primești bugetul defalcat, fără obligații.`,
 
@@ -365,8 +361,8 @@ Dacă ai deja livrare prin aplicații (Glovo, Tazz), un modul propriu de comenzi
 
 ## Cât costă site-ul unui restaurant
 
-- **Site de prezentare cu meniu + rezervări: de la 699€** — acoperă 90% din restaurante.
-- **Cu modul de comenzi online: 1.400-2.500€.**
+- **Site de prezentare cu meniu + rezervări: de la 1.500 lei.**
+- **Cu modul de comenzi online: de la 2.099 lei** (1.500 lei + 599 lei).
 - La Imperial Media, orice site nou include **campania de promovare în 50 de ziare online** — exact genul de mențiuni care urcă restaurantul în căutările locale și în recomandările AI.
 
 Vrei să vezi pe cifrele tale? [Radiografia Afacerii](/service) îți scanează restaurantul (Google, recenzii, site, competiție locală) și îți spune exact unde pierzi clienți. Sau [cere o estimare în 2 minute](/brief).`,
@@ -392,8 +388,8 @@ O pagină pe FIECARE serviciu important („implant dentar", „detartraj", „e
 
 ## Cât costă
 
-- **Site cabinet (prezentare + servicii + programare prin formular): 699-1.000€**
-- **Cu programări online în calendar + notificări: 1.400-1.500€**
+- **Site cabinet (prezentare + servicii + programare prin formular): de la 1.500 lei**
+- **Cu programări online în calendar + notificări: de la 1.899 lei** (1.500 lei + 399 lei)
 - Include la noi: design custom, GDPR configurat corect, SEO pe paginile de servicii, domeniu + hosting primul an, plus **promovarea în 50 de ziare online** — mențiunile în presă contează și pentru pacienți, și pentru Google.
 
 Ai deja site sau profil Google? [Radiografia Afacerii](/service) îți arată în 5 minute cum stă cabinetul tău față de celelalte din oraș — recenzii, vizibilitate, ce văd pacienții când te caută. Sau [cere direct o estimare](/brief).`,
@@ -415,8 +411,8 @@ Ai deja site sau profil Google? [Radiografia Afacerii](/service) îți arată î
 
 ## Cât costă site-ul unui salon
 
-- **Site de prezentare cu servicii, prețuri, portofoliu și formular de programare: de la 699€**
-- **Cu sistem de programări online (calendar pe angajate, confirmări automate): 1.400-1.800€**
+- **Site de prezentare cu servicii, prețuri, portofoliu și formular de programare: de la 1.500 lei**
+- **Cu sistem de programări online (calendar, confirmări automate): de la 1.899 lei** (1.500 lei + 399 lei)
 - La Imperial Media, orice site include design custom (nu șablon roz generic), SEO local ca să apari la „salon + orașul tău", domeniu + hosting primul an și **campania de promovare în 50 de ziare online**.
 
 Curioasă cum stă salonul tău acum? [Radiografia Afacerii](/service) îți scanează prezența online (Google, recenzii, competiția din oraș) și îți spune exact ce te costă fiecare lipsă. Sau [cere o estimare în 2 minute](/brief).`,
@@ -450,12 +446,12 @@ Poze bune pe fond curat, descrieri UNICE (nu copiate de la furnizor — Google p
 Un magazin nou fără promovare = zero trafic, oricât de frumos ar fi. Ordinea corectă:
 - **Săptămâna 1**: [profil Google Business](/blog/google-business-profile-ghid) + Google Merchant Center (produsele tale în tab-ul Shopping, gratuit)
 - **Luna 1**: campanie de presă — mențiunile în publicații urcă domeniul în Google (la noi, **50 de ziare online incluse** la orice magazin)
-- **Lunile 1-3**: reclame pe produsele vedetă (200-500€/lună) + [SEO local](/blog/seo-local-ghid-romania) dacă ai și punct fizic
+- **Lunile 1-3**: reclame pe produsele vedetă (1.000–2.500 lei/lună) + [SEO local](/blog/seo-local-ghid-romania) dacă ai și punct fizic
 
 ## Cât te costă totul, cinstit
 
-- Magazinul: **1.200-4.500€** o dată ([defalcarea completă pe bugete aici](/blog/cat-costa-magazin-online-romania))
-- Lunar: hosting + mentenanță 50-150€, plăți 1-2% din încasări, marketing 200-500€ la început
+- Magazinul: **6.000–22.500 lei** o dată ([defalcarea completă pe bugete aici](/blog/cat-costa-magazin-online-romania))
+- Lunar: hosting + mentenanță 250–750 lei, plăți 1-2% din încasări, marketing 1.000–2.500 lei la început
 
 Vrei planul exact pe produsele tale? [Consultantul AI îți face estimarea în 2 minute](/consultanta) — ce platformă ți se potrivește, cât costă, în ce ordine lansezi.`,
 
@@ -532,8 +528,8 @@ Nu ai timp de toate astea? La orice site făcut de noi, **setarea Google Busines
 
 ## Prețul REAL, pe 3 ani
 
-- **WordPress cu temă**: 300-800€ la instalare. Dar: plugin-uri premium 100-300€/an, mentenanță obligatorie (actualizări la temă, plugin-uri, PHP — se strică LUNAR câte ceva) 30-80€/lună, curățare după un hack 200-500€. Total realist pe 3 ani: **1.500-3.500€**.
-- **Site custom**: 699-1.500€ la construire. Fără licențe, fără plugin-uri de actualizat, mentenanță minimă (50€/lună opțional, include modificări). Total pe 3 ani: **700-2.300€**.
+- **WordPress cu temă**: 1.500–4.000 lei la instalare. Dar: plugin-uri premium 500–1.500 lei/an, mentenanță obligatorie (actualizări la temă, plugin-uri, PHP — se strică LUNAR câte ceva) 150–400 lei/lună, curățare după un hack 1.000–2.500 lei. Total realist pe 3 ani: **7.500–17.500 lei**.
+- **Site custom la noi**: de la 1.500 lei la construire. Fără licențe, fără plugin-uri de actualizat; administrare de la 100 lei/lună (găzduire, backup, modificări mici).
 Ieftin la intrare nu înseamnă ieftin.
 
 ## Viteza — factorul pe care Google îl măsoară
@@ -548,7 +544,7 @@ WordPress cu temă de 40$ încarcă 2-4 MB de cod generic pe fiecare pagină (pa
 
 Sinceritate completă:
 - Publici articole ZILNIC cu o echipă de redactori — CMS-ul matur ajută
-- Buget sub 500€ și accepți compromisurile de mai sus în cunoștință de cauză
+- Buget sub 2.500 lei și accepți compromisurile de mai sus în cunoștință de cauză
 - Ai deja pe cineva care se ocupă de mentenanță
 
 ## Când custom e fără discuție
@@ -560,7 +556,7 @@ Sinceritate completă:
 
 ## Concluzia noastră (evident subiectivă, dar argumentată)
 
-Noi construim custom pentru că vindem rezultatul, nu instalarea: site-uri cu PageSpeed 90+, care nu se sparg și nu cer taxă lunară de „să nu moară". De la **699€**, cu domeniu, hosting primul an și [promovarea în 50 de ziare online inclusă](/blog/seo-local-ghid-romania). [Cere estimarea pentru cazul tău](/brief) — 2 minute, cifră concretă.`,
+Noi construim custom pentru că vindem rezultatul, nu instalarea: site-uri cu PageSpeed 90+, care nu se sparg și nu cer taxă lunară de „să nu moară". De la **1.500 lei**, cu domeniu, hosting primul an și [promovarea în 50 de ziare online inclusă](/blog/seo-local-ghid-romania). [Cere estimarea pentru cazul tău](/brief) — 2 minute, cifră concretă.`,
 
     "greseli-site-web-firme": `Multe firme au site — dar un site prost e mai rău decât niciunul. Iată cele mai frecvente greșeli:
 

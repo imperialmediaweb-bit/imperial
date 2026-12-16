@@ -63,7 +63,7 @@ export const sessionCookie = (token: string) => ({
   value: token,
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "strict" as const,
+  sameSite: "lax" as const, // lax: cookie-ul trebuie să vină și la întoarcerea din BT (redirect de pe alt site); aprobat de Ionuț
   path: "/",
   maxAge: MAX_AGE,
 });

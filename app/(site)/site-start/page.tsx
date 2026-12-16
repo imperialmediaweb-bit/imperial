@@ -17,7 +17,7 @@ import { siteStartPriceRon } from "@/lib/stripe";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Site de prezentare — 1.500 lei, gata în câteva zile | Imperial Media",
+  title: "Site de prezentare — 1.500 lei, gata în câteva zile",
   description:
     "Site profesional cu 5 pagini + blog: 1.500 lei, domeniu + găzduire incluse în administrare (de la 100 lei/lună), livrat în câteva zile. Construit de la zero, fără șabloane. Suma se scade din Site Custom.",
   alternates: { canonical: `${siteConfig.url}/site-start` },
@@ -173,7 +173,7 @@ export default function SiteStartPage() {
           </div>
           <p className="mx-auto mt-8 max-w-xl text-sm text-text-muted">
             Cu peste <b className="text-text">10 ani de experiență și 200+ clienți</b>, suntem agenția care
-            construiește și site-urile mari, de mii de euro — Site Start e aceeași calitate, în format mic.
+            construiește și site-urile mari, de zeci de mii de lei — Site Start e aceeași calitate, în format mic.
           </p>
           <div className="mx-auto mt-4 max-w-xl rounded-2xl border border-green-500/30 bg-green-500/5 p-4 text-sm text-text-muted">
             <b className="text-text">💰 Banii tăi nu se pierd niciodată — uite cum:</b> plătești {price} lei acum.

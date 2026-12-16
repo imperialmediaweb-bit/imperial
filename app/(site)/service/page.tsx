@@ -52,7 +52,7 @@ const BUSINESS_TYPES = [
 ];
 
 const CLIENTS_OPTS = ["Sub 20 / lună", "20-50 / lună", "50-100 / lună", "Peste 100 / lună"];
-const VALUE_OPTS = ["Sub 50€", "50-200€", "200-500€", "Peste 500€"];
+const VALUE_OPTS = ["Sub 250 lei", "250–1.000 lei", "1.000–2.500 lei", "Peste 2.500 lei"];
 const EMPLOYEE_OPTS = ["Doar eu", "2-5", "6-15", "Peste 15"];
 // Modelul de încasare schimbă complet matematica raportului: un membru de club cu
 // cotizație anuală nu e „un client pe vizită" — pierderile se calculează pe modelul LUI.
@@ -60,13 +60,13 @@ const PAY_MODEL_OPTS = ["Pe vizită / comandă", "Abonament lunar", "Abonament /
 const PAY_MODEL_HINT: Record<string, string> = {
   "Pe vizită / comandă": "cât lasă un client la O vizită sau comandă",
   "Abonament lunar": "valoarea abonamentului PE LUNĂ",
-  "Abonament / cotizație anuală": "valoarea abonamentului / cotizației PE AN (ex: 600€/an)",
+  "Abonament / cotizație anuală": "valoarea abonamentului / cotizației PE AN (ex: 3.000 lei/an)",
   "Proiect / contract unic": "valoarea medie a UNUI proiect / contract",
 };
 // La cotizații anuale și proiecte, sumele sunt alt ordin de mărime decât la o vizită
 const valueOptsFor = (model: string) =>
   model === "Abonament / cotizație anuală" || model === "Proiect / contract unic"
-    ? ["Sub 500€", "500-1.500€", "1.500-3.000€", "Peste 3.000€"]
+    ? ["Sub 2.500 lei", "2.500–7.500 lei", "7.500–15.000 lei", "Peste 15.000 lei"]
     : VALUE_OPTS;
 
 // Dictare vocală (Web Speech API, ro-RO) — patronul POVESTEȘTE în loc să scrie.
@@ -527,7 +527,7 @@ export default function ServicePage() {
         </h1>
         <p className="section-subtitle mx-auto max-w-xl text-center">
           Raport pe date reale — Google, ANAF, competiția, testul AI — cu planul tău de creștere pe 12 luni.
-          Plus <b className="text-text">articolul tău de promovare, publicat în 50 de ziare online</b> (pachetul de 300€, inclus).
+          Plus <b className="text-text">articolul tău de promovare, publicat în 50 de ziare online</b> (pachetul de 1.500 lei, inclus).
         </p>
 
         {/* Prețul, compact */}
@@ -543,7 +543,7 @@ export default function ServicePage() {
                 <span className="font-display text-lg font-extrabold text-brand-orangeLight">{price} lei</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-bg-border bg-bg-soft/60 px-4 py-2 text-xs font-semibold text-text-muted">
-                🗞️ + promovare în 50 de ziare online (300€), cadou
+                🗞️ + promovare în 50 de ziare online (1.500 lei), cadou
               </span>
               {promo && promo.kind === "partner" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/40 bg-green-500/10 px-4 py-2 text-xs font-bold text-green-300">
@@ -564,7 +564,7 @@ export default function ServicePage() {
           <a href="/service/exemplu" className="font-semibold text-text-muted underline decoration-brand-orange/60 underline-offset-4 hover:text-brand-orange">
             📄 Vezi un raport-exemplu complet, înainte să dai un leu
           </a>
-          <span>🗞️ Include articolul tău de promovare în 50 de ziare online (300€)</span>
+          <span>🗞️ Include articolul tău de promovare în 50 de ziare online (1.500 lei)</span>
           {price !== 0 && <span>💰 Suma se scade integral din orice pachet, în 30 de zile</span>}
         </div>
 
@@ -1079,7 +1079,7 @@ export default function ServicePage() {
                 </p>
                 {preview.data.lostRevenuePerMonth > 0 && (
                   <p className="mt-1 text-lg font-bold text-text">
-                    ≈ {preview.data.lostRevenuePerMonth.toLocaleString("ro-RO")}€ venituri pierdute lunar
+                    ≈ {preview.data.lostRevenuePerMonth.toLocaleString("ro-RO")} lei venituri pierdute lunar
                   </p>
                 )}
                 <p className="mt-2 text-xs text-text-subtle">Estimare bazată pe cifrele tale + datele reale scanate</p>
@@ -1122,7 +1122,7 @@ export default function ServicePage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <Newspaper className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-orange" />
-                      <span><b className="text-text">CADOU: articol de promovare despre afacerea ta, publicat în toate cele 50 de ziare online din rețeaua Media Expres</b> — pachetul de publicare de 300€, inclus</span>
+                      <span><b className="text-text">CADOU: articol de promovare despre afacerea ta, publicat în toate cele 50 de ziare online din rețeaua Media Expres</b> — pachetul de publicare de 1.500 lei, inclus</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />

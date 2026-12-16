@@ -4,7 +4,7 @@
 // pornesc după prima interacțiune — pagina se afișează și răspunde instant.
 
 import dynamic from "next/dynamic";
-import { useAfterInteraction } from "../ids/hooks";
+import { useRealInteraction as useAfterInteraction } from "../ids/hooks";
 
 const ScrollProgress = dynamic(() => import("./ScrollProgress").then((m) => m.ScrollProgress), { ssr: false });
 const LightThread = dynamic(() => import("./LightThread").then((m) => m.LightThread), { ssr: false });

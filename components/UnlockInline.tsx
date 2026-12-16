@@ -51,7 +51,7 @@ export function UnlockInline({ token, price, initialEmail = "" }: { token: strin
         </li>
         <li className="flex items-start gap-2">
           <Newspaper className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-orange" />
-          <span><b className="text-text">CADOU: articolul tău de promovare în 50 de ziare online</b> (pachetul de 300€)</span>
+          <span><b className="text-text">CADOU: articolul tău de promovare în 50 de ziare online</b> (pachetul de 1.500 lei)</span>
         </li>
         <li className="flex items-start gap-2">
           <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-400" />

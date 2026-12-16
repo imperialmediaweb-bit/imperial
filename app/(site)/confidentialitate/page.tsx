@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Politica de confidențialitate — Imperial Media",
+  title: "Politica de confidențialitate",
   description: "Cum colectăm, folosim și protejăm datele tale pe imperial-media.ro.",
 };
 

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { getAllArticles } from "@/lib/blog-articles";
+import { getPublishedPosts } from "@/lib/auto-blog";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Blog — Articole despre web design, SEO și marketing digital",
@@ -9,8 +12,18 @@ export const metadata: Metadata = {
     "Articole, ghiduri și sfaturi despre creare site web, SEO local, promovare online, și marketing digital pentru afaceri din România.",
 };
 
-export default function BlogPage() {
-  const articles = getAllArticles();
+export default async function BlogPage() {
+  // Articolele automate (cele mai noi) primele, apoi cele existente
+  const auto = (await getPublishedPosts()).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    category: p.category,
+    date: String(p.published_at ?? p.created_at),
+    readTime: `${Math.max(1, Math.round(p.word_count / 200))} min`,
+    location: undefined as { name: string } | undefined,
+  }));
+  const articles = [...auto, ...getAllArticles()];
   const featured = articles.slice(0, 3);
   const rest = articles.slice(3);
 

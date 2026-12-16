@@ -148,6 +148,26 @@ export async function ensureSchema(): Promise<void> {
     );
     CREATE INDEX IF NOT EXISTS idx_press_articles_status ON press_articles(status, created_at DESC);
 
+    -- ───── Blog automat (1 articol la 2 zile, după REGULI-ARTICOLE.md) ─────
+    CREATE TABLE IF NOT EXISTS blog_posts (
+      id SERIAL PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      keyword TEXT NOT NULL,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'Ghiduri',
+      content_html TEXT NOT NULL,
+      faq JSONB NOT NULL DEFAULT '[]'::jsonb,
+      photos JSONB NOT NULL DEFAULT '[]'::jsonb,
+      word_count INT NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'pending',
+      reject_reason TEXT,
+      fb_post_id TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      published_at TIMESTAMPTZ
+    );
+    CREATE INDEX IF NOT EXISTS idx_blog_posts_status ON blog_posts(status, published_at DESC);
+
     -- ───── Finanțe (finante.imperial-media.ro) ─────
     CREATE TABLE IF NOT EXISTS finance_users (
       id SERIAL PRIMARY KEY,
