@@ -20,6 +20,9 @@ export async function POST(req: Request) {
     await audit(u.email, "banca-conectare-start");
     return NextResponse.json({ url });
   } catch (e: any) {
-    return NextResponse.json({ error: String(e?.message ?? e).slice(0, 300) }, { status: 502 });
+    const msg = String(e?.message ?? e).slice(0, 500);
+    console.error("[banca/conectare]", msg);
+    // 400, nu 502: Cloudflare înlocuiește răspunsurile 502 cu pagina lui și ascunde mesajul.
+    return NextResponse.json({ error: msg }, { status: 400 });
   }
 }
