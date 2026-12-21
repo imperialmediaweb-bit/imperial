@@ -45,7 +45,7 @@ export default function CreareSitePrezentarePage() {
           body: (
             <>
               <p><strong className="text-text">Site Start (1.500 lei)</strong> — când vrei să exiști online corect, repede: 5 pagini cu blog, design pe brand, livrat în câteva zile. Modulele se adaugă când ai nevoie: programări online +500 lei, galerie +400, pagină în plus +200.</p>
-              <p><strong className="text-text">Site-ul complet (de la 3.500 lei)</strong> — când afacerea cere mai mult din prima zi: multe pagini și servicii, funcții dedicate, strategie de conținut — plus campania de presă în toate cele 50 de ziare online, cadou.</p>
+              <p><strong className="text-text">Site-ul complet (de la 3.500 lei)</strong> — când afacerea cere mai mult din prima zi: multe pagini și servicii, funcții dedicate, strategie de conținut — plus 2 articole în ziarul local (la lansare și după o lună) și campania de presă în toate cele 50 de ziare online, cadou.</p>
               <p>Nu poți greși alegerea: cei 1.500 lei de la Site Start devin AVANS dacă treci la site-ul complet în 6 luni.</p>
             </>
           ),
@@ -60,7 +60,7 @@ export default function CreareSitePrezentarePage() {
         },
       ]}
       faqs={[
-        { q: "Cât costă un site de prezentare?", a: "La Imperial Media: Site Start — 1.500 lei (5 pagini + blog, găzduire + domeniu în administrare de la 100 lei/lună, SSL, SEO de bază, articol gratuit în Botoșani Expres); Site Custom, cu design creat de la zero, până la 10 pagini și funcții — de la 3.500 lei, cu campania de presă în 50 de ziare cadou." },
+        { q: "Cât costă un site de prezentare?", a: "La Imperial Media: Site Start — 1.500 lei (5 pagini + blog, găzduire + domeniu în administrare de la 100 lei/lună, SSL, SEO de bază, articol gratuit în Botoșani Expres); Site Custom, cu design creat de la zero, până la 10 pagini și funcții — de la 3.500 lei, cu 2 articole în ziarul local și campania de presă în 50 de ziare cadou." },
         { q: "În cât timp e gata?", a: "Site Start: 3-7 zile lucrătoare de la primirea conținutului. Site-ul complet: 2-4 săptămâni. Procesul e integral online, fără drumuri." },
         { q: "Pot adăuga programări online?", a: "Da — modulul de programări/rezervări costă +500 lei la Site Start și e inclus în multe configurații ale site-ului complet. Clienții se programează singuri, tu primești notificare." },
         { q: "N-am nici texte, nici poze. Se poate?", a: "Da — fix pentru asta e făcut procesul: tu ne povestești firma cu cuvintele tale (5 minute), textele de site le scriem noi; iar dacă nu ai poze, folosim imagini profesionale de stock, incluse, pe care le poți înlocui oricând cu ale tale." },
