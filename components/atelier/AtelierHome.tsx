@@ -49,7 +49,7 @@ export function AtelierHome() {
               href="/proiecte"
               className={`at-card group block ${w.big ? "md:col-span-3" : "md:col-span-2"}`}
             >
-              <div className={`relative overflow-hidden rounded-[14px] border border-[color:var(--at-line)] ${w.big ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+              <div className={`at-frame relative overflow-hidden rounded-[14px] border border-[color:var(--at-line)] ${w.big ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
                 <Image
                   src={`/proiecte/${w.slug}/cover.jpg`}
                   alt={`Site-ul ${w.name}`}

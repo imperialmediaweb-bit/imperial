@@ -80,7 +80,7 @@ export function Programare() {
   return (
     <form onSubmit={onSubmit} className="grid grid-cols-1 gap-x-8 gap-y-7 rounded-[20px] border border-[color:var(--at-line)] p-6 md:grid-cols-2 md:grid-rows-[auto_1fr] md:p-10">
       <fieldset>
-        <legend className="text-[13px] uppercase tracking-[0.18em] text-[color:var(--at-mute)]">Ziua</legend>
+        <legend className="text-[14px] text-[color:var(--at-mute)]">Ziua</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {days.map((dt, i) => (
             <button
@@ -96,7 +96,7 @@ export function Programare() {
         </div>
       </fieldset>
       <fieldset className="md:col-start-1 md:row-start-2">
-        <legend className="text-[13px] uppercase tracking-[0.18em] text-[color:var(--at-mute)]">Ora</legend>
+        <legend className="text-[14px] text-[color:var(--at-mute)]">Ora</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {HOURS.map((h) => (
             <button
@@ -137,11 +137,11 @@ export function Programare() {
         <button
           type="submit"
           disabled={status.kind === "sending"}
-          className="at-btn mt-2 rounded-full bg-[color:var(--at-gold)] px-6 py-3.5 text-[15px] font-semibold text-[#140f02] disabled:opacity-60"
+          className="at-btn mt-2 rounded-full bg-[color:var(--at-gold)] px-6 py-3.5 text-[15px] font-semibold text-[color:var(--at-on-gold)] disabled:opacity-60"
         >
           {status.kind === "sending" ? "Se trimite…" : hour ? `Programează apelul · ${hour}` : "Programează apelul"}
         </button>
-        <p aria-live="polite" className="min-h-[1.25rem] text-[14px] text-[#ff8a7a]">
+        <p aria-live="polite" className="min-h-[1.25rem] text-[14px] text-[color:var(--at-error)]">
           {status.kind === "error" ? status.message : ""}
         </p>
         <a

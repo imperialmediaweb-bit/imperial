@@ -3,7 +3,7 @@
 // „Fabrica live”: vizitatorul scrie ce afacere are și macheta site-ului lui se construiește
 // sub ochii lui. Totul rulează în browser, fără cereri și fără cost pe vizitator.
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import Image from "next/image";
 import { DOMAINS, businessName, matchDomain, type AtelierDomain } from "./domains";
 
@@ -19,8 +19,22 @@ export function LiveBuild() {
   const [text, setText] = useState("");
   const [notFound, setNotFound] = useState(false);
   const [build, setBuild] = useState<Build>({ id: 0, domain: DOMAINS[0], name: DOMAINS[0].sampleName });
+  // Până atinge vizitatorul ceva, fabrica își construiește singură site-urile pe rând.
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (touched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => {
+      setBuild((b) => {
+        const next = DOMAINS[(DOMAINS.indexOf(b.domain) + 1) % DOMAINS.length]!;
+        return { id: b.id + 1, domain: next, name: next.sampleName };
+      });
+    }, 5200);
+    return () => window.clearInterval(t);
+  }, [touched]);
 
   const start = (domain: AtelierDomain, name: string) => {
+    setTouched(true);
     setNotFound(false);
     setBuild((b) => ({ id: b.id + 1, domain, name }));
   };
@@ -53,17 +67,13 @@ export function LiveBuild() {
   return (
     <section className="relative mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-5 pb-20 pt-10 md:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:pt-14">
       <div className="min-w-0">
-        <p className="font-jmono text-[11px] uppercase tracking-[0.28em] text-[color:var(--at-mute)]">
-          Imperial Media · Atelier
-        </p>
-        <h1 className="mt-5 font-serifd text-[clamp(2.5rem,4.8vw,4.3rem)] leading-[0.95] tracking-[-0.01em]">
-          Spune-ne ce afacere ai.
+        <h1 className="font-serifd text-[clamp(2.5rem,4.8vw,4.3rem)] leading-[0.95] tracking-[-0.01em]">
+          Scrie afacerea ta.
           <br />
-          <span className="italic text-[color:var(--at-gold)]">Îți construim site-ul</span> sub ochi.
+          <span className="italic text-[color:var(--at-gold)]">Vezi site‑ul</span> pe loc.
         </h1>
         <p className="mt-6 max-w-md text-[17px] leading-relaxed text-[color:var(--at-mute)]">
-          Scrie numele și domeniul afacerii tale. În câteva secunde vezi cum ar arăta site-ul, cu
-          programare online inclusă.
+          Numele și domeniul firmei. În câteva secunde vezi site‑ul, cu programări.
         </p>
 
         <form onSubmit={onSubmit} className="mt-8 flex max-w-lg gap-2">
@@ -73,14 +83,17 @@ export function LiveBuild() {
           <input
             id="at-business"
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setTouched(true);
+              setText(e.target.value);
+            }}
             placeholder="ex. Pizzeria Bella Botoșani"
             autoComplete="off"
-            className="at-input min-w-0 flex-1 rounded-full border border-[color:var(--at-line)] bg-transparent px-5 py-3.5 text-[16px] placeholder:text-[#6d6879]"
+            className="at-input min-w-0 flex-1 rounded-full border border-[color:var(--at-line)] bg-transparent px-5 py-3.5 text-[16px] placeholder:text-[color:var(--at-faint)]"
           />
           <button
             type="submit"
-            className="at-btn rounded-full bg-[color:var(--at-ink)] px-6 py-3.5 text-[15px] font-medium text-[#06050a] transition-transform active:scale-[0.97]"
+            className="at-btn rounded-full bg-[color:var(--at-ink)] px-6 py-3.5 text-[15px] font-medium text-[color:var(--at-bg)] transition-transform active:scale-[0.97]"
           >
             Construiește
           </button>
@@ -128,14 +141,14 @@ export function LiveBuild() {
         key={`mock-${build.id}`}
         aria-label={`Machetă de site pentru ${name}`}
         role="img"
-        className="min-w-0 overflow-hidden rounded-[18px] border border-[color:var(--at-line)] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]"
-        style={{ background: dark ? "#111015" : "#f7f3ee", color: dark ? "#f2eee8" : "#1d1915" }}
+        className="min-w-0 overflow-hidden rounded-[18px] border border-[color:var(--at-line)] shadow-[0_40px_120px_-30px_var(--at-shadow)]"
+        style={{ background: dark ? "var(--at-mock-dark)" : "var(--at-mock-light)", color: dark ? "var(--at-mock-dark-ink)" : "var(--at-mock-light-ink)" }}
       >
-        <div className="flex items-center gap-2 border-b border-black/10 bg-[#1a1820] px-4 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate rounded-md bg-black/30 px-3 py-1 font-jmono text-[11.5px] text-[#a7a3b3]">
+        <div className="flex items-center gap-2 border-b border-black/10 bg-[color:var(--at-chrome)] px-4 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[color:var(--at-chrome-dot-1)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[color:var(--at-chrome-dot-2)]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[color:var(--at-chrome-dot-3)]" />
+          <span className="ml-3 truncate rounded-md bg-black/30 px-3 py-1 font-jmono text-[11.5px] text-[color:var(--at-mute)]">
             {host}
           </span>
         </div>
@@ -183,7 +196,7 @@ export function LiveBuild() {
         </div>
 
         <div className="at-step border-t border-black/10 px-6 py-4" style={d(1.85)}>
-          <p className="text-[12px] uppercase tracking-[0.18em] opacity-60">Programează online · mâine</p>
+          <p className="text-[13px] opacity-60">Programare online, mâine</p>
           <div className="mt-2.5 flex flex-wrap gap-2 text-[13px]">
             {["09:00", "10:30", "12:00", "14:30", "16:00"].map((h, i) => (
               <span
@@ -191,8 +204,8 @@ export function LiveBuild() {
                 className="rounded-full border px-3 py-1"
                 style={
                   i === 2
-                    ? { background: domain.accent, borderColor: domain.accent, color: "#fff" }
-                    : { borderColor: dark ? "#3a3640" : "#d8d0c6" }
+                    ? { background: domain.accent, borderColor: domain.accent, color: "var(--at-white)" }
+                    : { borderColor: dark ? "var(--at-mock-dark-line)" : "var(--at-mock-light-line)" }
                 }
               >
                 {h}

@@ -60,11 +60,11 @@ export function CrownPortal() {
   }, []);
 
   return (
-    <section ref={wrap} aria-label="Intră în atelier" className="relative h-[320vh]">
+    <section ref={wrap} aria-label="Intră în atelier" className="relative h-[320svh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={photo} className="absolute inset-0 will-change-transform">
           <Image src="/atelier/atelier.webp" alt="Biroul unui designer noaptea, cu schițe ale coroanei și un site în lucru pe monitor" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#06050a] via-[#06050a]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--at-bg)] via-[color:var(--at-bg)]/40 to-transparent" />
         </div>
 
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden>
@@ -78,13 +78,13 @@ export function CrownPortal() {
               </g>
             </mask>
             <linearGradient id="at-crown-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#FFB21A" />
-              <stop offset="0.35" stopColor="#FF6A1F" />
-              <stop offset="0.7" stopColor="#FF2E93" />
-              <stop offset="1" stopColor="#A23BFF" />
+              <stop offset="0" stopColor="var(--at-crown-1)" />
+              <stop offset="0.35" stopColor="var(--at-crown-2)" />
+              <stop offset="0.7" stopColor="var(--at-crown-3)" />
+              <stop offset="1" stopColor="var(--at-crown-4)" />
             </linearGradient>
           </defs>
-          <rect x="-2000" y="-2000" width="4120" height="4090" fill="#06050a" mask="url(#at-crown-mask)" />
+          <rect x="-2000" y="-2000" width="4120" height="4090" fill="var(--at-bg)" mask="url(#at-crown-mask)" />
           <g ref={outline} transform="translate(60 45) scale(1) translate(-60 -45)">
             {BLADES.map((d) => (
               <path
@@ -102,8 +102,8 @@ export function CrownPortal() {
         </svg>
 
         <div ref={before} className="pointer-events-none absolute inset-x-0 bottom-[12vh] text-center">
-          <p className="font-jmono text-[11px] uppercase tracking-[0.3em] text-[color:var(--at-mute)]">Derulează</p>
-          <p className="mt-3 font-serifd text-[clamp(2rem,4.5vw,3.6rem)]">Intră în atelier.</p>
+          <p className="text-[14px] text-[color:var(--at-mute)]">Derulează</p>
+          <p className="mt-2 font-serifd text-[clamp(2rem,4.5vw,3.6rem)]">Intră în atelier.</p>
         </div>
 
         <div ref={after} className="pointer-events-none absolute inset-x-0 bottom-[14vh] mx-auto max-w-3xl px-6 text-center opacity-0">

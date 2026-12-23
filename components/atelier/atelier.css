@@ -1,11 +1,35 @@
 /* Pagina /atelier — „Fabrica live”. Un singur accent auriu; gradientul brandului rămâne pe coroană. */
 
-.at-root {
+/* Tokenuri: singurul loc cu valori de culoare. */
+:root {
   --at-bg: #06050a;
   --at-ink: #f5f3fa;
   --at-mute: #a7a3b3;
+  --at-faint: #6d6879;
   --at-line: #24212d;
   --at-gold: #ffb21a;
+  --at-on-gold: #140f02;
+  --at-error: #ff8a7a;
+  --at-shadow: rgb(0 0 0 / 0.9);
+  --at-chrome: #1a1820;
+  --at-chrome-dot-1: #ff5f57;
+  --at-chrome-dot-2: #febc2e;
+  --at-chrome-dot-3: #28c840;
+  --at-mock-dark: #111015;
+  --at-mock-dark-ink: #f2eee8;
+  --at-mock-light: #f7f3ee;
+  --at-mock-light-ink: #1d1915;
+  --at-white: #ffffff;
+  --at-mock-dark-line: #3a3640;
+  --at-mock-light-line: #d8d0c6;
+  /* Gradientul brandului, folosit doar pe coroană */
+  --at-crown-1: #ffb21a;
+  --at-crown-2: #ff6a1f;
+  --at-crown-3: #ff2e93;
+  --at-crown-4: #a23bff;
+}
+
+.at-root {
   background: var(--at-bg);
   color: var(--at-ink);
 }
@@ -63,14 +87,16 @@
 .at-slot[aria-pressed="true"] {
   background: var(--at-gold);
   border-color: var(--at-gold);
-  color: #140f02;
+  color: var(--at-on-gold);
 }
 
-.at-card img {
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+/* Pozele stau pe loc; ramele răspund la hover. */
+.at-card .at-frame {
+  transition: border-color 0.3s;
 }
-.at-card:hover img {
-  transform: scale(1.04);
+.at-card:hover .at-frame,
+.at-card:focus-visible .at-frame {
+  border-color: var(--at-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,7 +108,7 @@
     transform: none;
     clip-path: none;
   }
-  .at-card img {
+  .at-card .at-frame {
     transition: none;
   }
 }
