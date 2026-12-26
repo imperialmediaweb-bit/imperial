@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Blog automat. Apelat zilnic de cron (Bearer CRON_SECRET sau ?key=); publică doar dacă au trecut 2 zile.
 // ?action=approve&id=X&t=TOKEN — linkul din emailul de aprobare (primele 3 articole).
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { runAutoBlog, approveToken, afterPublish } from "@/lib/auto-blog";
 import { getPool, ensureSchema } from "@/lib/db";
@@ -50,10 +50,16 @@ async function handle(req: Request) {
   if (!same(auth, `Bearer ${secret}`) && !same(key, secret)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
-  try {
-    const res = await runAutoBlog({ force: u.searchParams.get("force") === "1" });
-    return NextResponse.json(res);
-  } catch (e: any) {
-    return NextResponse.json({ ok: false, error: String(e?.message ?? e) }, { status: 500 });
-  }
+  // Scrierea durează câteva minute (peste limita de 100s a Cloudflare): răspundem imediat
+  // și lucrăm în fundal; rezultatul vine pe email (publicat sau motivul respingerii).
+  const force = u.searchParams.get("force") === "1";
+  after(async () => {
+    try {
+      const res = await runAutoBlog({ force });
+      console.log("[blog-auto]", JSON.stringify(res));
+    } catch (e: any) {
+      console.error("[blog-auto] eroare:", e?.message ?? e);
+    }
+  });
+  return NextResponse.json({ ok: true, status: "started" });
 }
