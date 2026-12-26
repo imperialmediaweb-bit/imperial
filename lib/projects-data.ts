@@ -19,6 +19,36 @@ export type ImportedProject = {
 
 export const importedProjects: ImportedProject[] = [
   {
+    "key": "the-nest-botosani",
+    "title": "The Nest Botoșani — Site pentru boutique hotel, cu rezervare directă",
+    "slug": "site-hotel-the-nest-botosani",
+    "categories": [
+      "Turism / Hotel",
+      "Dezvoltare Web",
+      "Website de Prezentare",
+      "Rezervări Online",
+      "SEO"
+    ],
+    "image": null,
+    "wpImages": [
+      "/proiecte/the-nest/cover.jpg",
+      "/proiecte/the-nest/camere.jpg",
+      "/proiecte/the-nest/camera.jpg",
+      "/proiecte/the-nest/lounge.jpg",
+      "/proiecte/the-nest/galerie.jpg",
+      "/proiecte/the-nest/harta.jpg",
+      "/proiecte/the-nest/rezervare.jpg"
+    ],
+    "mobileImages": [
+      "/proiecte/the-nest/mobil-home.jpg",
+      "/proiecte/the-nest/mobil-camera.jpg",
+      "/proiecte/the-nest/mobil-rezervare.jpg"
+    ],
+    "externalUrl": "https://thenestbotosani.ro",
+    "excerpt": "Site pentru The Nest, boutique hotel în centrul Botoșaniului: povestea casei spusă pe capitole, câte o pagină pentru fiecare dintre cele 7 camere, galerie pe tot ecranul, hartă cu locurile de văzut în oraș, recenziile de pe Google și cerere de rezervare directă cu calendar. În română și engleză.",
+    "content": "<h3>Descriere Proiect</h3><p><strong>Website:</strong> <a href=\"https://thenestbotosani.ro\" target=\"_blank\" rel=\"noopener\">thenestbotosani.ro</a></p><p><strong>Imperial Media</strong> a făcut site-ul pentru <strong>The Nest</strong>, un boutique hotel pe Str. Ana Ipătescu nr. 4, în inima Botoșaniului. Site-ul spune povestea casei pe capitole (Ușa, Cheia ta, Hamacul, Focul, Orașul), cu aceeași atmosferă caldă pe care o găsesc oaspeții înăuntru.</p><h3>Ce am construit</h3><ul><li><strong>7 camere, 7 pagini</strong>: fiecare cameră are pagina ei, cu poze și descriere (Baldachin și voal, Verde de pădure, Macramé și celelalte).</li><li><strong>Rezervare directă</strong>: oaspetele alege datele în calendar, numărul de persoane și camera dorită, iar cererea ajunge direct la hotel, fără comision de platformă.</li><li><strong>Galerie</strong> pe care o glisezi și o deschizi pe tot ecranul.</li><li><strong>Botoșani prin ochii gazdelor</strong>: hartă interactivă cu locurile recomandate din oraș.</li><li><strong>Recenzii reale</strong> de la oaspeți și legătură directă spre profilul Google.</li><li><strong>Facilitățile și regulile casei</strong> la vedere: self check-in, ore de check-in și check-out, ce e inclus.</li><li><strong>Română și engleză</strong>, gândit întâi pentru telefon.</li><li><strong>Blog</strong> și pagini optimizate pentru căutările de cazare în Botoșani.</li></ul>"
+  },
+  {
     "key": "valeriu-iftime",
     "title": "valeriuiftime.ro — Site de prezentare cu Atlas economic 3D",
     "slug": "site-prezentare-valeriuiftime-ro",

@@ -46,6 +46,25 @@ export type ProjectOverride = {
 };
 
 export const projectOverrides: Record<string, ProjectOverride> = {
+  "site-hotel-the-nest-botosani": {
+    tagline:
+      "Site făcut de Imperial Media pentru un boutique hotel din Botoșani: povestea casei pe capitole, pagină pentru fiecare cameră și rezervare directă, fără comision.",
+    highlights: ["Rezervare directă cu calendar", "7 pagini de cameră", "Română și engleză", "Hartă cu locuri din oraș", "Recenzii Google"],
+    client: "The Nest · Boutique Hotel",
+    industry: "Turism / Hotel",
+    year: "2026",
+    services: ["Dezvoltare web", "Rezervări online", "Site bilingv RO/EN", "SEO local"],
+    faq: [
+      {
+        question: "Faceți site-uri pentru hoteluri și pensiuni?",
+        answer: "Da. The Nest are câte o pagină pentru fiecare cameră, galerie, hartă cu locurile din oraș și cerere de rezervare directă, ca oaspeții să poată rezerva fără platforme cu comision.",
+      },
+      {
+        question: "Cum rezervă oaspeții pe site?",
+        answer: "Aleg datele în calendar, numărul de persoane și camera dorită, apoi trimit cererea. Hotelul revine cu disponibilitatea.",
+      },
+    ],
+  },
   "site-asociatia-teona-ariana-suceava": {
     tagline:
       "Creare site ONG de la zero pentru Asociația Teona Ariana Suceava: donații online cu cardul, PayPal și transfer, donație lunară, redirecționarea a 3,5% și sponsorizări pentru firme, plus un panou de administrare cu CRM pentru firme, e-mail integrat, rapoarte și editor de conținut.",
@@ -1037,6 +1056,7 @@ export function extractMonthFromImages(images?: string[]): number {
 // Sortează proiectele descrescător după an + lună (cele mai noi primele).
 // Proiectele "featured" (SaaS-uri noi) rămân mereu PRIMELE, în ordinea dată.
 const FEATURED_KEYS = [
+  "the-nest-botosani",
   "valeriu-iftime",
   "teona-ariana",
   "clinica-sf-gheorghe",
