@@ -48,12 +48,12 @@ export type ProjectOverride = {
 export const projectOverrides: Record<string, ProjectOverride> = {
   "site-hotel-the-nest-botosani": {
     tagline:
-      "Site făcut de Imperial Media pentru un boutique hotel din Botoșani: povestea casei pe capitole, pagină pentru fiecare cameră și rezervare directă, fără comision.",
-    highlights: ["Rezervare directă cu calendar", "7 pagini de cameră", "Română și engleză", "Hartă cu locuri din oraș", "Recenzii Google"],
+      "Identitate vizuală și site făcute de la zero de Imperial Media, fără șabloane, pentru un boutique hotel din Botoșani: povestea casei pe capitole, pagină pentru fiecare cameră și rezervare directă, fără comision.",
+    highlights: ["Făcut de la zero, fără șabloane", "Identitate vizuală proprie", "Rezervare directă cu calendar", "7 pagini de cameră", "Română și engleză", "Hartă cu locuri din oraș", "Recenzii Google"],
     client: "The Nest · Boutique Hotel",
     industry: "Turism / Hotel",
     year: "2026",
-    services: ["Dezvoltare web", "Rezervări online", "Site bilingv RO/EN", "SEO local"],
+    services: ["Identitate vizuală", "Design și dezvoltare de la zero", "Rezervări online", "Site bilingv RO/EN", "SEO local"],
     technologies: ["Next.js"],
     faq: [
       {
