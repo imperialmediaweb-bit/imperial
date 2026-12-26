@@ -167,6 +167,8 @@ export async function ensureSchema(): Promise<void> {
       published_at TIMESTAMPTZ
     );
     CREATE INDEX IF NOT EXISTS idx_blog_posts_status ON blog_posts(status, published_at DESC);
+    -- De acum anul din titluri e 2027 (corecție o singură dată, idempotentă)
+    UPDATE blog_posts SET title = REPLACE(title, '2026', '2027') WHERE title LIKE '%2026%';
 
     -- ───── Finanțe (finante.imperial-media.ro) ─────
     CREATE TABLE IF NOT EXISTS finance_users (

@@ -92,7 +92,7 @@ STRUCTURĂ
 CUVÂNT CHEIE
 - Expresia exactă: în titlu (la început), în primul paragraf, în cel mult 2 subtitluri, de 4–8 ori în total. În rest sinonime naturale.
 SEO
-- Titlu max. 60 de caractere, începe cu expresia-cheie.
+- Titlu max. 60 de caractere, începe cu expresia-cheie. Dacă pui un an în titlu, anul e 2027 (niciodată 2026 sau mai vechi).
 - Meta descriere 140–155 de caractere, care îndeamnă la clic.
 - Slug scurt, fără diacritice, cu cratime.
 - 2–5 linkuri interne DOAR din lista primită, cu text descriptiv. Niciun alt link.`;
@@ -355,6 +355,7 @@ ${draft.html}`,
   const problems: string[] = [];
   if (slugSet.has(slug)) problems.push("slug deja folosit (dublură)");
   if (title.length > 60) problems.push(`titlu prea lung (${title.length})`);
+  if (/\b20(1\d|2[0-6])\b/.test(`${title} ${description}`)) problems.push("an vechi în titlu sau descriere (de acum se folosește 2027)");
   if (!norm(title).startsWith(norm(keyword))) problems.push("titlul nu începe cu expresia-cheie");
   if (description.length < 140 || description.length > 155) problems.push(`meta descriere ${description.length} caractere (trebuie 140–155)`);
   if (wc < 1600 || wc > 2200) problems.push(`lungime ${wc} cuvinte (trebuie 1.600–2.200)`);
