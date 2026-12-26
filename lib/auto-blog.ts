@@ -78,6 +78,13 @@ CONȚINUT
 - Juridic/fiscal (GDPR, facturare, ANPC etc.): doar informații generale, fără sfaturi personalizate și fără promisiuni; adaugă nota „Informațiile au caracter general; verifică la instituția oficială.”
 - NU pretinde experiență proprie („am încercat”, „am lucrat cu”, „clienții noștri”).
 - Fără promisiuni de rezultate („garantat pe prima pagină”).
+STIL (să sune scris de un om, nu de AI)
+- Scrii ca un consultant cu experiență care îi explică unui patron de firmă mică, la o cafea: direct, cald, concret.
+- Variază lungimea frazelor: propoziții scurte amestecate cu unele mai lungi. Paragrafe de 2–4 fraze.
+- Dă exemple concrete din viața unei firme mici (o cofetărie, un service auto, un cabinet, un magazin de cartier), fără nume reale și fără cifre.
+- Spune și ce NU merită făcut și greșelile frecvente; arată ce să facă omul pas cu pas.
+- Nu pune totul în liste: majoritatea textului e proză; listele doar unde chiar ajută.
+- INTERZIS (sună a AI): „în era digitală”, „în lumea de azi”, „în peisajul actual”, „este important de menționat”, „este esențial”, „joacă un rol crucial”, „așadar”, „în plus” la începutul a două fraze la rând, „descoperă”, „hai să explorăm”, „ghidul suprem”, „ghid complet”, „fără îndoială”, „cu siguranță”, „nu în ultimul rând”, „în concluzie”, „pe scurt” (în afara casetei), „deblochează”, „revoluționează”, „navighează”, emoji.
 STRUCTURĂ
 - Primul paragraf răspunde direct la întrebare și conține expresia-cheie exactă.
 - 6–8 secțiuni <h2> cu subtitluri clare și diferite, unele cu <h3>, liste <ul>/<ol>, un <table> dacă are sens.
@@ -301,7 +308,7 @@ Dă și: „Pe scurt” (3–5 idei), 5 întrebări frecvente reale cu răspunsu
   const checked = await callTool(
     REPORT_MODEL,
     `Ești verificator de fapte, strict. ${RULES}`,
-    `Verifică articolul de mai jos (expresia-cheie: „${keyword}”). Scoate sau reformulează TOT ce e nesigur sau interzis: cifre, prețuri, procente, ani, statistici, nume de firme/produse/platforme, experiență pretinsă, promisiuni, fraze goale. Păstrează structura și lungimea (adaugă informație generală corectă dacă scoți ceva). Nu adăuga linkuri noi.
+    `Verifică articolul de mai jos (expresia-cheie: „${keyword}”). Scoate sau reformulează TOT ce e nesigur sau interzis: cifre, prețuri, procente, ani, statistici, nume de firme/produse/platforme, experiență pretinsă, promisiuni, fraze goale. Apoi citește-l ca un editor uman: rescrie orice frază care sună a text generat de AI (vezi lista INTERZIS de la STIL), ca să sune natural, ca scris de un om. Păstrează structura și lungimea (adaugă informație generală corectă dacă scoți ceva). Nu adăuga linkuri noi.
 Întoarce versiunea curată și bifează lista.
 
 PE SCURT: ${JSON.stringify(draft.pe_scurt)}
@@ -364,7 +371,8 @@ ${draft.html}`,
   if (!checked.fara_experienta_pretinsa) problems.push("experiență pretinsă");
   if (!checked.fara_promisiuni) problems.push("promisiuni");
   if (/\d+\s?(lei|ron|euro|€|\$|%)/i.test(text)) problems.push("sume sau procente în text");
-  if (/în concluzie|nu ratați|nu ratati|experiență de neuitat/i.test(text)) problems.push("fraze goale interzise");
+  const aiPhrases = text.match(/în concluzie|nu ratați|nu ratati|experiență de neuitat|în era digitală|în lumea de azi|în peisajul actual|este important de menționat|joacă un rol crucial|hai să explorăm|ghidul suprem|fără îndoială|nu în ultimul rând|revoluționea|deblochea/gi) ?? [];
+  if (aiPhrases.length) problems.push(`fraze care sună a AI: ${Array.from(new Set(aiPhrases.map((x) => x.toLowerCase()))).join(", ")}`);
 
   // 5. Poze reale (Pexels), 3–4
   const photos: { url: string; alt: string }[] = [];
