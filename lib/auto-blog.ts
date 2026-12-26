@@ -16,6 +16,7 @@ import { siteConfig } from "@/lib/site";
 
 export const MIN_HOURS_BETWEEN = 46; // „1 articol la 2 zile” (cu 2h toleranță pentru ora cron-ului)
 export const APPROVAL_FIRST_N = 0; // fără aprobare: articolele care trec verificările se publică direct
+const MAX_FIXES = 2; // câte corecturi automate încercăm înainte să respingem articolul
 const INDEXNOW_KEY = "imperialmedia-a7f3e9c2b1d48056";
 
 export type DbPost = {
@@ -167,6 +168,14 @@ async function callTool(model: string, system: string, user: string, tool: any, 
 
 // ───────────────────────── 1. Cuvânt cheie ─────────────────────────
 
+// Județe și zone care nu apar ca oraș în LOCATIONS: căutările locale au deja pagini dedicate.
+const COUNTIES = [
+  "alba", "arad", "arges", "bacau", "bihor", "bistrita", "botosani", "braila", "brasov", "bucuresti", "buzau", "calarasi",
+  "caras severin", "cluj", "constanta", "covasna", "dambovita", "dolj", "galati", "giurgiu", "gorj", "harghita", "hunedoara",
+  "ialomita", "iasi", "ilfov", "maramures", "mehedinti", "mures", "neamt", "olt", "prahova", "salaj", "satu mare", "sibiu",
+  "suceava", "teleorman", "timis", "tulcea", "valcea", "vaslui", "vrancea",
+];
+
 const DOMAIN_RE = /(site|web|magazin|online|seo|google|promovare|marketing|reclam|facebook|instagram|social|logo|hosting|domeniu|landing|wordpress|ecommerce|e-commerce|branding|agentie|optimizare|continut|copywriting|newsletter|email)/;
 
 async function keywordCandidates(): Promise<{ query: string; impressions: number; position: number }[]> {
@@ -180,7 +189,7 @@ async function keywordCandidates(): Promise<{ query: string; impressions: number
     dimensions: ["query"],
     rowLimit: 1000,
   });
-  const cities = LOCATIONS.flatMap((l: any) => [norm(l.name), l.slug.replace(/-/g, " ")]);
+  const cities = [...LOCATIONS.flatMap((l: any) => [norm(l.name), l.slug.replace(/-/g, " ")]), ...COUNTIES];
   return (data.rows ?? [])
     .map((r: any) => ({ query: String(r.keys[0]), impressions: r.impressions, position: r.position }))
     .filter((r: any) => {
@@ -335,10 +344,11 @@ ${draft.html}`,
   );
 
   // 4. Verificări automate (checklist-ul din reguli)
-  const title = String(draft.title).trim();
-  const description = String(draft.meta_description).trim();
-  const slug = slugify(draft.slug || title);
-  let body = sanitize(String(checked.html));
+  const slug = slugify(draft.slug || String(draft.title));
+  const evaluate = (checked: any, rawTitle: unknown, rawDescription: unknown) => {
+  const title = String(rawTitle ?? "").trim();
+  const description = String(rawDescription ?? "").trim();
+  const body = sanitize(String(checked.html ?? ""));
   const peScurt = (checked.pe_scurt ?? []).map(String).filter(Boolean);
   const faq = (checked.faq ?? []).map((f: any) => ({ q: String(f.q).trim(), a: String(f.a).trim() })).filter((f: any) => f.q && f.a);
 
@@ -373,6 +383,64 @@ ${draft.html}`,
   if (/\d+\s?(lei|ron|euro|€|\$|%)/i.test(text)) problems.push("sume sau procente în text");
   const aiPhrases = text.match(/în concluzie|nu ratați|nu ratati|experiență de neuitat|în era digitală|în lumea de azi|în peisajul actual|este important de menționat|joacă un rol crucial|hai să explorăm|ghidul suprem|fără îndoială|nu în ultimul rând|revoluționea|deblochea/gi) ?? [];
   if (aiPhrases.length) problems.push(`fraze care sună a AI: ${Array.from(new Set(aiPhrases.map((x) => x.toLowerCase()))).join(", ")}`);
+  return { title, description, body, peScurt, faq, wc, problems };
+  };
+
+  // Verificatorul poate pierde câmpuri (FAQ, „Pe scurt”): dacă lipsesc, pornim de la cele din ciornă.
+  // Orice corectură trece din nou prin aceleași verificări; regulile nu se relaxează.
+  const current: any = {
+    ...checked,
+    pe_scurt: Array.isArray(checked.pe_scurt) && checked.pe_scurt.length >= 3 ? checked.pe_scurt : draft.pe_scurt,
+    faq: Array.isArray(checked.faq) && checked.faq.length === 5 ? checked.faq : draft.faq,
+  };
+  let result = evaluate(current, draft.title, draft.meta_description);
+  for (let attempt = 1; attempt <= MAX_FIXES && result.problems.length; attempt++) {
+    try {
+      const fixed = await callTool(
+        REPORT_MODEL,
+        `Ești redactor-șef pentru blogul imperial-media.ro. ${RULES}`,
+        `Articolul de mai jos (expresia-cheie: „${keyword}”) a picat verificarea automată. Are acum ${result.wc} cuvinte în corp.
+PROBLEME DE REPARAT:
+${result.problems.map((p) => `- ${p}`).join("\n")}
+
+Repară TOATE problemele și păstrează restul. Dacă e prea scurt, adaugă explicații utile și corecte, nu umplutură. Întoarce articolul COMPLET, nu doar ce ai schimbat, cu toate câmpurile completate: 3–5 idei la „Pe scurt” și exact 5 întrebări frecvente. După ce repari, verifică din nou faptele și bifează cinstit lista.
+Linkuri interne permise (exact aceste adrese):
+${linkList || "(niciunul)"}
+
+TITLU: ${result.title}
+META DESCRIERE: ${result.description}
+PE SCURT: ${JSON.stringify(result.peScurt)}
+FAQ: ${JSON.stringify(result.faq)}
+HTML:
+${result.body}`,
+        {
+          name: "reparat",
+          description: "Articolul complet, reparat",
+          input_schema: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              meta_description: { type: "string" },
+              pe_scurt: { type: "array", items: { type: "string" } },
+              html: { type: "string" },
+              faq: { type: "array", items: { type: "object", properties: { q: { type: "string" }, a: { type: "string" } }, required: ["q", "a"] } },
+              fara_cifre_sau_firme_neverificate: { type: "boolean" },
+              fara_experienta_pretinsa: { type: "boolean" },
+              fara_promisiuni: { type: "boolean" },
+            },
+            required: ["title", "meta_description", "pe_scurt", "html", "faq", "fara_cifre_sau_firme_neverificate", "fara_experienta_pretinsa", "fara_promisiuni"],
+          },
+        }
+      );
+      const next = evaluate(fixed, fixed.title, fixed.meta_description);
+      if (next.problems.length <= result.problems.length) result = next;
+    } catch (e: any) {
+      console.error("[auto-blog] corectura a eșuat", e?.message ?? e);
+      break;
+    }
+  }
+  const { title, description, peScurt, faq, wc, problems } = result;
+  let body = result.body;
 
   // 5. Poze reale (Pexels), 3–4
   const photos: { url: string; alt: string }[] = [];
