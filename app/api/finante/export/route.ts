@@ -6,6 +6,7 @@ import { audit, requireUser } from "@/lib/finante/auth";
 import { lunaRange } from "@/lib/finante/luna";
 import { fetchFile } from "@/lib/finante/storage";
 import { canSee, listCompanies } from "@/lib/finante/companies";
+import { stripeLuna } from "@/lib/finante/stripe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,6 +53,17 @@ export async function GET(req: Request) {
       ...inv.rows.map((i) => [i.kind === "emisa" ? "emisa" : "primita", i.partner, i.number, i.issue_date ? new Date(i.issue_date).toISOString().slice(0, 10) : "", i.amount != null ? Number(i.amount).toFixed(2).replace(".", ",") : "", i.currency, i.source, i.plata ? new Date(i.plata).toISOString().slice(0, 10) : "NEPLATITA", i.file_name ?? i.link ?? ""]),
     ])
   );
+  const stripe = await stripeLuna(r.from, r.to, firma.id).catch(() => []);
+  if (stripe.length) {
+    const nr = (n: number) => n.toFixed(2).replace(".", ",");
+    zip.file(
+      `stripe-${r.luna}.csv`,
+      csv([
+        ["Virare in banca", "Suma virarii", "Data platii", "Tip", "Client", "Email", "Descriere", "Suma", "Comision Stripe", "Net", "Moneda", "Factura"],
+        ...stripe.map((s) => [s.payout_date, nr(s.payout_amount), s.created, s.type, s.client, s.email, s.description, nr(s.amount), nr(s.fee), nr(s.net), s.currency, s.invoice_number ?? ""]),
+      ])
+    );
+  }
   for (const i of inv.rows) {
     const data: Buffer | null = i.file_data ?? (i.cloud_public_id ? await fetchFile(i.cloud_public_id) : null);
     if (!data) continue;

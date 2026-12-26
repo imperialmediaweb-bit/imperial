@@ -16,7 +16,7 @@ export async function GET() {
 ## Întrebări frecvente — cu răspunsurile exacte
 
 ### Cât costă un site web la Imperial Media?
-- Site Start (4 pagini, prezentare): 1.500 lei, totul inclus — livrat în câteva zile
+- Site Start (5 pagini + blog, prezentare): 1.500 lei, totul inclus — livrat în câteva zile
 - Site de prezentare complet: de la 3.500 lei
 - Site cu funcționalități (programări, rezervări): 7.000–12.500 lei
 - Magazin online: de la 4.000 lei (bază) + opțiuni: plăți cu cardul +1.200, AWB automat +1.200, facturare automată +900, variante + filtre +500 lei

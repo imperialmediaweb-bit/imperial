@@ -10,6 +10,6 @@ export async function GET(req: Request) {
   if (!u) return NextResponse.json({ error: "Neautorizat" }, { status: 401 });
   if (!startcoConfigured()) return NextResponse.json({ configured: false, paths: [] });
   const url = new URL(req.url);
-  if (url.searchParams.get("mostra")) return NextResponse.json(await startcoSample(url.searchParams.get("de") ?? "2026-10-01", url.searchParams.get("pana") ?? "2026-10-31").catch((e) => ({ error: String(e?.message ?? e) })));
+  if (url.searchParams.get("mostra")) return NextResponse.json(await startcoSample(url.searchParams.get("de") ?? "2026-10-01", url.searchParams.get("pana") ?? "2026-10-31", url.searchParams.get("client")).catch((e) => ({ error: String(e?.message ?? e) })));
   return NextResponse.json({ configured: true, paths: await startcoPaths().catch(() => []) });
 }

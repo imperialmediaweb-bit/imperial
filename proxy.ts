@@ -14,7 +14,13 @@ function privat(res: NextResponse): NextResponse {
 
 export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+
+  // www.imperial-media.ro → imperial-media.ro (o singură adresă pentru Google)
+  if (host === "www.imperial-media.ro") {
+    return NextResponse.redirect(`https://imperial-media.ro${pathname}${search}`, 301);
+  }
+
   const peSubdomeniu = FINANTE_HOSTS.includes(host);
   const caleFinante = pathname === "/finante" || pathname.startsWith("/finante/") || pathname.startsWith("/api/finante");
 

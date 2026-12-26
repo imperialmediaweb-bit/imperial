@@ -517,7 +517,11 @@ Vreau ceva în aceeași direcție.`;
         return;
       }
       // Lead-ul complet e conversia pe care o optimizează reclamele locale.
-      if (offer) fbTrack("Lead", { content_name: `oferta-${offer.slug}`, currency: "RON", value: 1500 });
+      // 21.12.2026 (owner: reclama Imperial pe Botoșani trimite pe /brief) — Lead la ORICE brief terminat,
+      // nu doar la cele venite dintr-o ofertă locală; altfel Facebook nu vede cererile din reclamă.
+      fbTrack("Lead", offer
+        ? { content_name: `oferta-${offer.slug}`, currency: "RON", value: 1500 }
+        : { content_name: "brief", currency: "RON", value: 1500 });
       router.push("/multumim");
     } catch (e: any) {
       setError(e?.message ?? "Eroare.");

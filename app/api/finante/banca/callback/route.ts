@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { audit, requireUser, signState } from "@/lib/finante/auth";
 import { createSession } from "@/lib/finante/enablebanking";
+import { publicOrigin } from "@/lib/finante/public-origin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const u = await requireUser("admin");
   const url = new URL(req.url);
-  const back = (msg: string) => NextResponse.redirect(new URL(`/finante/setari?banca=${encodeURIComponent(msg)}`, url.origin.replace("http://", "https://")));
+  const back = (msg: string) => NextResponse.redirect(new URL(`/finante/setari?banca=${encodeURIComponent(msg)}`, publicOrigin(req)));
   if (!u) return back("Autentifică-te întâi în panou, apoi reconectează banca.");
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state") ?? "";
