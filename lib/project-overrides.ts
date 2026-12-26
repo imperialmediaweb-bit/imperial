@@ -55,6 +55,22 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     year: "2026",
     services: ["Identitate vizuală", "Design și dezvoltare de la zero", "Rezervări online", "Site bilingv RO/EN", "SEO local"],
     technologies: ["Next.js"],
+    gallery: [
+      { group: "Identitate vizuală", src: "/proiecte/the-nest/brand-identitate.webp", title: "Planșa de identitate", caption: "Logo-ul în variantele de bază, pe verde și pe ivoriu, paleta de culori, motivul de tapet și tonul mesajelor." },
+      { group: "Identitate vizuală", src: "/proiecte/the-nest/brand-logo-full.jpg", title: "Logo-ul", caption: "Emblema din fire împletite, ca un cuib, deasupra numelui The Nest și a mențiunii Boutique Hotel." },
+      { group: "Identitate vizuală", src: "/proiecte/the-nest/brand-tapet.jpg", title: "Motivul de tapet", caption: "Emblema repetată, folosită ca fundal pe site și pe materialele tipărite." },
+      { group: "Aplicații de brand", src: "/proiecte/the-nest/brand-papetarie.webp", title: "Papetărie și textile", caption: "Foaie cu antet, plic cu sigiliu, cărți de vizită, suport pentru cardul de cameră, prosop și halat brodate." },
+      { group: "Aplicații de brand", src: "/proiecte/the-nest/brand-camere.webp", title: "În camere", caption: "Halat, produse de baie, plăcuța camerei, semnul „Do not disturb” și cardul de acces, în aceleași culori." },
+      { group: "Aplicații de brand", src: "/proiecte/the-nest/brand-firma-cafea.webp", title: "Firmă, recepție și ambalaje", caption: "Firma luminoasă de la intrare, plăcuța de la recepție, cana, paharul de cafea și punga cu logo." },
+      { group: "Aplicații de brand", src: "/proiecte/the-nest/brand-fatada.webp", title: "Intrarea și detaliile", caption: "Logo-ul pe fațadă, pe cardul de cameră, brodat pe prosop și pe cărțile de vizită." },
+      { group: "Coperte Facebook", src: "/proiecte/the-nest/fb-coperta-brodata.webp", title: "Coperta cu logo brodat", caption: "„Un cuib de tihnă, departe de casă.” Logo-ul cusut pe catifea verde, lângă o cameră a hotelului." },
+      { group: "Coperte Facebook", src: "/proiecte/the-nest/fb-coperta-aurie.webp", title: "Coperta aurie", caption: "Aceeași compoziție, cu logo-ul în auriu, pentru variantele de sezon." },
+      { group: "Coperte Facebook", src: "/proiecte/the-nest/fb-coperta-cuib.webp", title: "Coperta cu mesajul casei", caption: "Mesajul hotelului în centru, între două camere, cu firele aurii din identitate." },
+      { group: "Site-ul", src: "/proiecte/the-nest/cover.jpg", title: "Prima pagină", caption: "Logo-ul se coase pe ecran, pe fundal cu motiv tradițional." },
+      { group: "Site-ul", src: "/proiecte/the-nest/camere.jpg", title: "Camerele", caption: "Fiecare cameră, altă poveste, cu pagina ei." },
+      { group: "Site-ul", src: "/proiecte/the-nest/rezervare.jpg", title: "Rezervare directă", caption: "Calendar, număr de persoane și camera dorită; cererea ajunge direct la hotel." },
+      { group: "Site-ul", src: "/proiecte/the-nest/harta.jpg", title: "Botoșani prin ochii gazdelor", caption: "Adresa, hartă și locurile recomandate din oraș." },
+    ],
     faq: [
       {
         question: "Faceți site-uri pentru hoteluri și pensiuni?",
