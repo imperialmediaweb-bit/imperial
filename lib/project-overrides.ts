@@ -54,6 +54,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     industry: "Turism / Hotel",
     year: "2026",
     services: ["Dezvoltare web", "Rezervări online", "Site bilingv RO/EN", "SEO local"],
+    technologies: ["Next.js", "React", "GSAP", "Lenis (scroll fin)", "Railway"],
     faq: [
       {
         question: "Faceți site-uri pentru hoteluri și pensiuni?",
