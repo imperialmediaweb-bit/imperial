@@ -654,6 +654,79 @@ export const projectOverrides: Record<string, ProjectOverride> = {
       },
     ],
   },
+  "asociatia-b-right-media": {
+    tagline:
+      "Site nou pentru un ONG din Botoșani: mutat de pe un WordPress atacat pe un site HTML rapid, cu panou de administrare propriu și editare direct pe pagină, fără să se piardă nimic din conținut.",
+    challenge:
+      "Site-ul asociației era pe WordPress, cu temă și Elementor, și fusese atacat și spart. Trebuia un site sigur, care să nu mai depindă de pluginuri, dar care să păstreze anii de articole, proiecte și fotografii și adresele deja găsite în Google.",
+    solution:
+      "Am făcut un site nou, cu design de la zero, ale cărui pagini sunt generate gata făcute și servite direct, plus un panou de administrare scris de noi, pe hostingul existent al asociației. Am mutat tot conținutul, am pus redirecționări de pe adresele vechi și am păstrat WordPress-ul vechi pe server.",
+    highlights: [
+      "Site HTML rapid, fără pluginuri",
+      "Panou de administrare propriu (/admin)",
+      "Editare direct pe pagină",
+      "44 de articole și proiecte mutate",
+      "Redirecționări de pe adresele vechi",
+      "Poze WebP în mai multe mărimi, automat",
+      "Antete de securitate (HSTS, CSP)",
+      "Blocare după încercări greșite de logare",
+      "Copie de siguranță zilnică a datelor",
+      "Date structurate pentru Google",
+      "Fișier llms.txt pentru asistenții AI",
+      "Design în culorile siglei, cu poze reale",
+    ],
+    objectives: [
+      "Un site care să nu mai poată fi spart prin pluginuri",
+      "Tot conținutul vechi păstrat",
+      "Conținut schimbat ușor, fără cunoștințe tehnice",
+      "Site rapid pe telefon",
+    ],
+    results: [
+      { label: "Prima pagină pe telefon", value: "6,2 → 1,4 MB" },
+      { label: "Articole și proiecte mutate", value: "44" },
+      { label: "Pluginuri WordPress", value: "0" },
+    ],
+    process: [],
+    metrics: [],
+    deliverables: [
+      { label: "Site nou", count: "1" },
+      { label: "Panou de administrare", count: "Da" },
+      { label: "Editare pe pagină", count: "Da" },
+      { label: "Articole mutate", count: "44" },
+    ],
+    client: "Asociația B-Right Media",
+    duration: undefined,
+    teamSize: undefined,
+    industry: "ONG / Non-profit",
+    year: "2026",
+    services: ["Dezvoltare web", "Migrare de pe WordPress", "Panou de administrare", "Securitate", "SEO & AI"],
+    technologies: ["HTML", "CSS", "JavaScript", "PHP", "SQLite", "WebP", "Schema.org"],
+    gallery: [
+      { group: "Site-ul", src: "/proiecte/asociatia-b-right-media/home.jpg", title: "Prima pagină", caption: "Slider cu fotografii reale din proiectele asociației și scurtături spre ce urmează." },
+      { group: "Site-ul", src: "/proiecte/asociatia-b-right-media/despre.jpg", title: "Despre noi", caption: "Pagina asociației, cu galeria care se mișcă și echipa." },
+      { group: "Site-ul", src: "/proiecte/asociatia-b-right-media/evenimente.jpg", title: "Evenimente", caption: "Evenimentele asociației, adăugate din panou." },
+      { group: "Site-ul", src: "/proiecte/asociatia-b-right-media/articol.jpg", title: "Articol", caption: "Fiecare articol și proiect mutat de pe site-ul vechi, cu poze și distribuire." },
+      { group: "Site-ul", src: "/proiecte/asociatia-b-right-media/blog.jpg", title: "Blog", caption: "Toate articolele, cu filtre pe categorii." },
+      { group: "Panoul", src: "/proiecte/asociatia-b-right-media/admin-bord.jpg", title: "Panoul de administrare", caption: "Pagina de start a panoului, cu ultimele schimbări." },
+      { group: "Panoul", src: "/proiecte/asociatia-b-right-media/admin-articole.jpg", title: "Articole și proiecte", caption: "Lista articolelor, cu căutare și adăugare rapidă." },
+      { group: "Panoul", src: "/proiecte/asociatia-b-right-media/admin-prima.jpg", title: "Prima pagină", caption: "Fiecare secțiune a primei pagini se schimbă din panou." },
+      { group: "Panoul", src: "/proiecte/asociatia-b-right-media/editare-pe-pagina.jpg", title: "Editare direct pe pagină", caption: "Cât ești logat, dai click pe un text sau pe o poză de pe site și o schimbi pe loc." },
+    ],
+    faq: [
+      {
+        question: "Puteți muta un site de ONG de pe WordPress fără să pierd conținutul?",
+        answer: "Da. La B-Right Media am mutat 44 de articole și proiecte, evenimentele și paginile, cu redirecționări de pe adresele vechi, ca linkurile din Google să meargă mai departe.",
+      },
+      {
+        question: "De ce e mai sigur decât WordPress?",
+        answer: "Paginile vizitatorilor sunt generate gata făcute și servite direct, fără pluginuri sau teme care să poată fi atacate. Panoul are parole criptate, blocare după încercări greșite și copie de siguranță zilnică.",
+      },
+      {
+        question: "Pot schimba singur textele și pozele?",
+        answer: "Da, din panoul de administrare sau direct pe pagină: cât ești logat, apare butonul „Editează pagina”, dai click pe text sau pe poză, schimbi și salvezi.",
+      },
+    ],
+  },
   "creare-website-asociatia-h-a-p-py": {
     tagline:
       "Platformă pentru rezervări evenimente la o asociație care schimbă vieți.",
@@ -1084,6 +1157,7 @@ const FEATURED_KEYS = [
   "coursbit-cursuri",
   "edulynk-fise-teste",
   "ebooklygoods",
+  "asociatia-b-right-media",
 ];
 
 export function sortProjectsNewestFirst<
